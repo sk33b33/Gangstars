@@ -603,3 +603,10 @@ The check is in `_test_real_world_units` (`tests/run.sh --real-only`).
 - Pictures of signs and humps: `xvfb-run -a godot --path . --rendering-driver opengl3 -s tools/godot/sign_shot.gd -- --out=res://tests/output/signs`.
 - The pistol in Remy's hand: playground `-- --wm=pistol` (or `shotgun`) with `--cam=-1.1,1.5,-1.0,0,1.4,-1.6`.
 - Quick checks: `tests/run.sh --only=hudlayout` (HUD, mini map, phone status, map zoom), `--only=npcbodies`, `--real-only`.
+
+### Lentegeur (2026-12)
+- The map folder `data/world/westridge/` now holds Westridge, the link and Lentegeur (regions in `meta.json`, `RealDistrictData.region_at`). Rebuild: fetch the OSM tiles for the KnoxMap box with `tools/osm/fetch_osm.py <raw>` (about 4 min, api.openstreetmap.org works from the build container), download the Microsoft footprints (the `dataset-links.csv` at minedbuildings.z5.web.core.windows.net lists the file for quadkey 300231032, about 110 MB), then `python3 tools/osm/build_westridge.py <raw> <sa.csv.gz>`. `WORLD_REGIONS=westridge WORLD_OUT=/tmp/x` rebuilds the old map elsewhere to compare. Regions are listed in `REGIONS` (the order keeps house ids stable).
+- The district: `python3 tools/osm/build_lentegeur_district.py` (deterministic) writes `data/districts/lentegeur.json`, `data/houses/lentegeur_houses.json`, `data/npcs/lentegeur_residents.json` and the saps_lent officers in `data/npcs/police.json`. The missions (`data/missions/lentegeur.json`), the catalogue entry, the corners and `district_places.json` are hand-written data. Check the houses have fronts: `godot --headless --path . -s tools/godot/check_fronts.gd`.
+- Soak rule: every non-crew, non-police resident must complete one trip in 2 simulated minutes, so a district's people must live within about 130 m of the places they walk to.
+- Picture: `docs/screenshots/lentegeur_street.png` (the preview, `--at=520,-1900 --cam=520,1.7,-1850,540,1.4,-1900`).
+

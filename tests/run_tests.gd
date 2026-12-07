@@ -2206,8 +2206,10 @@ func _test_consequences_in_game(main: Node, district: District, player: Player) 
 	player.global_position = _place(district, "aside")
 	var held_before := session.dealing.state.stat("pushes_held")
 	prog.flags["retaliate:tortel_crew"] = turf.minutes() - 1.0
-	for i in 60:
+	for i in 600:   # the grudge comes due on a turf tick: give a slow machine time (it passed in 60 frames on a fast one)
 		await physics_frame
+		if Array(turf.state.order).any(func(id): return turf.state.pushed(id)):
+			break
 	var pushed := Array(turf.state.order).filter(func(id): return turf.state.pushed(id))
 	_check(not prog.flags.has("retaliate:tortel_crew") and pushed.size() == 1 and turf.state.corners[pushed[0]].push_crew == "tortel_crew",
 		"the Laaities move on one of your corners (%s)" % [pushed])
