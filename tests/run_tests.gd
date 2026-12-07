@@ -2728,10 +2728,10 @@ func _test_lentegeur_units() -> void:
 	print("== Lentegeur")
 	var data := RealDistrictData.new()
 	_check(data.load_meta(), "the map loads with its regions")
-	_check(data.regions.size() == 3 and data.regions.map(func(r): return r.id) == ["westridge", "link", "lentegeur"], "the map has Westridge, the link and Lentegeur (%s)" % [data.regions.map(func(r): return r.id)])
-	_check(data.region_at(Vector3(0, 0, 0)) == "westridge" and data.region_at(Vector3(650, 0, -1950)) == "lentegeur" and data.region_at(Vector3(600, 0, -1000)) == "link" and data.region_at(Vector3(5000, 0, 0)) == "",
+	_check(data.regions.size() == 4 and data.regions.map(func(r): return r.id) == ["westridge", "link", "lentegeur", "lentegeur_east"], "the map has Westridge, the link and the two parts of Lentegeur (%s)" % [data.regions.map(func(r): return r.id)])
+	_check(data.region_at(Vector3(0, 0, 0)) == "westridge" and data.region_at(Vector3(650, 0, -1950)) == "lentegeur" and data.region_at(Vector3(600, 0, -1000)) == "link" and data.region_at(Vector3(5000, 0, 0)) == "" and data.region_at(Vector3(1500, 0, -2100)) == "lentegeur_east",
 		"a position says which part of the map it is in")
-	_check(data.has_chunk(Vector2i(3, -10)) and data.chunk_keys.size() >= 180 and int(data.counts.get("buildings", 0)) > 9000, "the data reaches Lentegeur (%d pieces, %d buildings)" % [data.chunk_keys.size(), int(data.counts.get("buildings", 0))])
+	_check(data.has_chunk(Vector2i(3, -10)) and data.has_chunk(Vector2i(8, -11)) and data.chunk_keys.size() >= 240 and int(data.counts.get("buildings", 0)) > 12000, "the data reaches Lentegeur (%d pieces, %d buildings)" % [data.chunk_keys.size(), int(data.counts.get("buildings", 0))])
 	var catalog: Dictionary = DataFiles.load_json("res://data/districts/districts.json")
 	var entry := {}
 	for d in catalog.districts:

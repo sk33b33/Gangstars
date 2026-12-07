@@ -31,7 +31,11 @@ BOUNDARY = [(-862, -962), (150, -1187), (375, -550), (425, -212), (700, 500), (9
 MARGIN = 60.0   # roads and buildings up to this far outside the boundary are kept, so the edge roads are whole
 LENTEGEUR = [(200, -2600), (1150, -2600), (1150, -1500), (200, -1500)]
 LINK = [(150, -1187), (200, -1500), (1150, -1500), (1150, -700), (425, -212), (375, -550)]
-REGIONS = [("westridge", "Westridge", BOUNDARY), ("link", "Link", LINK), ("lentegeur", "Lentegeur", LENTEGEUR)]
+# The rest of Lentegeur: the land nearer the Lentegeur suburb point than any other suburb's (a Voronoi cell of the suburb points in
+# data/world/mitchells_plain_real.json, clipped to the KnoxMap outline), less the parts above. OpenStreetMap has no Lentegeur boundary.
+LENTEGEUR_EAST = [(1708, -1243), (2416, -1831), (969, -3421), (238, -2600), (1150, -2600), (1150, -1217)]
+REGIONS = [("westridge", "Westridge", BOUNDARY), ("link", "Link", LINK), ("lentegeur", "Lentegeur", LENTEGEUR),
+           ("lentegeur_east", "Lentegeur", LENTEGEUR_EAST)]
 if os.environ.get("WORLD_REGIONS"):   # e.g. WORLD_REGIONS=westridge: only those (the old build, to check it is reproduced)
     REGIONS = [r for r in REGIONS if r[0] in os.environ["WORLD_REGIONS"].split(",")]
 ROAD = {  # class -> [width, pavement each side]

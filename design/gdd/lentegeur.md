@@ -9,7 +9,8 @@ Shoprite Lentegeur and St Mary Magdalene church, on the flower-named streets (Hy
 
 ## 2. The map
 One continuous map: **Westridge**, a **link** (the streets between Westridge's north-east edge and Lentegeur, so the walk or drive is real) and **Lentegeur**
-(x 200..1150, z -2600..-1500 in the map's metres). `RealDistrictData.region_at(pos)` says which. 191 pieces, 9 700 buildings: the roads and places are from
+(x 200..1150, z -2600..-1500 in the map's metres) with the rest of Lentegeur beside it (`lentegeur_east`: the land nearer the Lentegeur suburb point
+than any other suburb's, clipped to the KnoxMap outline; OpenStreetMap has no boundary). `RealDistrictData.region_at(pos)` says which. 245 pieces, 12 700 buildings: the roads and places are from
 OpenStreetMap, the house outlines from Microsoft GlobalMLBuildingFootprints, as in Westridge. People and traffic fill the new streets like the old ones.
 
 ## 3. The district
