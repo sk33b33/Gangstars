@@ -104,6 +104,29 @@
     -60,
     60
    ]
+  },
+  {
+   "id": "district_lentegeur",
+   "display_name": "Lentegeur",
+   "side": "north",
+   "is_initially_unlocked": false,
+   "description": "Lentegeur station, the Civic Centre, Shoprite and the flower-named streets (Hyacinth, Firethorn, Marguerite), north of Westridge.",
+   "unlock_requirements": {
+    "missions": [
+     "dune_truce"
+    ],
+    "reputation": 150,
+    "crew": 2,
+    "influence": {
+     "starter": 100
+    }
+   },
+   "data": "res://data/districts/lentegeur.json",
+   "missions": "res://data/missions/lentegeur.json",
+   "anchor": [
+    650,
+    -1950
+   ]
   }
  ]
 }

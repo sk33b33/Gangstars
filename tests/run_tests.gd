@@ -71,7 +71,7 @@ func _run() -> void:
 	_test_phase5_units()
 	print("== phase 6 units (traffic routes, audio, settings, calendar, rain, new objectives)")
 	_test_phase6_units()
-	print("== phase 7 units (Lentegeur data pipeline)")
+	print("== phase 7 units (Harvester data pipeline)")
 	_test_phase7_units()
 	print("== Rocklands units")
 	_test_kalkbos_units()
@@ -84,6 +84,7 @@ func _run() -> void:
 	_test_real_map_units()
 	_test_real_homes_units()
 	_test_real_world_units()
+	_test_lentegeur_units()
 	await _test_real_world_streaming()
 	_test_survival_units()
 	_test_touch_layout_units()
@@ -765,9 +766,9 @@ func _test_phase5_units() -> void:
 	_check(dm.neighbours().size() >= 2, "at least two neighbouring districts (%d)" % dm.neighbours().size())
 	_check(dm.is_unlocked("starter") and not dm.is_unlocked("district_east") and not dm.is_unlocked("district_west"),
 		"only the starter district is open at the start")
-	_check(dm.state("district_east") == "locked" and not dm.unlock_district("district_east"), "Lentegeur cannot be unlocked early")
+	_check(dm.state("district_east") == "locked" and not dm.unlock_district("district_east"), "Harvester cannot be unlocked early")
 	var reqs := dm.get_unlock_requirements("district_east")
-	_check(reqs.size() == 4 and reqs.all(func(r): return not r.met), "Lentegeur lists 4 unmet requirements")
+	_check(reqs.size() == 4 and reqs.all(func(r): return not r.met), "Harvester lists 4 unmet requirements")
 	p.completed_mission_ids.append("hold_the_corner")
 	p.reputation = 60
 	p.recruit("npc_boeta")
@@ -777,10 +778,10 @@ func _test_phase5_units() -> void:
 	var announced := [""]
 	dm.became_unlockable.connect(func(id): announced[0] = id)
 	dm.check_unlockable()
-	_check(announced[0] == "district_east" and dm.state("district_east") == "unlockable", "Lentegeur becomes unlockable and is announced")
+	_check(announced[0] == "district_east" and dm.state("district_east") == "unlockable", "Harvester becomes unlockable and is announced")
 	var unlocked := [""]
 	dm.district_unlocked.connect(func(id): unlocked[0] = id)
-	_check(dm.unlock_district("district_east") and unlocked[0] == "district_east" and dm.state("district_east") == "contested", "Lentegeur unlocks (and starts contested)")
+	_check(dm.unlock_district("district_east") and unlocked[0] == "district_east" and dm.state("district_east") == "contested", "Harvester unlocks (and starts contested)")
 	_check(not dm.unlock_district("district_east"), "unlocking twice does nothing")
 	_check(dm.state("district_west") == "locked", "Rocklands stays locked")
 	var p2 := ProgressionState.new()
@@ -906,13 +907,13 @@ func _test_phase7_units() -> void:
 	var starter := HouseRegistry.load_file("res://data/houses/starter_houses.json")
 	_check(rooi.errors.is_empty() and rooi.count() == 20, "Lentegeur: 20 valid houses (%d) %s" % [rooi.count(), rooi.errors])
 	_check(Array(rooi.order).all(func(id): return not starter.houses.has(id) and rooi.get_house(id).district_id == "district_east"),
-		"Lentegeur house ids are unique across districts and tagged district_east")
+		"Harvester house ids are unique across districts and tagged district_east")
 	var kits := {}
 	for id in rooi.order:
 		kits[rooi.get_house(id).kit] = true
-	_check(kits.has("flats") and kits.has("row_house"), "Lentegeur uses its own building types (flats, row houses)")
+	_check(kits.has("flats") and kits.has("row_house"), "Harvester uses its own building types (flats, row houses)")
 	var npcs := NpcData.load_file("res://data/npcs/rooiduin_residents.json")
-	_check(npcs.size() >= 20, "Lentegeur residents (%d)" % npcs.size())
+	_check(npcs.size() >= 20, "Harvester residents (%d)" % npcs.size())
 	for id in rooi.order:
 		var h := rooi.get_house(id)
 		if h.occupancy == "occupied":
@@ -925,8 +926,8 @@ func _test_phase7_units() -> void:
 				if d.is_empty() or d == "home" or d.begins_with("rooi_") or d.begins_with("@leader:npc_rooi_") or d.begins_with("patrol:rooi_"):
 					continue
 				bad.append("%s->%s" % [n.id, d])
-	_check(bad.is_empty(), "Lentegeur schedules stay in Lentegeur %s" % [bad])
-	_check(GameSession._load_all_missions().size() == 44, "44 missions load (intro, districts, crews, the hustle, Town Centre, Tafelsig, the story, daily life)")
+	_check(bad.is_empty(), "Harvester schedules stay in Harvester %s" % [bad])
+	_check(GameSession._load_all_missions().size() == 47, "47 missions load (intro, districts, crews, the hustle, Town Centre, Tafelsig, Lentegeur, the story, daily life)")
 	var cal := NeighbourhoodCalendar.load_file("res://data/events/calendar.json")
 	_check(cal.get_event("soccer_match").get("district") == "district_east" and cal.get_event("braai").get("district") == "starter",
 		"calendar events belong to their districts")
@@ -1019,7 +1020,7 @@ func _test_kalkbos_in_game(main: Node, district: District, player: Player) -> vo
 	_check(missions.active.has("the_long_haul"), "Auntie Gail offers The Long Haul")
 	_talk(player, district.residents["npc_rooi_solly"].interactable)
 	_talk(player, gail.interactable)
-	_check(missions.is_completed("the_long_haul"), "The Long Haul: Rocklands -> Lentegeur -> Rocklands")
+	_check(missions.is_completed("the_long_haul"), "The Long Haul: Rocklands -> Harvester -> Rocklands")
 
 	_talk(player, pastor.interactable)
 	_check(missions.active.has("quarry_night"), "Pastor Josephs offers Quarry Night")
@@ -1056,7 +1057,7 @@ func _test_phase7_in_game(main: Node, district: District, player: Player) -> voi
 	var dm := session.districts
 	district.director.ambient_incidents = false
 	district.weather.enabled = false
-	_check(district.areas.size() == 5 and district.area_by_id("district_east").display_name == "Harvester", "five areas are built (%s)" % [district.areas.map(func(ar): return ar.display_name)])
+	_check(district.areas.size() == 6 and district.area_by_id("district_east").display_name == "Harvester", "six areas are built (%s)" % [district.areas.map(func(ar): return ar.display_name)])
 	if district.rebake_count == 0:
 		await district.navigation_rebaked
 	var t_nav := Time.get_ticks_msec()
@@ -1073,7 +1074,7 @@ func _test_phase7_in_game(main: Node, district: District, player: Player) -> voi
 	var path := RealNav.long_path(map, from, to)
 	_check(path.size() > 2 and path[path.size() - 1].distance_to(to) < 1.0, "after the unlock the districts' walkable areas connect (rebakes: %d)" % district.rebake_count)
 
-	# Travel on foot from the approach street into Lentegeur.
+	# Travel on foot from the approach street into Harvester.
 	district.director.clock.set_hour(12.0)
 	player.pivot.rotation.y = 0.0
 	player.global_position = district.destinations.anchor_position("district_east:entrance") + Vector3(1.0, 0.1, 0.0)
@@ -1087,7 +1088,7 @@ func _test_phase7_in_game(main: Node, district: District, player: Player) -> voi
 	var rooi_trips := 0
 	for r: Resident in rooi_res:
 		rooi_trips += r.arrivals
-	_check(rooi_res.size() >= 20 and rooi_trips > 30, "Lentegeur is populated and living (%d residents, %d trips so far)" % [rooi_res.size(), rooi_trips])
+	_check(rooi_res.size() >= 20 and rooi_trips > 30, "Harvester is populated and living (%d residents, %d trips so far)" % [rooi_res.size(), rooi_trips])
 
 	# New Turf.
 	var rachel: Resident = district.residents["npc_rooi_rachel"]
@@ -1100,7 +1101,7 @@ func _test_phase7_in_game(main: Node, district: District, player: Player) -> voi
 		for i in 30:
 			await physics_frame
 	_talk(player, solly.interactable)
-	_check(missions.is_completed("new_turf") and dm.influence("district_east") >= 10, "New Turf completes (+Lentegeur influence %d)" % dm.influence("district_east"))
+	_check(missions.is_completed("new_turf") and dm.influence("district_east") >= 10, "New Turf completes (+Harvester influence %d)" % dm.influence("district_east"))
 
 	# Clean Cut: a cross-district errand.
 	_talk(player, solly.interactable)
@@ -1111,7 +1112,7 @@ func _test_phase7_in_game(main: Node, district: District, player: Player) -> voi
 		await physics_frame
 	_check(missions.current_objective("clean_cut").get("id") == "return", "the blades are collected in Westridge")
 	_talk(player, solly.interactable)
-	_check(missions.is_completed("clean_cut"), "Clean Cut completes back in Lentegeur")
+	_check(missions.is_completed("clean_cut"), "Clean Cut completes back in Harvester")
 
 	# Dune Truce: Boeta walks over from Westridge to stand on the field.
 	_talk(player, rachel.interactable)
@@ -1135,7 +1136,7 @@ func _test_phase7_in_game(main: Node, district: District, player: Player) -> voi
 			print("    boeta %s inside=%s pos=%s target=%s path=%s tier=%s last=%s" % [boeta.state_name(), boeta.is_inside,
 				boeta.global_position.snapped(Vector3.ONE * 0.1), boeta.target_id, boeta.path_status, boeta.sim_tier, boeta.brain.last_transition])
 		await physics_frame
-	_check(arrived, "Boeta follows the player from Westridge to the Lentegeur field")
+	_check(arrived, "Boeta follows the player from Westridge to the Harvester field")
 	session.police.turf_provocation = true
 	_slow_clock(district, false)
 	_check(missions.is_completed("dune_truce") and prog.recruited_crew_ids.has("npc_rooi_kaylin"), "Dune Truce completes and Kaylin joins the crew")
@@ -1148,7 +1149,7 @@ func _test_phase7_in_game(main: Node, district: District, player: Player) -> voi
 	_check(panel.contains("%s (" % east_label) and (panel.contains("— CONTEST") or panel.contains("— CONTROLLED")), "the turf map shows %s's control state" % east_label)
 	session.turf_map.close()
 
-	# Save compatibility: a save written before Lentegeur existed still loads.
+	# Save compatibility: a save written before Harvester existed still loads.
 	var keep_path := session.save_path
 	session.save_path = "res://tests/fixtures/save_v1_phase5.json"
 	var err := session.load_game()
@@ -1447,7 +1448,7 @@ func _test_combat_in_game(main: Node, district: District, player: Player) -> voi
 	district.weather.enabled = false
 	district.director.ambient_incidents = false
 	var cops := district.residents.values().filter(func(r): return r.data.role == "police")
-	_check(cops.size() == 10 and cops.all(func(r): return r.model.weapon in ["pistol", "shotgun"]), "10 armed officers (%d)" % cops.size())
+	_check(cops.size() == 12 and cops.all(func(r): return r.model.weapon in ["pistol", "shotgun"]), "12 armed officers (%d)" % cops.size())
 	var cop_men := cops.filter(func(r): return r.model is NpcBodyModel and r.model.body == NpcBodies.POLICE).size()
 	var cop_women := cops.filter(func(r): return r.model is NpcBodyModel and r.model.body == NpcBodies.POLICE_WOMAN).size()
 	_check(cop_men >= 3 and cop_women >= 3 and cop_men + cop_women == cops.size(), "the SAPS are both men and women (%d men, %d women), in their own bodies" % [cop_men, cop_women])
@@ -2090,7 +2091,7 @@ func _test_hustle_in_game(main: Node, district: District, player: Player) -> voi
 	var interiors := session.interiors
 	interiors.discard()
 	_check(dealing.venues.size() == 3 and district.residents.has("npc_rooi_doreen") and district.residents.has("npc_kalk_lena"),
-		"three smokkies: Mavis', Doreen's (Lentegeur) and Ma Lena's (Rocklands)")
+		"three smokkies: Mavis', Doreen's (Harvester) and Ma Lena's (Rocklands)")
 	district.director.clock.set_hour(18.0)
 	var plot: HousePlot = district.plots["rooi_h17"]
 	player.global_position = plot.door_position() + plot.global_basis.z + Vector3(0, 0.1, 0)
@@ -2120,7 +2121,7 @@ func _test_hustle_in_game(main: Node, district: District, player: Player) -> voi
 func _test_town_centre_in_game(main: Node, district: District, player: Player) -> void:
 	var session: GameSession = main.session
 	var dm := session.districts
-	_check(not district.area_by_id("district_town_centre").is_empty(), "Town Centre is built (east past Lentegeur)")
+	_check(not district.area_by_id("district_town_centre").is_empty(), "Town Centre is built (east past Harvester)")
 	var tc_houses := Array(district.registry.order).filter(func(id): return id.begins_with("tc_h"))
 	var tc_people := district.residents.values().filter(func(r): return r.data.id.begins_with("npc_tc_"))
 	_check(tc_houses.size() == 10 and tc_people.size() >= 20, "Town Centre: 10 blocks of flats, %d residents" % tc_people.size())
@@ -2142,7 +2143,7 @@ func _test_town_centre_in_game(main: Node, district: District, player: Player) -
 	var from := NavigationServer3D.map_get_closest_point(map, district.destinations.anchor_position("rooi_taxi"))
 	var to := district.destinations.anchor_position("tc_market")
 	var path := RealNav.long_path(map, from, to)
-	_check(path.size() > 1 and path[path.size() - 1].distance_to(to) < 3.0, "once open, you can walk from Lentegeur to the market")
+	_check(path.size() > 1 and path[path.size() - 1].distance_to(to) < 3.0, "once open, you can walk from Harvester to the market")
 	district.set_district_open("district_town_centre", false, false)
 	district.set_district_open("district_east", session.districts.is_unlocked("district_east"), false)
 	district.rebake_navigation()
@@ -2718,6 +2719,54 @@ func _test_remy_player() -> void:
 	_check(play.player != null and play.npcs.size() == 5 and play.touch != null, "the playground scene builds its player, five NPCs and the touch controls")
 	play.free()
 	await process_frame
+
+
+## Lentegeur: the map's new part, its district data and how it hangs together (design/gdd/lentegeur.md).
+func _test_lentegeur_units() -> void:
+	print("== Lentegeur")
+	var data := RealDistrictData.new()
+	_check(data.load_meta(), "the map loads with its regions")
+	_check(data.regions.size() == 3 and data.regions.map(func(r): return r.id) == ["westridge", "link", "lentegeur"], "the map has Westridge, the link and Lentegeur (%s)" % [data.regions.map(func(r): return r.id)])
+	_check(data.region_at(Vector3(0, 0, 0)) == "westridge" and data.region_at(Vector3(650, 0, -1950)) == "lentegeur" and data.region_at(Vector3(600, 0, -1000)) == "link" and data.region_at(Vector3(5000, 0, 0)) == "",
+		"a position says which part of the map it is in")
+	_check(data.has_chunk(Vector2i(3, -10)) and data.chunk_keys.size() >= 180 and int(data.counts.get("buildings", 0)) > 9000, "the data reaches Lentegeur (%d pieces, %d buildings)" % [data.chunk_keys.size(), int(data.counts.get("buildings", 0))])
+	var catalog: Dictionary = DataFiles.load_json("res://data/districts/districts.json")
+	var entry := {}
+	for d in catalog.districts:
+		if str(d.id) == "district_lentegeur":
+			entry = d
+	_check(not entry.is_empty() and not bool(entry.is_initially_unlocked) and entry.unlock_requirements.missions == ["dune_truce"] and int(entry.unlock_requirements.reputation) == 150,
+		"Lentegeur is a locked district with its own unlock requirements")
+	var lent: Dictionary = DataFiles.load_json(str(entry.data))
+	var pois := {}
+	for p in lent.pois:
+		pois[str(p.id)] = DataFiles.to_vec2(p.position)
+	var in_region := pois.keys().all(func(id): return data.region_at(Vector3(pois[id].x, 0, pois[id].y)) == "lentegeur")
+	_check(pois.size() >= 8 and in_region, "Lentegeur's %d places are all inside Lentegeur" % pois.size())
+	var reg := HouseRegistry.load_file(str(lent.houses_file))
+	var no_front: Array = []
+	var seen := {}
+	for id in reg.order:
+		var h := reg.get_house(id)
+		seen[h.real_id] = true
+		if data.house_front(h.real_id).is_empty():
+			no_front.append(id)
+	_check(reg.errors.is_empty() and reg.order.size() == 24 and seen.size() == 24 and no_front.is_empty() and Array(reg.order).all(func(id): return reg.get_house(id).district_id == "district_lentegeur" and str(id).begins_with("lent_h")),
+		"24 Lentegeur families each stand on their own real house with a front door (%s %s)" % [reg.errors, no_front])
+	var residents: Array = DataFiles.load_json(str(lent.residents_file)).residents
+	var ids := {}
+	for r in residents:
+		ids[str(r.id)] = true
+	var homes_ok := residents.all(func(r): return reg.get_house(str(r.home_id)) != null)
+	var occupants_ok: bool = Array(reg.order).all(func(id): return reg.get_house(id).occupant_ids.size() > 0 and Array(reg.get_house(id).occupant_ids).all(func(o): return ids.has(o)))
+	var dest_ok := residents.all(func(r): return r.schedule.all(func(s): return not s.has("destination") or str(s.destination) == "home" or pois.has(str(s.destination)) or str(s.destination).contains(":")))
+	_check(residents.size() >= 30 and homes_ok and occupants_ok and dest_ok, "Lentegeur's %d people live in its houses and go to its places" % residents.size())
+	var missions: Array = DataFiles.load_json(str(entry.missions)).missions
+	var targets_ok := missions.all(func(m): return m.objectives.all(func(o): return not ["visit", "hold"].has(str(o.type)) or pois.has(str(o.target)) or str(o.target) == "poi_shop"))
+	var chain_ok: bool = missions.size() == 3 and missions[1].prerequisites.missions == ["lent_arrival"] and missions[2].prerequisites.missions == ["lent_parcel"]
+	_check(targets_ok and chain_ok, "Lentegeur's three missions are a chain and send you to places that exist")
+	var corners: Array = DataFiles.load_json("res://data/factions/corners.json").corners.filter(func(c): return str(c.id).begins_with("corner_lent_"))
+	_check(corners.size() == 3 and corners.all(func(c): return pois.has(str(c.anchor))), "Lentegeur has three turf corners on its own places")
 
 
 func _test_touch_layout_units() -> void:
@@ -3949,7 +3998,7 @@ func _test_real_homes_units() -> void:
 			seen[h.get("real_id", "")] = true
 			if not data.streets.has(str(h.street)):
 				bad_street.append("%s (%s)" % [h.id, h.street])
-	_check(homes == 102 and no_real.is_empty() and dup.is_empty(), "all %d families live in their own real house (%s %s)" % [homes, no_real, dup])
+	_check(homes == 126 and no_real.is_empty() and dup.is_empty(), "all %d families live in their own real house (%s %s)" % [homes, no_real, dup])
 	_check(bad_street.is_empty(), "every address is on a real street of Westridge (%s)" % [bad_street])
 	# Yards never block a family's way out: no fence crosses the walk-out line from their front door.
 	var keys := {}
@@ -4822,7 +4871,7 @@ func _test_sound_in_game(main: Node, district: District, player: Player) -> void
 func _test_turf_units() -> void:
 	print("== turf war units")
 	var t := TurfState.load_default()
-	_check(t.order.size() == 14 and t.owner("corner_westridge") == "tortel_crew" and t.owner("corner_court") == "", "14 corners, some held, some nobody's")
+	_check(t.order.size() == 17 and t.owner("corner_westridge") == "tortel_crew" and t.owner("corner_court") == "", "17 corners, some held, some nobody's")
 	t.player_crew = "vlakte_vipers"
 	_check(t.is_players("corner_park") and t.players_corners().size() == 2, "your crew starts with its own corners (the park, the market)")
 	var p := {"player": false, "crew": 0, "owners": 0, "pushers": 0}
@@ -4862,7 +4911,7 @@ func _test_turf_war_in_game(main: Node, district: District, player: Player) -> v
 	var prog := session.progression
 	session.interiors.discard()
 	district.director.clock.set_hour(12.0)
-	_check(turf.state.order.size() == 14, "all 14 corners are in the world")
+	_check(turf.state.order.size() == 17, "all 17 corners are in the world")
 	for i in 5:
 		await physics_frame
 	turf._refresh_tags()
@@ -4930,7 +4979,7 @@ func _test_turf_war_in_game(main: Node, district: District, player: Player) -> v
 func _test_ambient_life(main: Node, district: District, player: Player) -> void:
 	district.weather.enabled = false
 	district.weather.set_kind("clear")
-	_check(district.kickabouts.size() == 4, "every district has a kick-about pitch (%d)" % district.kickabouts.size())
+	_check(district.kickabouts.size() == 5, "every district with a pitch has a kick-about game (%d)" % district.kickabouts.size())
 	var kids := district.residents.values().filter(func(r): return r.data.role == "kid")
 	_check(kids.size() >= 12, "kids live in the neighbourhood (%d)" % kids.size())
 	_check((kids[0] as Resident).model.scale.y < 0.75, "kids are child-sized")
@@ -5192,7 +5241,7 @@ func _test_turf_in_game(main: Node, district: District, player: Player) -> void:
 		# Top up anything still short so the unlock flow itself is tested.
 		prog.add_reputation(maxi(0, 60 - prog.reputation))
 		prog.add_district_influence("starter", 50)
-	_check(dm.can_unlock("district_east"), "Lentegeur is unlockable after Hold the Corner")
+	_check(dm.can_unlock("district_east"), "Harvester is unlockable after Hold the Corner")
 
 	# Unlock through the map button.
 	session.open_turf_map()
@@ -5204,7 +5253,7 @@ func _test_turf_in_game(main: Node, district: District, player: Player) -> void:
 	session.turf_map.close()
 	_check(not district.is_district_open("district_west") and not session.request_unlock("district_west"), "Rocklands stays locked")
 
-	# Beyond the Block: walk through the open gate into Lentegeur.
+	# Beyond the Block: walk through the open gate into Harvester.
 	_talk(player, district.residents["npc_lionel"].interactable)
 	_check(missions.active.has("beyond_the_block"), "Lionel offers Beyond the Block")
 	_check(missions.current_objective("beyond_the_block").get("id") == "enter", "the unlock objective is already done")
@@ -5232,7 +5281,7 @@ func _test_turf_in_game(main: Node, district: District, player: Player) -> void:
 	prog.unlocked_district_ids = PackedStringArray(["starter"])
 	district.set_district_open("district_east", false, false)
 	_check(session.load_game() == "" and prog.unlocked_district_ids.has("district_east") and district.is_district_open("district_east"),
-		"after loading, Lentegeur is unlocked and its gates are open")
+		"after loading, Harvester is unlocked and its gates are open")
 	_check(district.residents.size() >= 28 and district.residents.values().any(func(r): return not r.is_inside),
 		"the starter district is still populated")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(session.save_path))

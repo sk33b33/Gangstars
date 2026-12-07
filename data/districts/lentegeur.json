@@ -1,0 +1,220 @@
+{
+ "dogs": {
+  "street": 3,
+  "yard": 4
+ },
+ "id": "district_lentegeur",
+ "display_name": "Lentegeur",
+ "street_name": "Lentegeur",
+ "bounds": [
+  345,
+  -2110,
+  1009,
+  -1630
+ ],
+ "houses_file": "res://data/houses/lentegeur_houses.json",
+ "residents_file": "res://data/npcs/lentegeur_residents.json",
+ "landmarks": [
+  {
+   "type": "taxi_rank",
+   "position": [
+    758.2,
+    -1903.5
+   ],
+   "yaw": 112.9
+  },
+  {
+   "type": "container_shop",
+   "position": [
+    677.1,
+    -1811.9
+   ],
+   "sign": "sign_spaza",
+   "color": "#e67e22",
+   "yaw": -84.0
+  },
+  {
+   "type": "container_shop",
+   "position": [
+    667.1,
+    -1800.4
+   ],
+   "sign": "sign_barber",
+   "color": "#2b6fb5",
+   "yaw": -84.0
+  },
+  {
+   "type": "courtyard",
+   "position": [
+    527.5,
+    -1887.5
+   ],
+   "yaw": 0.0
+  },
+  {
+   "type": "police_post",
+   "id": "saps_lent",
+   "position": [
+    617.5,
+    -1876.4
+   ],
+   "yaw": -68.2
+  }
+ ],
+ "pois": [
+  {
+   "id": "lent_taxi",
+   "name": "the station taxi rank",
+   "kind": "transit",
+   "position": [
+    758.2,
+    -1903.5
+   ],
+   "radius": 1.0,
+   "map_label": "taxi"
+  },
+  {
+   "id": "lent_spaza",
+   "name": "Corner Spaza",
+   "kind": "shop",
+   "position": [
+    677.1,
+    -1811.9
+   ],
+   "radius": 1.0,
+   "map_label": "spaza"
+  },
+  {
+   "id": "lent_barber",
+   "name": "Fade Station",
+   "kind": "shop",
+   "position": [
+    667.1,
+    -1800.4
+   ],
+   "radius": 1.0,
+   "map_label": "barber"
+  },
+  {
+   "id": "lent_courtyard",
+   "name": "the civic courtyard",
+   "kind": "gathering",
+   "position": [
+    527.5,
+    -1887.5
+   ],
+   "radius": 2.5,
+   "map_label": "yard"
+  },
+  {
+   "id": "lent_field",
+   "name": "the Hyacinth field",
+   "kind": "court",
+   "position": [
+    968.6,
+    -2070.0
+   ],
+   "radius": 4.0,
+   "map_label": "field"
+  },
+  {
+   "id": "lent_shoprite",
+   "name": "Shoprite Lentegeur",
+   "kind": "shop",
+   "position": [
+    668.6,
+    -1772.9
+   ],
+   "radius": 3.0,
+   "map_label": "shop"
+  },
+  {
+   "id": "lent_station",
+   "name": "Lentegeur station",
+   "kind": "transit",
+   "position": [
+    776.2,
+    -1922.5
+   ],
+   "radius": 3.0,
+   "map_label": "station"
+  },
+  {
+   "id": "lent_civic",
+   "name": "the Civic Centre",
+   "kind": "gathering",
+   "position": [
+    612.5,
+    -1907.4
+   ],
+   "radius": 4.0,
+   "map_label": "civic"
+  },
+  {
+   "id": "lent_church",
+   "name": "St Mary's church",
+   "kind": "gathering",
+   "position": [
+    501.6,
+    -1918.2
+   ],
+   "radius": 4.0,
+   "map_label": "church"
+  }
+ ],
+ "patrol_routes": {
+  "saps_lent_beat": [
+   [
+    616.0,
+    -1781.4
+   ],
+   [
+    614.5,
+    -1801.9
+   ],
+   [
+    606.5,
+    -1839.7
+   ],
+   [
+    583.0,
+    -1901.5
+   ],
+   [
+    563.8,
+    -1947.3
+   ],
+   [
+    556.1,
+    -1946.2
+   ],
+   [
+    521.3,
+    -1859.2
+   ],
+   [
+    548.7,
+    -1809.1
+   ]
+  ]
+ },
+ "parked_cars": [],
+ "kickabouts": [
+  {
+   "poi": "lent_field",
+   "center": [
+    968.6,
+    -2070.0
+   ],
+   "half": [
+    8.2,
+    15.5
+   ]
+  }
+ ],
+ "streets": [],
+ "anchor": [
+  650,
+  -1950
+ ]
+}

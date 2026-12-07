@@ -1,5 +1,10 @@
 # Changelog
 
+## Lentegeur: the district
+- **Lentegeur** is a locked sixth part of the map (north of Westridge: Lentegeur station, the Civic Centre, Shoprite, St Mary's, Hyacinth Avenue and the flower-named streets). It opens with the Dune Truce mission, reputation 150, a crew of 2 and influence 100 in Westridge.
+- Written by `tools/osm/build_lentegeur_district.py` from the real map data: the station taxi rank, Corner Spaza, Fade Station, the civic courtyard, the Hyacinth field (kids play there), a police post with a patrol, 24 families on 24 real houses (35 people, seven named, three Laaities at the rank), 3 missions (The Lentegeur Line, Basil's Parcel, The Station Rank), 3 turf corners. `tools/godot/check_fronts.gd` checks every house has a front door. Design: `design/gdd/lentegeur.md`.
+- Tests: a Lentegeur group in the unit tests; the counts of missions (47), corners (17), families (126) and areas (6) updated.
+
 ## Lentegeur on the map (world data)
 - The real-world data now covers Westridge, a "link" of the streets between, and Lentegeur (the block around Lentegeur station, the civic centre and Shoprite): 191 pieces and 9 700 buildings (was 121 and 5 500), 1.9 MB. `tools/osm/build_westridge.py` takes a list of regions (`REGIONS`; `WORLD_REGIONS=westridge` rebuilds the old map to check it, `WORLD_OUT` builds elsewhere), keeps Westridge's houses first in each piece so their ids (`h_<cx>_<cz>_<n>`) do not change, and no longer deletes `people.json` from the folder. The Westridge-only build reproduces the old data (2 outlines differ by 0.1 m).
 - `RealDistrictData.regions` / `region_at(pos)` (meta has `regions`); `is_inside` is true in any region; the turf map draws all of them. People and cars already fill the new streets (they come with the map).

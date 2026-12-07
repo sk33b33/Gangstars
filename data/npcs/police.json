@@ -582,6 +582,96 @@
         "police_vest",
         "dutybelt"
       ]
+    },
+    {
+      "id": "npc_saps_lent_1",
+      "display_name": "Constable Pietersen",
+      "home_id": "saps_lent",
+      "role": "police",
+      "faction_id": "saps",
+      "shirt_color": "#9db4d6",
+      "pants_color": "#2b3b63",
+      "skin_color": "#4a2f22",
+      "walk_speed": 1.45,
+      "start_delay": 9.0,
+      "schedule": [
+        {
+          "activity": "patrol",
+          "route": [
+            "patrol:saps_lent_beat:0",
+            "patrol:saps_lent_beat:1",
+            "patrol:saps_lent_beat:2",
+            "patrol:saps_lent_beat:3",
+            "patrol:saps_lent_beat:4",
+            "patrol:saps_lent_beat:5",
+            "patrol:saps_lent_beat:6",
+            "patrol:saps_lent_beat:7"
+          ],
+          "duration": 1,
+          "window": [
+            6,
+            22
+          ]
+        },
+        {
+          "activity": "guard",
+          "destination": "saps_lent:door",
+          "duration": 30
+        }
+      ],
+      "lines": [
+        "Lentegeur station is busy. Keep your phone in your pocket.",
+        "Move along, please."
+      ],
+      "hair_style": "short",
+      "hair_color": "#1d1b24",
+      "height": 0.98,
+      "sleeves": "short"
+    },
+    {
+      "id": "npc_saps_lent_2",
+      "display_name": "Sergeant Gamiet",
+      "home_id": "saps_lent",
+      "role": "police",
+      "faction_id": "saps",
+      "shirt_color": "#9db4d6",
+      "pants_color": "#2b3b63",
+      "skin_color": "#6b4430",
+      "walk_speed": 1.45,
+      "start_delay": 12.0,
+      "schedule": [
+        {
+          "activity": "patrol",
+          "route": [
+            "patrol:saps_lent_beat:4",
+            "patrol:saps_lent_beat:5",
+            "patrol:saps_lent_beat:6",
+            "patrol:saps_lent_beat:7",
+            "patrol:saps_lent_beat:8",
+            "patrol:saps_lent_beat:9",
+            "patrol:saps_lent_beat:10",
+            "patrol:saps_lent_beat:11"
+          ],
+          "duration": 1,
+          "window": [
+            6,
+            22
+          ]
+        },
+        {
+          "activity": "guard",
+          "destination": "saps_lent:door",
+          "duration": 30
+        }
+      ],
+      "lines": [
+        "Lentegeur station is busy. Keep your phone in your pocket.",
+        "Move along, please."
+      ],
+      "hair_style": "short",
+      "hair_color": "#1d1b24",
+      "height": 0.98,
+      "sleeves": "short"
     }
   ]
 }

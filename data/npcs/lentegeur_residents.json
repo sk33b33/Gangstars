@@ -1,0 +1,1356 @@
+{
+ "residents": [
+  {
+   "id": "npc_lent_h01_1",
+   "display_name": "Dawood Hendricks",
+   "home_id": "lent_h01",
+   "role": "resident",
+   "shirt_color": "#d35400",
+   "pants_color": "#4a4e6a",
+   "skin_color": "#a7754f",
+   "walk_speed": 1.78,
+   "start_delay": 10.1,
+   "personality": "timid",
+   "active_hours": [
+    6,
+    22
+   ],
+   "schedule": [
+    {
+     "activity": "shopping",
+     "destination": "lent_shoprite",
+     "duration": 20,
+     "window": [
+      8,
+      19
+     ]
+    },
+    {
+     "activity": "home",
+     "destination": "home",
+     "duration": 20
+    }
+   ],
+   "lines": [
+    "The wind brings all the sand over from Tafelsig.",
+    "Shoprite's queue on pay day is a mission, hey."
+   ],
+   "hair_style": "short",
+   "hair_color": "#1d1b24",
+   "height": 0.92,
+   "sleeves": "short"
+  },
+  {
+   "id": "npc_lent_h01_2",
+   "display_name": "Brandon Hendricks",
+   "home_id": "lent_h01",
+   "role": "resident",
+   "shirt_color": "#16a085",
+   "pants_color": "#5d6d7e",
+   "skin_color": "#6b4430",
+   "walk_speed": 1.36,
+   "start_delay": 8.8,
+   "personality": "timid",
+   "active_hours": [
+    6,
+    22
+   ],
+   "schedule": [
+    {
+     "activity": "shopping",
+     "destination": "lent_shoprite",
+     "duration": 20,
+     "window": [
+      8,
+      19
+     ]
+    },
+    {
+     "activity": "home",
+     "destination": "home",
+     "duration": 20
+    }
+   ],
+   "lines": [
+    "The civic centre's hall is full on Saturdays: weddings, funerals, the lot.",
+    "Don't walk the tracks. The Metrorail guys will shout."
+   ],
+   "hair_style": "long",
+   "hair_color": "#2b1d16",
+   "height": 0.96,
+   "sleeves": "short"
+  },
+  {
+   "id": "npc_lent_h02_1",
+   "display_name": "Ashley Moerat",
+   "home_id": "lent_h02",
+   "role": "resident",
+   "shirt_color": "#7f8c8d",
+   "pants_color": "#2c3e50",
+   "skin_color": "#9a6a45",
+   "walk_speed": 1.45,
+   "start_delay": 10.5,
+   "personality": "steady",
+   "active_hours": [
+    6,
+    22
+   ],
+   "schedule": [
+    {
+     "activity": "shopping",
+     "destination": "lent_shoprite",
+     "duration": 20,
+     "window": [
+      8,
+      19
+     ]
+    },
+    {
+     "activity": "home",
+     "destination": "home",
+     "duration": 20
+    }
+   ],
+   "lines": [
+    "Shoprite's queue on pay day is a mission, hey.",
+    "Don't walk the tracks. The Metrorail guys will shout."
+   ],
+   "hair_style": "bald",
+   "hair_color": "#1d1b24",
+   "height": 1.01,
+   "sleeves": "long"
+  },
+  {
+   "id": "npc_lent_h03_1",
+   "display_name": "Yusuf Isaacs",
+   "home_id": "lent_h03",
+   "role": "resident",
+   "shirt_color": "#7f8c8d",
+   "pants_color": "#4a4e6a",
+   "skin_color": "#9a6a45",
+   "walk_speed": 1.75,
+   "start_delay": 7.5,
+   "personality": "timid",
+   "active_hours": [
+    6,
+    22
+   ],
+   "schedule": [
+    {
+     "activity": "socializing",
+     "destination": "lent_church",
+     "duration": 18,
+     "window": [
+      8,
+      18
+     ]
+    },
+    {
+     "activity": "home",
+     "destination": "home",
+     "duration": 20
+    }
+   ],
+   "lines": [
+    "The wind brings all the sand over from Tafelsig.",
+    "The train's late again. It's always late."
+   ],
+   "hair_style": "doek",
+   "hair_color": "#2b1d16",
+   "height": 0.97,
+   "sleeves": "short"
+  },
+  {
+   "id": "npc_lent_h04_1",
+   "display_name": "Jolene Williams",
+   "home_id": "lent_h04",
+   "role": "resident",
+   "shirt_color": "#d35400",
+   "pants_color": "#4a4e6a",
+   "skin_color": "#8d5a3b",
+   "walk_speed": 1.68,
+   "start_delay": 4.2,
+   "personality": "gossip",
+   "active_hours": [
+    6,
+    22
+   ],
+   "schedule": [
+    {
+     "activity": "socializing",
+     "destination": "lent_courtyard",
+     "duration": 18,
+     "window": [
+      10,
+      21
+     ]
+    },
+    {
+     "activity": "home",
+     "destination": "home",
+     "duration": 20
+    }
+   ],
+   "lines": [
+    "Ja, nee, it's gatvol but it's home.",
+    "The civic centre's hall is full on Saturdays: weddings, funerals, the lot."
+   ],
+   "hair_style": "beanie",
+   "hair_color": "#c0392b",
+   "height": 0.97,
+   "sleeves": "short"
+  },
+  {
+   "id": "npc_lent_h04_2",
+   "display_name": "Yusuf Williams",
+   "home_id": "lent_h04",
+   "role": "resident",
+   "shirt_color": "#34495e",
+   "pants_color": "#1f2a36",
+   "skin_color": "#a7754f",
+   "walk_speed": 1.67,
+   "start_delay": 7.9,
+   "personality": "steady",
+   "active_hours": [
+    6,
+    22
+   ],
+   "schedule": [
+    {
+     "activity": "socializing",
+     "destination": "lent_courtyard",
+     "duration": 18,
+     "window": [
+      10,
+      21
+     ]
+    },
+    {
+     "activity": "home",
+     "destination": "home",
+     "duration": 20
+    }
+   ],
+   "lines": [
+    "My son plays at the Hyacinth field every afternoon.",
+    "You new around here? Say hello to Auntie Gloria at the spaza."
+   ],
+   "hair_style": "bald",
+   "hair_color": "#4a3426",
+   "height": 1.0,
+   "sleeves": "long"
+  },
+  {
+   "id": "npc_lent_h05_1",
+   "display_name": "Shafiek Salie",
+   "home_id": "lent_h05",
+   "role": "resident",
+   "shirt_color": "#d35400",
+   "pants_color": "#34495e",
+   "skin_color": "#b8865f",
+   "walk_speed": 1.76,
+   "start_delay": 14.0,
+   "personality": "steady",
+   "active_hours": [
+    6,
+    22
+   ],
+   "schedule": [
+    {
+     "activity": "socializing",
+     "destination": "lent_courtyard",
+     "duration": 18,
+     "window": [
+      10,
+      21
+     ]
+    },
+    {
+     "activity": "home",
+     "destination": "home",
+     "duration": 20
+    }
+   ],
+   "lines": [
+    "The wind brings all the sand over from Tafelsig.",
+    "Sunday we go to St Mary's, then lunch. That's the rule."
+   ],
+   "hair_style": "long",
+   "hair_color": "#2b1d16",
+   "height": 0.98,
+   "sleeves": "short"
+  },
+  {
+   "id": "npc_lent_h06_1",
+   "display_name": "Lameez Lakay",
+   "home_id": "lent_h06",
+   "role": "resident",
+   "shirt_color": "#f1c40f",
+   "pants_color": "#34495e",
+   "skin_color": "#7b4f33",
+   "walk_speed": 1.37,
+   "start_delay": 8.6,
+   "personality": "gossip",
+   "active_hours": [
+    6,
+    22
+   ],
+   "schedule": [
+    {
+     "activity": "socializing",
+     "destination": "lent_church",
+     "duration": 18,
+     "window": [
+      8,
+      18
+     ]
+    },
+    {
+     "activity": "home",
+     "destination": "home",
+     "duration": 20
+    }
+   ],
+   "lines": [
+    "Sunday we go to St Mary's, then lunch. That's the rule.",
+    "Ja, nee, it's gatvol but it's home."
+   ],
+   "hair_style": "doek",
+   "hair_color": "#2b1d16",
+   "height": 0.91,
+   "sleeves": "short"
+  },
+  {
+   "id": "npc_lent_h06_2",
+   "display_name": "Riyaad Lakay",
+   "home_id": "lent_h06",
+   "role": "resident",
+   "shirt_color": "#2980b9",
+   "pants_color": "#2c3e50",
+   "skin_color": "#b8865f",
+   "walk_speed": 1.67,
+   "start_delay": 9.5,
+   "personality": "gossip",
+   "active_hours": [
+    6,
+    22
+   ],
+   "schedule": [
+    {
+     "activity": "socializing",
+     "destination": "lent_courtyard",
+     "duration": 18,
+     "window": [
+      10,
+      21
+     ]
+    },
+    {
+     "activity": "home",
+     "destination": "home",
+     "duration": 20
+    }
+   ],
+   "lines": [
+    "Don't walk the tracks. The Metrorail guys will shout.",
+    "The wind brings all the sand over from Tafelsig."
+   ],
+   "hair_style": "doek",
+   "hair_color": "#1d1b24",
+   "height": 1.02,
+   "sleeves": "short"
+  },
+  {
+   "id": "npc_lent_h07_1",
+   "display_name": "Dillon Jaffer",
+   "home_id": "lent_h07",
+   "role": "resident",
+   "shirt_color": "#16a085",
+   "pants_color": "#34495e",
+   "skin_color": "#a7754f",
+   "walk_speed": 1.32,
+   "start_delay": 11.4,
+   "personality": "timid",
+   "active_hours": [
+    6,
+    22
+   ],
+   "schedule": [
+    {
+     "activity": "socializing",
+     "destination": "lent_courtyard",
+     "duration": 18,
+     "window": [
+      10,
+      21
+     ]
+    },
+    {
+     "activity": "home",
+     "destination": "home",
+     "duration": 20
+    }
+   ],
+   "lines": [
+    "Don't walk the tracks. The Metrorail guys will shout.",
+    "Sunday we go to St Mary's, then lunch. That's the rule."
+   ],
+   "hair_style": "bald",
+   "hair_color": "#1d1b24",
+   "height": 0.95,
+   "sleeves": "short"
+  },
+  {
+   "id": "npc_lent_h07_2",
+   "display_name": "Shafiek Jaffer",
+   "home_id": "lent_h07",
+   "role": "resident",
+   "shirt_color": "#7f8c8d",
+   "pants_color": "#4a4e6a",
+   "skin_color": "#6b4430",
+   "walk_speed": 1.8,
+   "start_delay": 11.1,
+   "personality": "steady",
+   "active_hours": [
+    6,
+    22
+   ],
+   "schedule": [
+    {
+     "activity": "socializing",
+     "destination": "lent_church",
+     "duration": 18,
+     "window": [
+      8,
+      18
+     ]
+    },
+    {
+     "activity": "home",
+     "destination": "home",
+     "duration": 20
+    }
+   ],
+   "lines": [
+    "Lentegeur used to be quieter, hey.",
+    "Shoprite's queue on pay day is a mission, hey."
+   ],
+   "hair_style": "doek",
+   "hair_color": "#4a3426",
+   "height": 0.95,
+   "sleeves": "short"
+  },
+  {
+   "id": "npc_lent_h08_1",
+   "display_name": "Dillon Daniels",
+   "home_id": "lent_h08",
+   "role": "resident",
+   "shirt_color": "#d35400",
+   "pants_color": "#2c3e50",
+   "skin_color": "#6b4430",
+   "walk_speed": 1.49,
+   "start_delay": 11.1,
+   "personality": "steady",
+   "active_hours": [
+    6,
+    22
+   ],
+   "schedule": [
+    {
+     "activity": "socializing",
+     "destination": "lent_courtyard",
+     "duration": 18,
+     "window": [
+      10,
+      21
+     ]
+    },
+    {
+     "activity": "home",
+     "destination": "home",
+     "duration": 20
+    }
+   ],
+   "lines": [
+    "The civic centre's hall is full on Saturdays: weddings, funerals, the lot.",
+    "Mind the taxis at the station, they stop wherever."
+   ],
+   "hair_style": "beanie",
+   "hair_color": "#1d1b24",
+   "height": 0.98,
+   "sleeves": "short"
+  },
+  {
+   "id": "npc_lent_h09_1",
+   "display_name": "Lameez Visagie",
+   "home_id": "lent_h09",
+   "role": "resident",
+   "shirt_color": "#34495e",
+   "pants_color": "#34495e",
+   "skin_color": "#9a6a45",
+   "walk_speed": 1.55,
+   "start_delay": 4.4,
+   "personality": "curious",
+   "active_hours": [
+    6,
+    22
+   ],
+   "schedule": [
+    {
+     "activity": "socializing",
+     "destination": "lent_church",
+     "duration": 18,
+     "window": [
+      8,
+      18
+     ]
+    },
+    {
+     "activity": "home",
+     "destination": "home",
+     "duration": 20
+    }
+   ],
+   "lines": [
+    "Sunday we go to St Mary's, then lunch. That's the rule.",
+    "You new around here? Say hello to Auntie Gloria at the spaza."
+   ],
+   "hair_style": "doek",
+   "hair_color": "#1d1b24",
+   "height": 0.95,
+   "sleeves": "long"
+  },
+  {
+   "id": "npc_lent_h10_1",
+   "display_name": "Faiza Petersen",
+   "home_id": "lent_h10",
+   "role": "resident",
+   "shirt_color": "#f1c40f",
+   "pants_color": "#1f2a36",
+   "skin_color": "#6b4430",
+   "walk_speed": 1.51,
+   "start_delay": 7.6,
+   "personality": "timid",
+   "active_hours": [
+    6,
+    22
+   ],
+   "schedule": [
+    {
+     "activity": "socializing",
+     "destination": "lent_courtyard",
+     "duration": 18,
+     "window": [
+      10,
+      21
+     ]
+    },
+    {
+     "activity": "home",
+     "destination": "home",
+     "duration": 20
+    }
+   ],
+   "lines": [
+    "Load shedding again? Then we braai.",
+    "The train's late again. It's always late."
+   ],
+   "hair_style": "doek",
+   "hair_color": "#4a3426",
+   "height": 0.92,
+   "sleeves": "short"
+  },
+  {
+   "id": "npc_lent_h14_1",
+   "display_name": "Dawood Adams",
+   "home_id": "lent_h14",
+   "role": "resident",
+   "shirt_color": "#8e44ad",
+   "pants_color": "#34495e",
+   "skin_color": "#7b4f33",
+   "walk_speed": 1.38,
+   "start_delay": 12.3,
+   "personality": "steady",
+   "active_hours": [
+    6,
+    22
+   ],
+   "schedule": [
+    {
+     "activity": "socializing",
+     "destination": "lent_church",
+     "duration": 18,
+     "window": [
+      8,
+      18
+     ]
+    },
+    {
+     "activity": "home",
+     "destination": "home",
+     "duration": 20
+    }
+   ],
+   "lines": [
+    "The wind brings all the sand over from Tafelsig.",
+    "Ag, these potholes on Hyacinth Avenue."
+   ],
+   "hair_style": "beanie",
+   "hair_color": "#1d1b24",
+   "height": 0.94,
+   "sleeves": "long"
+  },
+  {
+   "id": "npc_lent_h15_1",
+   "display_name": "Chantal Samuels",
+   "home_id": "lent_h15",
+   "role": "resident",
+   "shirt_color": "#8e44ad",
+   "pants_color": "#2c3e50",
+   "skin_color": "#b8865f",
+   "walk_speed": 1.53,
+   "start_delay": 12.6,
+   "personality": "steady",
+   "active_hours": [
+    6,
+    22
+   ],
+   "schedule": [
+    {
+     "activity": "socializing",
+     "destination": "lent_courtyard",
+     "duration": 18,
+     "window": [
+      10,
+      21
+     ]
+    },
+    {
+     "activity": "home",
+     "destination": "home",
+     "duration": 20
+    }
+   ],
+   "lines": [
+    "Mind the taxis at the station, they stop wherever.",
+    "Ag, these potholes on Hyacinth Avenue."
+   ],
+   "hair_style": "doek",
+   "hair_color": "#4a3426",
+   "height": 0.92,
+   "sleeves": "long"
+  },
+  {
+   "id": "npc_lent_h18_1",
+   "display_name": "Jerome Pietersen",
+   "home_id": "lent_h18",
+   "role": "resident",
+   "shirt_color": "#34495e",
+   "pants_color": "#4a4e6a",
+   "skin_color": "#9a6a45",
+   "walk_speed": 1.5,
+   "start_delay": 13.3,
+   "personality": "gossip",
+   "active_hours": [
+    6,
+    22
+   ],
+   "schedule": [
+    {
+     "activity": "socializing",
+     "destination": "lent_church",
+     "duration": 18,
+     "window": [
+      8,
+      18
+     ]
+    },
+    {
+     "activity": "home",
+     "destination": "home",
+     "duration": 20
+    }
+   ],
+   "lines": [
+    "My son plays at the Hyacinth field every afternoon.",
+    "My brother works at the hospital up the road."
+   ],
+   "hair_style": "beanie",
+   "hair_color": "#1d1b24",
+   "height": 0.96,
+   "sleeves": "long"
+  },
+  {
+   "id": "npc_lent_h19_1",
+   "display_name": "Faiza Cupido",
+   "home_id": "lent_h19",
+   "role": "resident",
+   "shirt_color": "#7f8c8d",
+   "pants_color": "#5d6d7e",
+   "skin_color": "#6b4430",
+   "walk_speed": 1.63,
+   "start_delay": 5.8,
+   "personality": "curious",
+   "active_hours": [
+    6,
+    22
+   ],
+   "schedule": [
+    {
+     "activity": "socializing",
+     "destination": "lent_church",
+     "duration": 18,
+     "window": [
+      8,
+      18
+     ]
+    },
+    {
+     "activity": "home",
+     "destination": "home",
+     "duration": 20
+    }
+   ],
+   "lines": [
+    "Load shedding again? Then we braai.",
+    "Shoprite's queue on pay day is a mission, hey."
+   ],
+   "hair_style": "long",
+   "hair_color": "#4a3426",
+   "height": 1.02,
+   "sleeves": "long"
+  },
+  {
+   "id": "npc_lent_h20_1",
+   "display_name": "Tyrone Arendse",
+   "home_id": "lent_h20",
+   "role": "resident",
+   "shirt_color": "#34495e",
+   "pants_color": "#4a4e6a",
+   "skin_color": "#8d5a3b",
+   "walk_speed": 1.77,
+   "start_delay": 3.4,
+   "personality": "gossip",
+   "active_hours": [
+    6,
+    22
+   ],
+   "schedule": [
+    {
+     "activity": "socializing",
+     "destination": "lent_courtyard",
+     "duration": 18,
+     "window": [
+      10,
+      21
+     ]
+    },
+    {
+     "activity": "home",
+     "destination": "home",
+     "duration": 20
+    }
+   ],
+   "lines": [
+    "My brother works at the hospital up the road.",
+    "Ja, nee, it's gatvol but it's home."
+   ],
+   "hair_style": "bald",
+   "hair_color": "#2b1d16",
+   "height": 1.0,
+   "sleeves": "short"
+  },
+  {
+   "id": "npc_lent_h22_1",
+   "display_name": "Jerome Davids",
+   "home_id": "lent_h22",
+   "role": "resident",
+   "shirt_color": "#34495e",
+   "pants_color": "#1f2a36",
+   "skin_color": "#a7754f",
+   "walk_speed": 1.43,
+   "start_delay": 2.5,
+   "personality": "steady",
+   "active_hours": [
+    6,
+    22
+   ],
+   "schedule": [
+    {
+     "activity": "socializing",
+     "destination": "lent_courtyard",
+     "duration": 18,
+     "window": [
+      10,
+      21
+     ]
+    },
+    {
+     "activity": "home",
+     "destination": "home",
+     "duration": 20
+    }
+   ],
+   "lines": [
+    "Sunday we go to St Mary's, then lunch. That's the rule.",
+    "The wind brings all the sand over from Tafelsig."
+   ],
+   "hair_style": "long",
+   "hair_color": "#1d1b24",
+   "height": 0.99,
+   "sleeves": "short"
+  },
+  {
+   "id": "npc_lent_h23_1",
+   "display_name": "Shafiek Ismail",
+   "home_id": "lent_h23",
+   "role": "resident",
+   "shirt_color": "#f1c40f",
+   "pants_color": "#34495e",
+   "skin_color": "#8d5a3b",
+   "walk_speed": 1.41,
+   "start_delay": 13.4,
+   "personality": "curious",
+   "active_hours": [
+    6,
+    22
+   ],
+   "schedule": [
+    {
+     "activity": "socializing",
+     "destination": "lent_courtyard",
+     "duration": 18,
+     "window": [
+      10,
+      21
+     ]
+    },
+    {
+     "activity": "home",
+     "destination": "home",
+     "duration": 20
+    }
+   ],
+   "lines": [
+    "My brother works at the hospital up the road.",
+    "My son plays at the Hyacinth field every afternoon."
+   ],
+   "hair_style": "beanie",
+   "hair_color": "#2b1d16",
+   "height": 0.95,
+   "sleeves": "long"
+  },
+  {
+   "id": "npc_lent_h24_1",
+   "display_name": "Bianca Plaatjies",
+   "home_id": "lent_h24",
+   "role": "resident",
+   "shirt_color": "#27ae60",
+   "pants_color": "#34495e",
+   "skin_color": "#7b4f33",
+   "walk_speed": 1.33,
+   "start_delay": 13.7,
+   "personality": "timid",
+   "active_hours": [
+    6,
+    22
+   ],
+   "schedule": [
+    {
+     "activity": "socializing",
+     "destination": "lent_courtyard",
+     "duration": 18,
+     "window": [
+      10,
+      21
+     ]
+    },
+    {
+     "activity": "home",
+     "destination": "home",
+     "duration": 20
+    }
+   ],
+   "lines": [
+    "Mind the taxis at the station, they stop wherever.",
+    "Ja, nee, it's gatvol but it's home."
+   ],
+   "hair_style": "doek",
+   "hair_color": "#4a3426",
+   "height": 0.91,
+   "sleeves": "long"
+  },
+  {
+   "id": "npc_lent_gloria",
+   "display_name": "Auntie Gloria Samuels",
+   "home_id": "lent_h21",
+   "role": "resident",
+   "shirt_color": "#27ae60",
+   "pants_color": "#1f2a36",
+   "skin_color": "#6b4430",
+   "walk_speed": 1.14,
+   "start_delay": 13.8,
+   "personality": "gossip",
+   "active_hours": [
+    6,
+    22
+   ],
+   "schedule": [
+    {
+     "activity": "working",
+     "destination": "lent_spaza",
+     "duration": 50,
+     "window": [
+      7,
+      19
+     ]
+    },
+    {
+     "activity": "socializing",
+     "destination": "lent_spaza",
+     "duration": 15,
+     "window": [
+      10,
+      17
+     ]
+    },
+    {
+     "activity": "home",
+     "destination": "home",
+     "duration": 20
+    }
+   ],
+   "lines": [
+    "Welcome to Lentegeur, my skat. Mind the sand.",
+    "The spaza's open from six. Bread, airtime, gossip: everything."
+   ],
+   "hair_style": "doek",
+   "hair_color": "#c0392b",
+   "height": 0.94,
+   "sleeves": "long"
+  },
+  {
+   "id": "npc_lent_basil",
+   "display_name": "Oom Basil Cupido",
+   "home_id": "lent_h09",
+   "role": "resident",
+   "shirt_color": "#16a085",
+   "pants_color": "#2c3e50",
+   "skin_color": "#6b4430",
+   "walk_speed": 1.48,
+   "start_delay": 5.4,
+   "personality": "steady",
+   "active_hours": [
+    6,
+    22
+   ],
+   "schedule": [
+    {
+     "activity": "working",
+     "destination": "lent_barber",
+     "duration": 45,
+     "window": [
+      8,
+      18
+     ]
+    },
+    {
+     "activity": "home",
+     "destination": "home",
+     "duration": 20
+    }
+   ],
+   "lines": [
+    "Fade Station: sharpest cuts between the station and the Civic Centre.",
+    "Sit, sit. Who's next?"
+   ],
+   "hair_style": "doek",
+   "hair_color": "#1d1b24",
+   "height": 0.93,
+   "sleeves": "long"
+  },
+  {
+   "id": "npc_lent_thando",
+   "display_name": "Mr Thando Mbele",
+   "home_id": "lent_h12",
+   "role": "resident",
+   "shirt_color": "#f1c40f",
+   "pants_color": "#34495e",
+   "skin_color": "#8d5a3b",
+   "walk_speed": 1.42,
+   "start_delay": 3.6,
+   "personality": "tough",
+   "active_hours": [
+    6,
+    22
+   ],
+   "schedule": [
+    {
+     "activity": "working",
+     "destination": "lent_taxi",
+     "duration": 60,
+     "window": [
+      6,
+      20
+     ]
+    },
+    {
+     "activity": "waiting",
+     "destination": "lent_station",
+     "duration": 20,
+     "window": [
+      6,
+      20
+     ]
+    },
+    {
+     "activity": "home",
+     "destination": "home",
+     "duration": 20
+    }
+   ],
+   "lines": [
+    "Eish, the rank is full. Wait your turn.",
+    "Nobody gets in my taxi without paying. Nobody."
+   ],
+   "hair_style": "beanie",
+   "hair_color": "#2b1d16",
+   "height": 0.93,
+   "sleeves": "long"
+  },
+  {
+   "id": "npc_lent_marion",
+   "display_name": "Sister Marion Arendse",
+   "home_id": "lent_h24",
+   "role": "resident",
+   "shirt_color": "#e67e22",
+   "pants_color": "#34495e",
+   "skin_color": "#a7754f",
+   "walk_speed": 1.23,
+   "start_delay": 13.5,
+   "personality": "timid",
+   "active_hours": [
+    6,
+    22
+   ],
+   "schedule": [
+    {
+     "activity": "socializing",
+     "destination": "lent_church",
+     "duration": 40,
+     "window": [
+      8,
+      18
+     ]
+    },
+    {
+     "activity": "socializing",
+     "destination": "lent_courtyard",
+     "duration": 25,
+     "window": [
+      10,
+      16
+     ]
+    },
+    {
+     "activity": "home",
+     "destination": "home",
+     "duration": 20
+    }
+   ],
+   "lines": [
+    "God sees everything, my child. Even the corners.",
+    "Saturday the hall is full of weddings. Sunday it's full of us."
+   ],
+   "hair_style": "doek",
+   "hair_color": "#1d1b24",
+   "height": 0.92,
+   "sleeves": "short"
+  },
+  {
+   "id": "npc_lent_ricky",
+   "display_name": "Ricky Davids",
+   "home_id": "lent_h17",
+   "role": "resident",
+   "shirt_color": "#c0392b",
+   "pants_color": "#5d6d7e",
+   "skin_color": "#a7754f",
+   "walk_speed": 1.32,
+   "start_delay": 3.8,
+   "personality": "curious",
+   "active_hours": [
+    6,
+    22
+   ],
+   "schedule": [
+    {
+     "activity": "playing",
+     "destination": "lent_field",
+     "duration": 45,
+     "window": [
+      14,
+      20
+     ]
+    },
+    {
+     "activity": "relaxing",
+     "destination": "lent_field",
+     "duration": 15,
+     "window": [
+      10,
+      14
+     ]
+    },
+    {
+     "activity": "home",
+     "destination": "home",
+     "duration": 20
+    }
+   ],
+   "lines": [
+    "Hyacinth field, every afternoon. Come kick a ball.",
+    "My brother says the Laaities are watching the rank."
+   ],
+   "hair_style": "bald",
+   "hair_color": "#2b1d16",
+   "height": 0.99,
+   "sleeves": "short"
+  },
+  {
+   "id": "npc_lent_zainab",
+   "display_name": "Zainab Gamiet",
+   "home_id": "lent_h16",
+   "role": "resident",
+   "shirt_color": "#c0392b",
+   "pants_color": "#1f2a36",
+   "skin_color": "#9a6a45",
+   "walk_speed": 1.74,
+   "start_delay": 2.5,
+   "personality": "gossip",
+   "active_hours": [
+    6,
+    22
+   ],
+   "schedule": [
+    {
+     "activity": "shopping",
+     "destination": "lent_shoprite",
+     "duration": 25,
+     "window": [
+      8,
+      19
+     ]
+    },
+    {
+     "activity": "socializing",
+     "destination": "lent_spaza",
+     "duration": 20,
+     "window": [
+      10,
+      17
+     ]
+    },
+    {
+     "activity": "home",
+     "destination": "home",
+     "duration": 20
+    }
+   ],
+   "lines": [
+    "Shoprite's cold chain broke again, so the chicken's cheap today.",
+    "I heard the Laaities want the whole rank."
+   ],
+   "hair_style": "short",
+   "hair_color": "#1d1b24",
+   "height": 0.91,
+   "sleeves": "short"
+  },
+  {
+   "id": "npc_lent_yusuf",
+   "display_name": "Yusuf Jaffer",
+   "home_id": "lent_h13",
+   "role": "resident",
+   "shirt_color": "#2980b9",
+   "pants_color": "#34495e",
+   "skin_color": "#9a6a45",
+   "walk_speed": 1.56,
+   "start_delay": 11.4,
+   "personality": "steady",
+   "active_hours": [
+    6,
+    22
+   ],
+   "schedule": [
+    {
+     "activity": "waiting",
+     "destination": "lent_station",
+     "duration": 30,
+     "window": [
+      5,
+      9
+     ]
+    },
+    {
+     "activity": "working",
+     "destination": "lent_taxi",
+     "duration": 25,
+     "window": [
+      9,
+      17
+     ]
+    },
+    {
+     "activity": "home",
+     "destination": "home",
+     "duration": 20
+    }
+   ],
+   "lines": [
+    "Seven-ten train. Never on time.",
+    "I load the shelves for Auntie Gloria. Don't touch the airtime."
+   ],
+   "hair_style": "bald",
+   "hair_color": "#1d1b24",
+   "height": 0.94,
+   "sleeves": "short"
+  },
+  {
+   "id": "npc_lent_tyrone",
+   "display_name": "Tyrone 'Station' Hendricks",
+   "home_id": "lent_h11",
+   "role": "crew",
+   "faction_id": "tortel_crew",
+   "shirt_color": "#7f8c8d",
+   "pants_color": "#4a4e6a",
+   "skin_color": "#9a6a45",
+   "walk_speed": 1.49,
+   "start_delay": 3.4,
+   "personality": "tough",
+   "active_hours": [
+    10,
+    2
+   ],
+   "schedule": [
+    {
+     "activity": "guard",
+     "destination": "lent_taxi",
+     "duration": 40,
+     "window": [
+      17,
+      2
+     ]
+    },
+    {
+     "activity": "socializing",
+     "destination": "lent_courtyard",
+     "duration": 25
+    },
+    {
+     "activity": "home",
+     "destination": "home",
+     "duration": 20
+    }
+   ],
+   "lines": [
+    "Keep walking.",
+    "The rank is Laaities business."
+   ],
+   "hair_style": "beanie",
+   "hair_color": "#1d1b24",
+   "height": 0.94,
+   "sleeves": "long"
+  },
+  {
+   "id": "npc_lent_crew_2",
+   "display_name": "Dillon 'Bokkie' Pietersen",
+   "home_id": "lent_h11",
+   "role": "crew",
+   "faction_id": "tortel_crew",
+   "shirt_color": "#f1c40f",
+   "pants_color": "#1f2a36",
+   "skin_color": "#9a6a45",
+   "walk_speed": 1.42,
+   "start_delay": 13.5,
+   "personality": "tough",
+   "active_hours": [
+    10,
+    2
+   ],
+   "schedule": [
+    {
+     "activity": "guard",
+     "destination": "lent_taxi",
+     "duration": 40,
+     "window": [
+      17,
+      2
+     ]
+    },
+    {
+     "activity": "socializing",
+     "destination": "lent_courtyard",
+     "duration": 25
+    },
+    {
+     "activity": "home",
+     "destination": "home",
+     "duration": 20
+    }
+   ],
+   "lines": [
+    "Keep walking.",
+    "The rank is Laaities business."
+   ],
+   "hair_style": "beanie",
+   "hair_color": "#4a3426",
+   "height": 1.01,
+   "sleeves": "short"
+  },
+  {
+   "id": "npc_lent_crew_3",
+   "display_name": "Keenan 'Flip' Julies",
+   "home_id": "lent_h11",
+   "role": "crew",
+   "faction_id": "tortel_crew",
+   "shirt_color": "#8e44ad",
+   "pants_color": "#34495e",
+   "skin_color": "#9a6a45",
+   "walk_speed": 1.51,
+   "start_delay": 10.8,
+   "personality": "tough",
+   "active_hours": [
+    10,
+    2
+   ],
+   "schedule": [
+    {
+     "activity": "guard",
+     "destination": "lent_taxi",
+     "duration": 40,
+     "window": [
+      17,
+      2
+     ]
+    },
+    {
+     "activity": "socializing",
+     "destination": "lent_courtyard",
+     "duration": 25
+    },
+    {
+     "activity": "home",
+     "destination": "home",
+     "duration": 20
+    }
+   ],
+   "lines": [
+    "Keep walking.",
+    "The rank is Laaities business."
+   ],
+   "hair_style": "beanie",
+   "hair_color": "#4a3426",
+   "height": 0.92,
+   "sleeves": "short"
+  }
+ ]
+}

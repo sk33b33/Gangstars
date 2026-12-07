@@ -1,0 +1,133 @@
+{
+ "missions": [
+  {
+   "id": "lent_arrival",
+   "title": "The Lentegeur Line",
+   "giver": "npc_lent_gloria",
+   "intro": "Auntie Gloria: \"So you're the one from Westridge. Lentegeur is a long walk from home, my skat. Walk the line: the station, the Civic Centre, then greet Oom Basil at Fade Station.\"",
+   "description": "Get to know Lentegeur.",
+   "objectives": [
+    {
+     "id": "station",
+     "type": "visit",
+     "target": "lent_station",
+     "radius": 6,
+     "text": "See Lentegeur station"
+    },
+    {
+     "id": "civic",
+     "type": "visit",
+     "target": "lent_civic",
+     "radius": 8,
+     "text": "Walk past the Civic Centre"
+    },
+    {
+     "id": "basil",
+     "type": "talk_to",
+     "target": "npc_lent_basil",
+     "allow_knock": true,
+     "text": "Greet Oom Basil at Fade Station"
+    }
+   ],
+   "rewards": {
+    "cash": 80,
+    "reputation": 10,
+    "influence": {
+     "district_lentegeur": 10
+    },
+    "relationship": {
+     "npc_lent_gloria": 10
+    }
+   }
+  },
+  {
+   "id": "lent_parcel",
+   "title": "Basil's Parcel",
+   "giver": "npc_lent_basil",
+   "prerequisites": {
+    "missions": [
+     "lent_arrival"
+    ]
+   },
+   "intro": "Oom Basil: \"My new clippers are at the Westridge cafe, the auntie there is keeping the parcel for me. Fetch it before they close, and no detours.\"",
+   "description": "A cross-district errand for the barber.",
+   "time_limit_minutes": 300,
+   "fail_text": "The cafe closed. Basil cuts with scissors today and he is not happy.",
+   "objectives": [
+    {
+     "id": "fetch",
+     "type": "visit",
+     "target": "poi_shop",
+     "radius": 3,
+     "text": "Fetch the parcel from the Westridge cafe (Westridge)"
+    },
+    {
+     "id": "return",
+     "type": "talk_to",
+     "target": "npc_lent_basil",
+     "allow_knock": true,
+     "text": "Bring it to Oom Basil in Lentegeur"
+    }
+   ],
+   "rewards": {
+    "cash": 170,
+    "reputation": 8,
+    "influence": {
+     "district_lentegeur": 10
+    },
+    "relationship": {
+     "npc_lent_basil": 15
+    }
+   }
+  },
+  {
+   "id": "lent_the_rank",
+   "title": "The Station Rank",
+   "giver": "npc_lent_thando",
+   "prerequisites": {
+    "missions": [
+     "lent_parcel"
+    ]
+   },
+   "intro": "Mr Mbele: \"The Laaities' boys have been taxing my drivers at the rank. Talk to Tyrone, then stand on that rank with your crew after dark. Let them see the rank belongs to the people who work it.\"",
+   "description": "Make the rank safe for the drivers.",
+   "objectives": [
+    {
+     "id": "tyrone",
+     "type": "talk_to",
+     "target": "npc_lent_tyrone",
+     "allow_knock": true,
+     "text": "Talk to Tyrone about the rank"
+    },
+    {
+     "id": "hold",
+     "type": "hold",
+     "target": "lent_taxi",
+     "radius": 7,
+     "minutes": 20,
+     "window": [
+      19,
+      2
+     ],
+     "with_crew": true,
+     "text": "Hold the station rank with your crew after dark"
+    }
+   ],
+   "rewards": {
+    "reputation": 15,
+    "crew_influence": 10,
+    "influence": {
+     "district_lentegeur": 25
+    },
+    "recruit": "npc_lent_ricky",
+    "relationship": {
+     "npc_lent_thando": 15,
+     "npc_lent_ricky": 20
+    }
+   },
+   "intro_by_crew": {
+    "tortel_crew": "Mr Mbele: \"I know you run with the Laaities, but your boys are taxing my drivers. Talk to Tyrone, then stand on that rank with your crew and show them it's agreed.\""
+   }
+  }
+ ]
+}

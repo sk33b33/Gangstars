@@ -1,0 +1,877 @@
+{
+ "district_id": "district_lentegeur",
+ "houses": [
+  {
+   "id": "lent_h01",
+   "number": 1,
+   "street": "Afrikaner Close",
+   "district_id": "district_lentegeur",
+   "display_name": "Hendricks family",
+   "kit": "double_garage",
+   "position": [
+    560.9,
+    -1713.98
+   ],
+   "facing": "north",
+   "plot_size": [
+    16,
+    14
+   ],
+   "wall_color": "#e0d0b0",
+   "roof": "ibr",
+   "fence": "palisade",
+   "fence_color": "#e0d0b0",
+   "occupancy": "occupied",
+   "ownership": "neutral",
+   "occupant_ids": [
+    "npc_lent_h01_1",
+    "npc_lent_h01_2"
+   ],
+   "props": {
+    "yard": "sand",
+    "bin": true,
+    "dish": false,
+    "washing": true,
+    "wendy": false,
+    "tree": false,
+    "gate": true
+   },
+   "real_id": "h_2_-9_116"
+  },
+  {
+   "id": "lent_h02",
+   "number": 3,
+   "street": "Afrikaner Close",
+   "district_id": "district_lentegeur",
+   "display_name": "Moerat family",
+   "kit": "cottage",
+   "position": [
+    584.7,
+    -1692.95
+   ],
+   "facing": "north",
+   "plot_size": [
+    11,
+    14
+   ],
+   "wall_color": "#c9d6c2",
+   "roof": "tiles",
+   "fence": "palisade",
+   "fence_color": "#56606e",
+   "occupancy": "occupied",
+   "ownership": "neutral",
+   "occupant_ids": [
+    "npc_lent_h02_1"
+   ],
+   "props": {
+    "yard": "paved",
+    "bin": true,
+    "dish": false,
+    "washing": true,
+    "wendy": false,
+    "tree": false,
+    "gate": true
+   },
+   "real_id": "h_2_-9_89"
+  },
+  {
+   "id": "lent_h03",
+   "number": 1,
+   "street": "Bluebell Street",
+   "district_id": "district_lentegeur",
+   "display_name": "Isaacs family",
+   "kit": "cottage",
+   "position": [
+    438.1,
+    -1850.45
+   ],
+   "facing": "north",
+   "plot_size": [
+    10,
+    14
+   ],
+   "wall_color": "#f0c8a8",
+   "roof": "ibr",
+   "fence": "precast",
+   "fence_color": "#56606e",
+   "occupancy": "occupied",
+   "ownership": "neutral",
+   "occupant_ids": [
+    "npc_lent_h03_1"
+   ],
+   "props": {
+    "yard": "sand",
+    "bin": true,
+    "dish": false,
+    "washing": true,
+    "wendy": false,
+    "tree": true,
+    "gate": true
+   },
+   "real_id": "h_2_-10_0"
+  },
+  {
+   "id": "lent_h04",
+   "number": 3,
+   "street": "Bluebell Street",
+   "district_id": "district_lentegeur",
+   "display_name": "Williams family",
+   "kit": "double_garage",
+   "position": [
+    425.57,
+    -1825.32
+   ],
+   "facing": "north",
+   "plot_size": [
+    16,
+    14
+   ],
+   "wall_color": "#c9d6c2",
+   "roof": "tiles",
+   "fence": "stone",
+   "fence_color": "#c9d6c2",
+   "occupancy": "occupied",
+   "ownership": "neutral",
+   "occupant_ids": [
+    "npc_lent_h04_1",
+    "npc_lent_h04_2"
+   ],
+   "props": {
+    "yard": "paved",
+    "bin": true,
+    "dish": true,
+    "washing": true,
+    "wendy": false,
+    "tree": false,
+    "gate": true
+   },
+   "real_id": "h_2_-10_3"
+  },
+  {
+   "id": "lent_h05",
+   "number": 5,
+   "street": "Bluebell Street",
+   "district_id": "district_lentegeur",
+   "display_name": "Salie family",
+   "kit": "cottage",
+   "position": [
+    456.73,
+    -1834.0
+   ],
+   "facing": "north",
+   "plot_size": [
+    10,
+    14
+   ],
+   "wall_color": "#d8d8d0",
+   "roof": "tiles",
+   "fence": "precast",
+   "fence_color": "#d8d8d0",
+   "occupancy": "occupied",
+   "ownership": "neutral",
+   "occupant_ids": [
+    "npc_lent_h05_1"
+   ],
+   "props": {
+    "yard": "sand",
+    "bin": true,
+    "dish": true,
+    "washing": true,
+    "wendy": false,
+    "tree": true,
+    "gate": true
+   },
+   "real_id": "h_2_-10_65"
+  },
+  {
+   "id": "lent_h06",
+   "number": 7,
+   "street": "Bluebell Street",
+   "district_id": "district_lentegeur",
+   "display_name": "Lakay family",
+   "kit": "cottage",
+   "position": [
+    451.8,
+    -1803.65
+   ],
+   "facing": "north",
+   "plot_size": [
+    10,
+    14
+   ],
+   "wall_color": "#d8d8d0",
+   "roof": "ibr",
+   "fence": "palisade",
+   "fence_color": "#d8d8d0",
+   "occupancy": "occupied",
+   "ownership": "neutral",
+   "occupant_ids": [
+    "npc_lent_h06_1",
+    "npc_lent_h06_2"
+   ],
+   "props": {
+    "yard": "lawn",
+    "bin": true,
+    "dish": false,
+    "washing": true,
+    "wendy": true,
+    "tree": false,
+    "gate": true
+   },
+   "real_id": "h_2_-10_24"
+  },
+  {
+   "id": "lent_h07",
+   "number": 9,
+   "street": "Bluebell Street",
+   "district_id": "district_lentegeur",
+   "display_name": "Jaffer family",
+   "kit": "cottage",
+   "position": [
+    478.35,
+    -1808.47
+   ],
+   "facing": "north",
+   "plot_size": [
+    9,
+    14
+   ],
+   "wall_color": "#d8d8d0",
+   "roof": "ibr",
+   "fence": "precast",
+   "fence_color": "#56606e",
+   "occupancy": "occupied",
+   "ownership": "neutral",
+   "occupant_ids": [
+    "npc_lent_h07_1",
+    "npc_lent_h07_2"
+   ],
+   "props": {
+    "yard": "sand",
+    "bin": true,
+    "dish": false,
+    "washing": true,
+    "wendy": true,
+    "tree": false,
+    "gate": true
+   },
+   "real_id": "h_2_-10_1"
+  },
+  {
+   "id": "lent_h08",
+   "number": 11,
+   "street": "Bluebell Street",
+   "district_id": "district_lentegeur",
+   "display_name": "Daniels family",
+   "kit": "single_hip",
+   "position": [
+    491.17,
+    -1776.22
+   ],
+   "facing": "north",
+   "plot_size": [
+    14,
+    14
+   ],
+   "wall_color": "#d8d8d0",
+   "roof": "tiles",
+   "fence": "palisade",
+   "fence_color": "#d8d8d0",
+   "occupancy": "occupied",
+   "ownership": "neutral",
+   "occupant_ids": [
+    "npc_lent_h08_1"
+   ],
+   "props": {
+    "yard": "sand",
+    "bin": true,
+    "dish": false,
+    "washing": true,
+    "wendy": true,
+    "tree": false,
+    "gate": true
+   },
+   "real_id": "h_2_-9_32"
+  },
+  {
+   "id": "lent_h09",
+   "number": 13,
+   "street": "Bluebell Street",
+   "district_id": "district_lentegeur",
+   "display_name": "Visagie family",
+   "kit": "row_house",
+   "position": [
+    534.67,
+    -1811.17
+   ],
+   "facing": "north",
+   "plot_size": [
+    15,
+    14
+   ],
+   "wall_color": "#c9d6c2",
+   "roof": "tiles",
+   "fence": "stone",
+   "fence_color": "#56606e",
+   "occupancy": "occupied",
+   "ownership": "neutral",
+   "occupant_ids": [
+    "npc_lent_basil",
+    "npc_lent_h09_1"
+   ],
+   "props": {
+    "yard": "sand",
+    "bin": true,
+    "dish": false,
+    "washing": true,
+    "wendy": false,
+    "tree": false,
+    "gate": true
+   },
+   "real_id": "h_2_-10_39"
+  },
+  {
+   "id": "lent_h10",
+   "number": 15,
+   "street": "Bluebell Street",
+   "district_id": "district_lentegeur",
+   "display_name": "Petersen family",
+   "kit": "row_house",
+   "position": [
+    515.65,
+    -1782.3
+   ],
+   "facing": "north",
+   "plot_size": [
+    15,
+    14
+   ],
+   "wall_color": "#f0c8a8",
+   "roof": "tiles",
+   "fence": "precast",
+   "fence_color": "#f0c8a8",
+   "occupancy": "occupied",
+   "ownership": "neutral",
+   "occupant_ids": [
+    "npc_lent_h10_1"
+   ],
+   "props": {
+    "yard": "lawn",
+    "bin": true,
+    "dish": false,
+    "washing": true,
+    "wendy": false,
+    "tree": false,
+    "gate": true
+   },
+   "real_id": "h_2_-9_0"
+  },
+  {
+   "id": "lent_h11",
+   "number": 1,
+   "street": "Crocus Street",
+   "district_id": "district_lentegeur",
+   "display_name": "Julies block",
+   "kit": "row_house",
+   "position": [
+    892.62,
+    -1959.75
+   ],
+   "facing": "north",
+   "plot_size": [
+    11,
+    14
+   ],
+   "wall_color": "#d9c3d8",
+   "roof": "ibr",
+   "fence": "precast",
+   "fence_color": "#d9c3d8",
+   "occupancy": "occupied",
+   "ownership": "hostile",
+   "occupant_ids": [
+    "npc_lent_tyrone",
+    "npc_lent_crew_2",
+    "npc_lent_crew_3"
+   ],
+   "props": {
+    "yard": "lawn",
+    "bin": true,
+    "dish": true,
+    "washing": true,
+    "wendy": false,
+    "tree": false,
+    "gate": true
+   },
+   "real_id": "h_4_-10_12"
+  },
+  {
+   "id": "lent_h12",
+   "number": 3,
+   "street": "Crocus Street",
+   "district_id": "district_lentegeur",
+   "display_name": "Africa family",
+   "kit": "row_house",
+   "position": [
+    892.25,
+    -1934.65
+   ],
+   "facing": "north",
+   "plot_size": [
+    14,
+    14
+   ],
+   "wall_color": "#c9d6c2",
+   "roof": "ibr",
+   "fence": "stone",
+   "fence_color": "#c9d6c2",
+   "occupancy": "occupied",
+   "ownership": "neutral",
+   "occupant_ids": [
+    "npc_lent_thando"
+   ],
+   "props": {
+    "yard": "sand",
+    "bin": true,
+    "dish": true,
+    "washing": true,
+    "wendy": false,
+    "tree": true,
+    "gate": true
+   },
+   "real_id": "h_4_-10_46"
+  },
+  {
+   "id": "lent_h13",
+   "number": 1,
+   "street": "Firethorn Road",
+   "district_id": "district_lentegeur",
+   "display_name": "Gamiet family",
+   "kit": "double_garage",
+   "position": [
+    864.4,
+    -2002.9
+   ],
+   "facing": "north",
+   "plot_size": [
+    16,
+    14
+   ],
+   "wall_color": "#f0c8a8",
+   "roof": "ibr",
+   "fence": "precast",
+   "fence_color": "#f0c8a8",
+   "occupancy": "occupied",
+   "ownership": "neutral",
+   "occupant_ids": [
+    "npc_lent_yusuf"
+   ],
+   "props": {
+    "yard": "sand",
+    "bin": true,
+    "dish": false,
+    "washing": false,
+    "wendy": false,
+    "tree": false,
+    "gate": true
+   },
+   "real_id": "h_4_-11_7"
+  },
+  {
+   "id": "lent_h14",
+   "number": 1,
+   "street": "Gousblom",
+   "district_id": "district_lentegeur",
+   "display_name": "Adams family",
+   "kit": "single_hip",
+   "position": [
+    388.72,
+    -1869.13
+   ],
+   "facing": "north",
+   "plot_size": [
+    15,
+    14
+   ],
+   "wall_color": "#f0c8a8",
+   "roof": "tiles",
+   "fence": "stone",
+   "fence_color": "#f0c8a8",
+   "occupancy": "occupied",
+   "ownership": "neutral",
+   "occupant_ids": [
+    "npc_lent_h14_1"
+   ],
+   "props": {
+    "yard": "lawn",
+    "bin": true,
+    "dish": true,
+    "washing": true,
+    "wendy": false,
+    "tree": false,
+    "gate": true
+   },
+   "real_id": "h_1_-10_24"
+  },
+  {
+   "id": "lent_h15",
+   "number": 3,
+   "street": "Gousblom",
+   "district_id": "district_lentegeur",
+   "display_name": "Samuels family",
+   "kit": "cottage",
+   "position": [
+    414.15,
+    -1874.45
+   ],
+   "facing": "north",
+   "plot_size": [
+    10,
+    14
+   ],
+   "wall_color": "#d9c3d8",
+   "roof": "tiles",
+   "fence": "precast",
+   "fence_color": "#56606e",
+   "occupancy": "occupied",
+   "ownership": "neutral",
+   "occupant_ids": [
+    "npc_lent_h15_1"
+   ],
+   "props": {
+    "yard": "paved",
+    "bin": true,
+    "dish": false,
+    "washing": true,
+    "wendy": false,
+    "tree": false,
+    "gate": true
+   },
+   "real_id": "h_2_-10_43"
+  },
+  {
+   "id": "lent_h16",
+   "number": 1,
+   "street": "Hibiscus",
+   "district_id": "district_lentegeur",
+   "display_name": "Abrahams family",
+   "kit": "single_hip",
+   "position": [
+    710.3,
+    -1670.3
+   ],
+   "facing": "north",
+   "plot_size": [
+    14,
+    14
+   ],
+   "wall_color": "#b7c9d8",
+   "roof": "ibr",
+   "fence": "precast",
+   "fence_color": "#b7c9d8",
+   "occupancy": "occupied",
+   "ownership": "neutral",
+   "occupant_ids": [
+    "npc_lent_zainab"
+   ],
+   "props": {
+    "yard": "sand",
+    "bin": true,
+    "dish": false,
+    "washing": true,
+    "wendy": true,
+    "tree": false,
+    "gate": true
+   },
+   "real_id": "h_3_-9_8"
+  },
+  {
+   "id": "lent_h17",
+   "number": 1,
+   "street": "Hyacinth Avenue",
+   "district_id": "district_lentegeur",
+   "display_name": "Jacobs family",
+   "kit": "cottage",
+   "position": [
+    929.38,
+    -2067.57
+   ],
+   "facing": "north",
+   "plot_size": [
+    10,
+    14
+   ],
+   "wall_color": "#e0d0b0",
+   "roof": "tiles",
+   "fence": "precast",
+   "fence_color": "#56606e",
+   "occupancy": "occupied",
+   "ownership": "neutral",
+   "occupant_ids": [
+    "npc_lent_ricky"
+   ],
+   "props": {
+    "yard": "sand",
+    "bin": true,
+    "dish": true,
+    "washing": false,
+    "wendy": false,
+    "tree": false,
+    "gate": true
+   },
+   "real_id": "h_4_-11_75"
+  },
+  {
+   "id": "lent_h18",
+   "number": 1,
+   "street": "Keurboom Road",
+   "district_id": "district_lentegeur",
+   "display_name": "Pietersen family",
+   "kit": "double_semi",
+   "position": [
+    384.52,
+    -1935.15
+   ],
+   "facing": "north",
+   "plot_size": [
+    16,
+    14
+   ],
+   "wall_color": "#d8d8d0",
+   "roof": "ibr",
+   "fence": "stone",
+   "fence_color": "#d8d8d0",
+   "occupancy": "occupied",
+   "ownership": "neutral",
+   "occupant_ids": [
+    "npc_lent_h18_1"
+   ],
+   "props": {
+    "yard": "sand",
+    "bin": true,
+    "dish": false,
+    "washing": true,
+    "wendy": false,
+    "tree": false,
+    "gate": true
+   },
+   "real_id": "h_1_-10_76"
+  },
+  {
+   "id": "lent_h19",
+   "number": 3,
+   "street": "Keurboom Road",
+   "district_id": "district_lentegeur",
+   "display_name": "Cupido family",
+   "kit": "double_garage",
+   "position": [
+    421.59,
+    -1935.44
+   ],
+   "facing": "north",
+   "plot_size": [
+    16,
+    14
+   ],
+   "wall_color": "#efe2b0",
+   "roof": "tiles",
+   "fence": "stone",
+   "fence_color": "#56606e",
+   "occupancy": "occupied",
+   "ownership": "neutral",
+   "occupant_ids": [
+    "npc_lent_h19_1"
+   ],
+   "props": {
+    "yard": "paved",
+    "bin": true,
+    "dish": true,
+    "washing": true,
+    "wendy": false,
+    "tree": false,
+    "gate": true
+   },
+   "real_id": "h_2_-10_2"
+  },
+  {
+   "id": "lent_h20",
+   "number": 1,
+   "street": "Lavender Street",
+   "district_id": "district_lentegeur",
+   "display_name": "Arendse family",
+   "kit": "row_house",
+   "position": [
+    534.3,
+    -1764.39
+   ],
+   "facing": "north",
+   "plot_size": [
+    13,
+    14
+   ],
+   "wall_color": "#e0d0b0",
+   "roof": "tiles",
+   "fence": "palisade",
+   "fence_color": "#56606e",
+   "occupancy": "occupied",
+   "ownership": "neutral",
+   "occupant_ids": [
+    "npc_lent_h20_1"
+   ],
+   "props": {
+    "yard": "lawn",
+    "bin": true,
+    "dish": true,
+    "washing": true,
+    "wendy": false,
+    "tree": false,
+    "gate": true
+   },
+   "real_id": "h_2_-9_21"
+  },
+  {
+   "id": "lent_h21",
+   "number": 3,
+   "street": "Lavender Street",
+   "district_id": "district_lentegeur",
+   "display_name": "Solomons family",
+   "kit": "single_hip",
+   "position": [
+    582.05,
+    -1725.78
+   ],
+   "facing": "north",
+   "plot_size": [
+    14,
+    14
+   ],
+   "wall_color": "#b7c9d8",
+   "roof": "ibr",
+   "fence": "precast",
+   "fence_color": "#b7c9d8",
+   "occupancy": "occupied",
+   "ownership": "neutral",
+   "occupant_ids": [
+    "npc_lent_gloria"
+   ],
+   "props": {
+    "yard": "sand",
+    "bin": true,
+    "dish": false,
+    "washing": true,
+    "wendy": true,
+    "tree": false,
+    "gate": true
+   },
+   "real_id": "h_2_-9_68"
+  },
+  {
+   "id": "lent_h22",
+   "number": 1,
+   "street": "Sunflower Road",
+   "district_id": "district_lentegeur",
+   "display_name": "Davids family",
+   "kit": "double_garage",
+   "position": [
+    453.35,
+    -1873.03
+   ],
+   "facing": "north",
+   "plot_size": [
+    16,
+    14
+   ],
+   "wall_color": "#e3b5a4",
+   "roof": "ibr",
+   "fence": "precast",
+   "fence_color": "#e3b5a4",
+   "occupancy": "occupied",
+   "ownership": "neutral",
+   "occupant_ids": [
+    "npc_lent_h22_1"
+   ],
+   "props": {
+    "yard": "paved",
+    "bin": true,
+    "dish": false,
+    "washing": true,
+    "wendy": false,
+    "tree": false,
+    "gate": true
+   },
+   "real_id": "h_2_-10_57"
+  },
+  {
+   "id": "lent_h23",
+   "number": 3,
+   "street": "Sunflower Road",
+   "district_id": "district_lentegeur",
+   "display_name": "Ismail family",
+   "kit": "single_gable",
+   "position": [
+    476.98,
+    -1880.1
+   ],
+   "facing": "north",
+   "plot_size": [
+    14,
+    14
+   ],
+   "wall_color": "#e8967a",
+   "roof": "tiles",
+   "fence": "stone",
+   "fence_color": "#56606e",
+   "occupancy": "occupied",
+   "ownership": "neutral",
+   "occupant_ids": [
+    "npc_lent_h23_1"
+   ],
+   "props": {
+    "yard": "sand",
+    "bin": true,
+    "dish": false,
+    "washing": true,
+    "wendy": false,
+    "tree": false,
+    "gate": true
+   },
+   "real_id": "h_2_-10_32"
+  },
+  {
+   "id": "lent_h24",
+   "number": 5,
+   "street": "Sunflower Road",
+   "district_id": "district_lentegeur",
+   "display_name": "Plaatjies family",
+   "kit": "single_hip",
+   "position": [
+    508.87,
+    -1893.7
+   ],
+   "facing": "north",
+   "plot_size": [
+    15,
+    14
+   ],
+   "wall_color": "#b7c9d8",
+   "roof": "tiles",
+   "fence": "stone",
+   "fence_color": "#b7c9d8",
+   "occupancy": "occupied",
+   "ownership": "neutral",
+   "occupant_ids": [
+    "npc_lent_marion",
+    "npc_lent_h24_1"
+   ],
+   "props": {
+    "yard": "paved",
+    "bin": true,
+    "dish": false,
+    "washing": true,
+    "wendy": false,
+    "tree": false,
+    "gate": true
+   },
+   "real_id": "h_2_-10_12"
+  }
+ ]
+}

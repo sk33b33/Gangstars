@@ -209,3 +209,4 @@ The "rebuild the other suburbs" items above are dropped: only Westridge is built
 
 - [x] Houses with missing walls, road signs (STOP, slanted humps, street name slabs), HUD rework with mini map and R5 coin, map zoom, SAPS in uniform (men and women), Awe mybru greetings, pistol in the hand (2026-11-17).
 - [ ] Hit, kick and wave clips for Remy and the bodies; Mixamo sit, lean, talk and phone clips; confirm the street name slab look with someone from the Plain.
+- [x] Lentegeur: the map extended (Westridge, a link, Lentegeur) and Lentegeur built as the sixth, locked part (places, 24 families, people, 3 missions, 3 corners, police post). To check on a phone.
