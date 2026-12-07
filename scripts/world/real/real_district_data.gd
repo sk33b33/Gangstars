@@ -9,7 +9,9 @@ const DIR := "res://data/world/westridge/"
 
 var credit := ""
 var chunk_size := 200.0
-var boundary := PackedVector2Array()
+var boundary := PackedVector2Array()   # Westridge's outline (the first region)
+## The map's parts, from tools/osm/build_westridge.py: {id, name, boundary}. "westridge", then the "link" streets and "lentegeur".
+var regions: Array = []
 var chunk_keys: Array[Vector2i] = []
 var streets: PackedStringArray = []
 var landmarks: Array = []      # {name, kind, at: Vector2}
@@ -45,6 +47,13 @@ func load_meta() -> bool:
 	chunk_size = float(m.get("chunk", 200.0))
 	for p in m.get("boundary", []):
 		boundary.append(Vector2(float(p[0]), float(p[1])))
+	for r in m.get("regions", []):
+		var ring := PackedVector2Array()
+		for p in r.get("boundary", []):
+			ring.append(Vector2(float(p[0]), float(p[1])))
+		regions.append({"id": str(r.get("id", "")), "name": str(r.get("name", "")), "boundary": ring})
+	if regions.is_empty():   # an older map: one region
+		regions.append({"id": "westridge", "name": "Westridge", "boundary": boundary})
 	for c in m.get("chunks", []):
 		var key := Vector2i(int(c[0]), int(c[1]))
 		chunk_keys.append(key)
@@ -56,8 +65,9 @@ func load_meta() -> bool:
 	if boundary.is_empty():
 		return false
 	bounds = Rect2(boundary[0], Vector2.ZERO)
-	for p in boundary:
-		bounds = bounds.expand(p)
+	for r in regions:
+		for p in r.boundary:
+			bounds = bounds.expand(p)
 	return true
 
 
@@ -390,7 +400,16 @@ func house_front(house_id: String) -> Dictionary:
 
 
 func is_inside(pos: Vector3) -> bool:
-	return RealChunkBuilder.point_in_ring(Vector2(pos.x, pos.z), boundary)
+	return region_at(pos) != ""
+
+
+## Which part of the map a position is in: "westridge", "link", "lentegeur" ("" outside the map). The first region that holds it.
+func region_at(pos: Vector3) -> String:
+	var p := Vector2(pos.x, pos.z)
+	for r in regions:
+		if RealChunkBuilder.point_in_ring(p, r.boundary):
+			return str(r.id)
+	return ""
 
 
 func landmark(landmark_name: String) -> Dictionary:

@@ -325,10 +325,11 @@ func _draw_real() -> void:
 	var font := ThemeDB.fallback_font
 	var data := district.real.data
 	_canvas.draw_rect(Rect2(Vector2.ZERO, MAP_SIZE), Color("#22303a"))
-	var land := PackedVector2Array()
-	for p in data.boundary:
-		land.append(_to_map(Vector3(p.x, 0, p.y)))
-	_canvas.draw_colored_polygon(land, Color("#3a3326"))
+	for region in data.regions:
+		var land := PackedVector2Array()
+		for p in region.boundary:
+			land.append(_to_map(Vector3(p.x, 0, p.y)))
+		_canvas.draw_colored_polygon(land, Color("#3a3326"))
 	for key in data.chunk_keys:
 		for line: PackedVector2Array in data.road_lines(key):
 			var pts := PackedVector2Array()

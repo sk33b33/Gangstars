@@ -1,4 +1,5 @@
-"""Builds data/world/westridge/ : the real Westridge, Mitchells Plain, in 200 m chunks.
+"""Builds data/world/westridge/ : the real Westridge and Lentegeur, Mitchells Plain, in 200 m chunks.
+(The folder keeps its first name. It holds one continuous map: Westridge, a link of the streets between, and Lentegeur.)
 
   python3 tools/osm/fetch_osm.py <raw_osm_dir>
   curl -o sa.csv.gz <Microsoft GlobalMLBuildingFootprints, RegionName=SouthAfrica, quadkey=300231032>
@@ -11,12 +12,15 @@ buildings in Westridge, not the houses.
 Coordinates: metres from the Westridge suburb point, x = east, z = south (true north is -z).
 Westridge is taken as the land between Morgenster Road (north), Eisleben Road (east), Spine Road
 (south), Weltevreden Road and Dagbreek Avenue (west).
+Lentegeur is the block around Lentegeur station, the civic centre and Shoprite (x 200..1150, z -2600..-1500); "link" is the land
+between it and Westridge's north-east edge, so the map has no gap. Regions are listed in REGIONS; the order matters: the houses of an
+earlier region come first in each chunk, so a house keeps its id (h_<cx>_<cz>_<n>) when a region is added after it.
 """
 import sys, glob, json, math, os, gzip, collections, shutil
 import xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-OUT = os.path.join(ROOT, "data/world/westridge")
+OUT = os.environ.get("WORLD_OUT") or os.path.join(ROOT, "data/world/westridge")   # WORLD_OUT: build somewhere else (to compare)
 LAT0, LON0 = -34.038101499999996, 18.616246999999987     # origin of data/world/mitchells_plain_real.json
 M_LAT = 110574.0
 M_LON = 111320.0 * math.cos(math.radians(LAT0))
@@ -25,6 +29,11 @@ CHUNK = 200.0
 BOUNDARY = [(-862, -962), (150, -1187), (375, -550), (425, -212), (700, 500), (925, 1137), (575, 1312), (-150, 1560),
             (-1137, 475), (-637, 225), (-775, 100), (-925, -500)]
 MARGIN = 60.0   # roads and buildings up to this far outside the boundary are kept, so the edge roads are whole
+LENTEGEUR = [(200, -2600), (1150, -2600), (1150, -1500), (200, -1500)]
+LINK = [(150, -1187), (200, -1500), (1150, -1500), (1150, -700), (425, -212), (375, -550)]
+REGIONS = [("westridge", "Westridge", BOUNDARY), ("link", "Link", LINK), ("lentegeur", "Lentegeur", LENTEGEUR)]
+if os.environ.get("WORLD_REGIONS"):   # e.g. WORLD_REGIONS=westridge: only those (the old build, to check it is reproduced)
+    REGIONS = [r for r in REGIONS if r[0] in os.environ["WORLD_REGIONS"].split(",")]
 ROAD = {  # class -> [width, pavement each side]
     "primary": ("main", 7.5, 2.5), "primary_link": ("main", 6.0, 2.0), "secondary": ("main", 7.5, 2.5), "secondary_link": ("main", 6.0, 2.0),
     "tertiary": ("collector", 7.0, 2.0), "tertiary_link": ("collector", 6.0, 2.0),
@@ -41,7 +50,9 @@ def xz(lat, lon):
     return ((lon - LON0) * M_LON - NODE[0], -(lat - LAT0) * M_LAT - NODE[1])
 
 
-def inside(p, poly=BOUNDARY):
+def inside(p, poly=None):
+    if poly is None:
+        return any(inside(p, r[2]) for r in REGIONS)
     x, z = p; hit = False
     for i in range(len(poly)):
         (x1, z1), (x2, z2) = poly[i], poly[(i + 1) % len(poly)]
@@ -52,12 +63,21 @@ def inside(p, poly=BOUNDARY):
 
 def dist_to_boundary(p):
     best = 1e9
-    for i in range(len(BOUNDARY)):
-        (ax, az), (bx, bz) = BOUNDARY[i], BOUNDARY[(i + 1) % len(BOUNDARY)]
-        dx, dz = bx - ax, bz - az
-        t = max(0.0, min(1.0, ((p[0] - ax) * dx + (p[1] - az) * dz) / (dx * dx + dz * dz)))
-        best = min(best, math.hypot(p[0] - ax - t * dx, p[1] - az - t * dz))
+    for _id, _name, poly in REGIONS:
+        for i in range(len(poly)):
+            (ax, az), (bx, bz) = poly[i], poly[(i + 1) % len(poly)]
+            dx, dz = bx - ax, bz - az
+            t = max(0.0, min(1.0, ((p[0] - ax) * dx + (p[1] - az) * dz) / (dx * dx + dz * dz)))
+            best = min(best, math.hypot(p[0] - ax - t * dx, p[1] - az - t * dz))
     return best
+
+
+def region_rank(p):
+    """Which region a point belongs to (0 = Westridge, 1 = link, ...): earlier regions' houses come first in a chunk."""
+    for i, (_id, _name, poly) in enumerate(REGIONS):
+        if inside(p, poly):
+            return i
+    return len(REGIONS)
 
 
 def near(p):
@@ -213,8 +233,11 @@ def main(raw, ms_file):
                         landmarks.append({"name": tags["name"], "kind": kind, "at": [round(c[0], 1), round(c[1], 1)]})
                 break
     # Houses: Microsoft footprints inside the boundary.
-    lat_lo, lat_hi = LAT0 - (NODE[1] + 1700) / M_LAT, LAT0 - (NODE[1] - 1300) / M_LAT
-    lon_lo, lon_hi = LON0 + (NODE[0] - 1250) / M_LON, LON0 + (NODE[0] + 1050) / M_LON
+    allpts = [q for r in REGIONS for q in r[2]]
+    zlo, zhi = min(q[1] for q in allpts) - 150, max(q[1] for q in allpts) + 150
+    xlo, xhi = min(q[0] for q in allpts) - 150, max(q[0] for q in allpts) + 150
+    lat_lo, lat_hi = LAT0 - (zhi + NODE[1]) / M_LAT, LAT0 - (zlo + NODE[1]) / M_LAT
+    lon_lo, lon_hi = LON0 + (xlo + NODE[0]) / M_LON, LON0 + (xhi + NODE[0]) / M_LON
     ms = []
     for line in gzip.open(ms_file, "rt"):
         i = line.find('"coordinates"')
@@ -234,7 +257,7 @@ def main(raw, ms_file):
         r = ring(pts, 0.35)
         if len(r) < 3 or abs(area2(r)) / 2 < 12.0:
             continue
-        ms.append({"p": r, "c": c, "h": float(feat["properties"].get("height", -1.0)), "a": abs(area2(r)) / 2})
+        ms.append({"p": r, "c": c, "h": float(feat["properties"].get("height", -1.0)), "a": abs(area2(r)) / 2, "rank": region_rank(c)})
     # Named public buildings from OpenStreetMap: label the footprint they sit on, or add them.
     for r, tags in osm_buildings:
         if not r:
@@ -246,13 +269,14 @@ def main(raw, ms_file):
             if abs(b["c"][0] - c[0]) < 40 and abs(b["c"][1] - c[1]) < 40 and (inside(b["c"], r) or inside(c, b["p"])):
                 hit = b; break
         if hit is None:
-            hit = {"p": r, "c": c, "h": -1.0, "a": abs(area2(r)) / 2}
+            hit = {"p": r, "c": c, "h": -1.0, "a": abs(area2(r)) / 2, "rank": region_rank(c)}
             ms.append(hit)
         hit["n"] = tags.get("name", ""); hit["k"] = kind
         if tags.get("building:levels"):
             hit["h"] = 3.0 * float(tags["building:levels"])
         if tags.get("name"):
             landmarks.append({"name": tags["name"], "kind": kind or "building", "at": [round(c[0], 1), round(c[1], 1)]})
+    ms = [b for _i, b in sorted(enumerate(ms), key=lambda ib: (ib[1]["rank"], ib[0]))]   # stable: Westridge's houses keep their ids
     for b in ms:
         h = b["h"]
         if h <= 0:
@@ -264,14 +288,16 @@ def main(raw, ms_file):
         if b.get("n"): rec["n"] = b["n"]
         chunks[chunk_of(b["c"])]["buildings"].append(rec)
         counts["buildings"] += 1
-    if os.path.isdir(OUT):
-        shutil.rmtree(OUT)
-    os.makedirs(OUT)
+    os.makedirs(OUT, exist_ok=True)
+    for f in os.listdir(OUT):   # the chunks and meta are rebuilt; anything else in the folder (people.json) stays
+        if f == "meta.json" or (f.startswith("c_") and f.endswith(".json")):
+            os.remove(os.path.join(OUT, f))
     keys = sorted(chunks)
     for (cx, cz) in keys:
         json.dump(chunks[(cx, cz)], open(os.path.join(OUT, "c_%d_%d.json" % (cx, cz)), "w"), separators=(",", ":"))
     meta = {"credit": "Streets and places (c) OpenStreetMap contributors, ODbL 1.0. House outlines: Microsoft GlobalMLBuildingFootprints, ODbL 1.0.",
             "origin": {"lat": LAT0 - NODE[1] / M_LAT, "lon": LON0 + NODE[0] / M_LON}, "chunk": CHUNK, "boundary": rnd(BOUNDARY),
+            "regions": [{"id": i, "name": n, "boundary": rnd(poly)} for i, n, poly in REGIONS],
             "chunks": [[cx, cz] for cx, cz in keys], "counts": dict(counts), "streets": sorted(street_names),
             "landmarks": sorted(landmarks, key=lambda l: l["name"])}
     json.dump(meta, open(os.path.join(OUT, "meta.json"), "w"), indent=1)

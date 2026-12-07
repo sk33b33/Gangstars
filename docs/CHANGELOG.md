@@ -1,5 +1,9 @@
 # Changelog
 
+## Lentegeur on the map (world data)
+- The real-world data now covers Westridge, a "link" of the streets between, and Lentegeur (the block around Lentegeur station, the civic centre and Shoprite): 191 pieces and 9 700 buildings (was 121 and 5 500), 1.9 MB. `tools/osm/build_westridge.py` takes a list of regions (`REGIONS`; `WORLD_REGIONS=westridge` rebuilds the old map to check it, `WORLD_OUT` builds elsewhere), keeps Westridge's houses first in each piece so their ids (`h_<cx>_<cz>_<n>`) do not change, and no longer deletes `people.json` from the folder. The Westridge-only build reproduces the old data (2 outlines differ by 0.1 m).
+- `RealDistrictData.regions` / `region_at(pos)` (meta has `regions`); `is_inside` is true in any region; the turf map draws all of them. People and cars already fill the new streets (they come with the map).
+
 ## Project icon
 - `icon.png` (512 x 512, Table Mountain at dusk with its cloud over a row of Cape Flats houses, GANGSTARS in gold) is the project icon Godot shows in its project list (`config/icon`) and the default icon for exports. Drawn by `tools/make_icon.py` (Pillow): edit and rerun.
 
