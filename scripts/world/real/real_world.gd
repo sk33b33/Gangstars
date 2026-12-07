@@ -34,6 +34,9 @@ signal vendor_used(stock_kind: String, label: String)
 ## Bake the rest of the suburb too, in the background (nearest first) and keep it: people can
 ## then walk from any part of Westridge to any other (a crew-mate following you across town).
 var bake_all := false
+## With bake_all: only the chunks in these regions (RealDistrictData.region_at) are baked ahead; empty = every region. The rest of the
+## map gets navigation near the focus, as on a phone.
+var bake_regions: PackedStringArray = []
 ## Things the game built on top of the real map (landmark props): outlines the navigation must go round.
 var extra_obstacles: Array = []   # PackedVector2Array
 var graph := RealRoadGraph.new()
@@ -146,6 +149,10 @@ func _scan_nav(pos: Vector3) -> void:
 		for key: Vector2i in nav_regions.keys():
 			if not keep_nav.has(key) and not _near(key, pos, sim_radius + sim_margin):
 				_remove_nav(key)
+	else:
+		for key: Vector2i in nav_regions.keys():
+			if not keep_nav.has(key) and not _bake_ahead(key) and not _near(key, pos, sim_radius + sim_margin):
+				_remove_nav(key)
 	if not _nav_baking.is_empty():
 		return
 	for key: Vector2i in keep_nav:
@@ -160,10 +167,15 @@ func _scan_nav(pos: Vector3) -> void:
 				return
 	if bake_all:
 		for key in data.chunks_near(pos, 1e7):
-			if not nav_regions.has(key):
+			if not nav_regions.has(key) and _bake_ahead(key):
 				_bake_nav(key)
 				if not sync_nav:
 					return
+
+
+## True for a chunk that bake_all bakes ahead of time (in one of bake_regions, or anywhere when that is empty).
+func _bake_ahead(key: Vector2i) -> bool:
+	return bake_all and (bake_regions.is_empty() or bake_regions.has(data.region_at(data.chunk_centre(key))))
 
 
 func _bake_nav(key: Vector2i) -> void:
@@ -179,7 +191,7 @@ func _bake_nav(key: Vector2i) -> void:
 
 func _on_nav_baked(nm: NavigationMesh, key: Vector2i) -> void:
 	_nav_baking.erase(key)
-	if not is_inside_tree() or not (loaded.has(key) or keep_nav.has(key) or bake_all) or nav_regions.has(key):
+	if not is_inside_tree() or not (loaded.has(key) or keep_nav.has(key) or _bake_ahead(key)) or nav_regions.has(key):
 		return
 	var region := NavigationRegion3D.new()
 	region.name = "Nav_%d_%d" % [key.x, key.y]
@@ -198,9 +210,12 @@ func _remove_nav(key: Vector2i) -> void:
 	region.queue_free()
 
 
-## True once the whole suburb has navigation.
+## True once every chunk that is baked ahead (bake_regions) or kept has navigation.
 func all_nav_ready() -> bool:
-	return nav_regions.size() >= data.chunk_keys.size()
+	for key: Vector2i in data.chunk_keys:
+		if (_bake_ahead(key) or keep_nav.has(key)) and not nav_regions.has(key):
+			return false
+	return true
 
 
 ## True once every kept chunk has its navigation and the map has taken it in.
@@ -275,7 +290,7 @@ func unload_chunk(key: Vector2i) -> void:
 	if node == null:
 		return
 	buildings_loaded -= int(node.get_meta("buildings", 0))
-	if not keep_nav.has(key) and not bake_all:
+	if not keep_nav.has(key) and not _bake_ahead(key):
 		_remove_nav(key)
 	for h in houses.get(key, []):
 		places.remove(str(h.id) + ":door")
