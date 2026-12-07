@@ -4,14 +4,14 @@
       "id": "new_face",
       "title": "New Face",
       "auto_start": true,
-      "description": "You've just moved into 13 Excelsior Street. Introduce yourself to the street.",
+      "description": "You've just moved into 1 Excelsior Street. Introduce yourself to the street.",
       "objectives": [
         {
           "id": "meet_boeta",
           "type": "talk_to",
           "target": "npc_boeta",
           "allow_knock": true,
-          "text": "Say hello to Boeta Daniels (5 Excelsior Street)"
+          "text": "Say hello to Boeta Daniels (3 Excelsior Street)"
         }
       ],
       "rewards": {
@@ -31,7 +31,7 @@
           "new_face"
         ]
       },
-      "intro": "Auntie Faiza: \"You're the new one at No. 13? Do me a favour, take this note to the Cupidos at 8 Rhone Way. Before supper, hey!\"",
+      "intro": "Auntie Faiza: \"You're the new one at No. 1? Do me a favour, take this note to the Cupidos at 7 Rhone Way. Before supper, hey!\"",
       "description": "Deliver Auntie Faiza's note.",
       "time_limit_minutes": 240,
       "fail_text": "The note went stale. Auntie Faiza is not impressed.",
@@ -40,7 +40,7 @@
           "id": "deliver",
           "type": "knock",
           "target": "starter_h12",
-          "text": "Deliver the note: knock at 8 Rhone Way"
+          "text": "Deliver the note: knock at 7 Rhone Way"
         },
         {
           "id": "return",
@@ -131,7 +131,7 @@
           "id": "show",
           "type": "knock",
           "target": "starter_h05",
-          "text": "Show Boeta your safehouse (13 Excelsior Street)"
+          "text": "Show Boeta your safehouse (1 Excelsior Street)"
         }
       ],
       "rewards": {
@@ -289,20 +289,20 @@
           "id": "kwikkie",
           "type": "knock",
           "target": "starter_h19",
-          "text": "Deliver to 5 Coetzenburg Street"
+          "text": "Deliver to 3 Coetzenburg Street"
         },
         {
           "id": "tortel",
           "type": "knock",
           "target": "starter_h25",
-          "text": "Deliver to 5 Constantia Street"
+          "text": "Deliver to 24 Constantia Street"
         },
         {
           "id": "back",
           "type": "talk_to",
           "target": "npc_h12_1",
           "allow_knock": true,
-          "text": "Tell Achmat it's done (8 Rhone Way)"
+          "text": "Tell Achmat it's done (7 Rhone Way)"
         }
       ],
       "rewards": {
@@ -342,7 +342,7 @@
           "target": "starter_h04:gate",
           "radius": 8,
           "vehicle": "car_mossie",
-          "text": "Drive it to Tasneem's house (11 Excelsior Street)"
+          "text": "Drive it to Tasneem's house (5 Excelsior Street)"
         }
       ],
       "rewards": {

@@ -307,6 +307,8 @@ def main(raw, ms_file):
     classify_buildings.main(OUT)
     import clear_roads   # pull the outlines that reach onto a street back off it
     clear_roads.main(OUT)
+    import number_houses   # every home gets a street address (the few OpenStreetMap ones win)
+    number_houses.main(OUT, os.path.join(os.path.dirname(os.path.abspath(__file__)), "osm_addresses.json"))
 
 
 if __name__ == "__main__":

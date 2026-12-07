@@ -3,7 +3,7 @@
  "houses": [
   {
    "id": "starter_h01",
-   "number": 5,
+   "number": 3,
    "street": "Excelsior Street",
    "display_name": "Daniels family",
    "kit": "single_hip",
@@ -35,8 +35,8 @@
   },
   {
    "id": "starter_h02",
-   "number": 7,
-   "street": "Excelsior Street",
+   "number": 9,
+   "street": "Rhone Close",
    "display_name": "Jacobs family",
    "kit": "single_gable",
    "position": [
@@ -66,7 +66,7 @@
   },
   {
    "id": "starter_h03",
-   "number": 2,
+   "number": 3,
    "street": "Excelsior Close",
    "display_name": "Petersen family",
    "kit": "double_semi",
@@ -97,7 +97,7 @@
   },
   {
    "id": "starter_h04",
-   "number": 11,
+   "number": 5,
    "street": "Excelsior Street",
    "display_name": "Adams family",
    "kit": "double_garage",
@@ -128,7 +128,7 @@
   },
   {
    "id": "starter_h05",
-   "number": 13,
+   "number": 1,
    "street": "Excelsior Street",
    "display_name": "Your safehouse",
    "kit": "single_hip",
@@ -157,7 +157,7 @@
   },
   {
    "id": "starter_h06",
-   "number": 15,
+   "number": 7,
    "street": "Excelsior Street",
    "display_name": "Solomons family",
    "kit": "single_gable",
@@ -188,7 +188,7 @@
   },
   {
    "id": "starter_h07",
-   "number": 3,
+   "number": 6,
    "street": "Excelsior Street",
    "display_name": "Meyer family",
    "kit": "double_garage",
@@ -219,7 +219,7 @@
   },
   {
    "id": "starter_h08",
-   "number": 1,
+   "number": 4,
    "street": "Excelsior Close",
    "display_name": "Davids family",
    "kit": "single_hip",
@@ -250,7 +250,7 @@
   },
   {
    "id": "starter_h09",
-   "number": 2,
+   "number": 12,
    "street": "Rhone Way",
    "display_name": "Wyngaard family",
    "kit": "single_gable",
@@ -281,7 +281,7 @@
   },
   {
    "id": "starter_h10",
-   "number": 4,
+   "number": 18,
    "street": "Rhone Way",
    "display_name": "Isaacs family",
    "kit": "single_gable",
@@ -312,7 +312,7 @@
   },
   {
    "id": "starter_h11",
-   "number": 6,
+   "number": 11,
    "street": "Rhone Way",
    "display_name": "Cupido family",
    "kit": "single_gable",
@@ -343,7 +343,7 @@
   },
   {
    "id": "starter_h12",
-   "number": 8,
+   "number": 7,
    "street": "Rhone Way",
    "display_name": "Cupido family",
    "kit": "double_semi",
@@ -374,7 +374,7 @@
   },
   {
    "id": "starter_h13",
-   "number": 10,
+   "number": 9,
    "street": "Rhone Way",
    "display_name": "Solomons family",
    "kit": "single_hip",
@@ -405,7 +405,7 @@
   },
   {
    "id": "starter_h14",
-   "number": 12,
+   "number": 15,
    "street": "Rhone Way",
    "display_name": "Empty house",
    "kit": "single_hip",
@@ -434,7 +434,7 @@
   },
   {
    "id": "starter_h15",
-   "number": 14,
+   "number": 17,
    "street": "Rhone Way",
    "display_name": "Cupido family",
    "kit": "single_hip",
@@ -465,7 +465,7 @@
   },
   {
    "id": "starter_h16",
-   "number": 16,
+   "number": 5,
    "street": "Rhone Way",
    "display_name": "Fortuin family",
    "kit": "single_hip",
@@ -496,7 +496,7 @@
   },
   {
    "id": "starter_h17",
-   "number": 1,
+   "number": 3,
    "street": "Rhone Way",
    "display_name": "Abrahams family",
    "kit": "double_garage",
@@ -527,7 +527,7 @@
   },
   {
    "id": "starter_h18",
-   "number": 3,
+   "number": 10,
    "street": "Rhone Close",
    "display_name": "Samuels family",
    "kit": "single_gable",
@@ -558,7 +558,7 @@
   },
   {
    "id": "starter_h19",
-   "number": 5,
+   "number": 3,
    "street": "Coetzenburg Street",
    "display_name": "Josephs family",
    "kit": "single_hip",
@@ -589,7 +589,7 @@
   },
   {
    "id": "starter_h20",
-   "number": 3,
+   "number": 6,
    "street": "Coetzenburg Street",
    "display_name": "Empty house",
    "kit": "single_hip",
@@ -618,7 +618,7 @@
   },
   {
    "id": "starter_h21",
-   "number": 1,
+   "number": 8,
    "street": "Coetzenburg Street",
    "display_name": "Solomons family",
    "kit": "single_hip",
@@ -649,7 +649,7 @@
   },
   {
    "id": "starter_h22",
-   "number": 6,
+   "number": 4,
    "street": "Coetzenburg Street",
    "display_name": "Kannemeyer family",
    "kit": "single_hip",
@@ -680,7 +680,7 @@
   },
   {
    "id": "starter_h23",
-   "number": 4,
+   "number": 12,
    "street": "Coetzenburg Street",
    "display_name": "Williams family",
    "kit": "double_semi",
@@ -711,7 +711,7 @@
   },
   {
    "id": "starter_h24",
-   "number": 2,
+   "number": 10,
    "street": "Coetzenburg Street",
    "display_name": "Carelse family",
    "kit": "single_hip",
@@ -742,7 +742,7 @@
   },
   {
    "id": "starter_h25",
-   "number": 5,
+   "number": 24,
    "street": "Constantia Street",
    "display_name": "Wyngaard family",
    "kit": "double_semi",
@@ -773,7 +773,7 @@
   },
   {
    "id": "starter_h26",
-   "number": 3,
+   "number": 22,
    "street": "Constantia Street",
    "display_name": "Meyer family",
    "kit": "single_gable",
@@ -804,7 +804,7 @@
   },
   {
    "id": "starter_h27",
-   "number": 1,
+   "number": 26,
    "street": "Constantia Street",
    "display_name": "Empty house",
    "kit": "single_hip",
@@ -833,7 +833,7 @@
   },
   {
    "id": "starter_h28",
-   "number": 6,
+   "number": 28,
    "street": "Constantia Street",
    "display_name": "Solomons family",
    "kit": "single_gable",
@@ -864,7 +864,7 @@
   },
   {
    "id": "starter_h29",
-   "number": 4,
+   "number": 14,
    "street": "Constantia Street",
    "display_name": "Carelse family",
    "kit": "single_hip",
@@ -896,7 +896,7 @@
   },
   {
    "id": "starter_h30",
-   "number": 2,
+   "number": 10,
    "street": "Constantia Street",
    "display_name": "Wyngaard family",
    "kit": "double_garage",

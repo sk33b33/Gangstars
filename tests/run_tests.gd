@@ -3348,8 +3348,8 @@ func _test_real_world_units() -> void:
 	var plate_surfaces := {}
 	var number_label := RealHomeDecor.draw_number(number_root, Vector2(10, 20), Vector2.RIGHT, Vector2.DOWN, 42, plate_surfaces, {})
 	_check(number_label.text == "42" and absf(number_label.global_basis.z.dot(Vector3(0, 0, 1)) - 1.0) < 0.01 and plate_surfaces.has("number_plate") \
-		and RealHomeDecor.number_for(7, 12345) == 7 and RealHomeDecor.number_for(0, 12345) == RealHomeDecor.number_for(0, 12345) and RealHomeDecor.number_for(0, 12345) in range(1, 99),
-		"a home's number is on a plate beside its door, facing the street; game homes keep their own number and the rest get a steady one from 1 to 98")
+		and RealHomeDecor.number_for(7) == 7 and RealHomeDecor.number_for(0) == 0,
+		"a home's number is on a plate beside its door, facing the street; the number is its address from the map data (none without one)")
 	number_root.free()
 	var in_hole := 0
 	for kind: String in park_props:
@@ -4001,6 +4001,33 @@ func _test_real_homes_units() -> void:
 			if not data.streets.has(str(h.street)):
 				bad_street.append("%s (%s)" % [h.id, h.street])
 	_check(homes == 126 and no_real.is_empty() and dup.is_empty(), "all %d families live in their own real house (%s %s)" % [homes, no_real, dup])
+
+	# Addresses (tools/osm/number_houses.py): every home along a named street has a street and a number, one house per address, and the
+	# game's own families live at the address of the real house they stand on (and the missions say so).
+	var addr := {}
+	var dup_addr: Array = []
+	var homes_with := 0
+	for key: Vector2i in data.chunk_keys:
+		for b in data.load_chunk(key).get("buildings", []):
+			if b.has("no"):
+				homes_with += 1
+				var a := "%d %s" % [int(b.no), str(b.get("st", ""))]
+				if addr.has(a):
+					dup_addr.append(a)
+				addr[a] = true
+	_check(homes_with > 7500 and dup_addr.is_empty(), "%d homes have a street address, each address only once (%s)" % [homes_with, dup_addr.slice(0, 5)])
+	var wrong: Array = []
+	var safe_addr := ""
+	for f in ["res://data/houses/starter_houses.json", "res://data/houses/lentegeur_houses.json", "res://data/houses/rooiduin_houses.json"]:
+		for h in DataFiles.load_json(f).houses:
+			var parts: PackedStringArray = str(h.real_id).split("_")
+			var b: Dictionary = data.load_chunk(Vector2i(int(parts[1]), int(parts[2]))).buildings[int(parts[3])]
+			if b.has("no") and (int(b.no) != int(h.number) or str(b.st) != str(h.street)):
+				wrong.append("%s: %s %s vs %s %s" % [h.id, h.number, h.street, b.no, b.st])
+			if str(h.get("ownership", "")) == "player":
+				safe_addr = "%d %s" % [int(h.number), str(h.street)]
+	var intro_text := JSON.stringify(DataFiles.load_json("res://data/missions/intro.json"))
+	_check(wrong.is_empty() and not safe_addr.is_empty() and intro_text.contains(safe_addr), "the game's families live at their real house's address, and the missions name your safehouse by it (%s) %s" % [safe_addr, wrong])
 	_check(bad_street.is_empty(), "every address is on a real street of Westridge (%s)" % [bad_street])
 	# Yards never block a family's way out: no fence crosses the walk-out line from their front door.
 	var keys := {}

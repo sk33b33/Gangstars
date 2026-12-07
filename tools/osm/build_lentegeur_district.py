@@ -65,7 +65,7 @@ class World:
         self.areas = []
         for (cx, cz), d in sorted(self.chunks.items()):
             for i, b in enumerate(d.get("buildings", [])):
-                self.buildings.append({"key": (cx, cz), "idx": i, "p": b["p"], "c": centroid(b["p"]), "a": area(b["p"]), "n": b.get("n", ""), "k": b.get("k", "")})
+                self.buildings.append({"key": (cx, cz), "idx": i, "p": b["p"], "c": centroid(b["p"]), "a": area(b["p"]), "n": b.get("n", ""), "k": b.get("k", ""), "no": b.get("no", 0), "st": b.get("st", "")})
             self.roads += d.get("roads", [])
             self.areas += d.get("areas", [])
 
@@ -180,6 +180,8 @@ def make_house(i, b, street, number, rng, name, occupants, ownership="neutral", 
     a = b["a"]
     kit = "cottage" if a < 70 else ("row_house" if a < 100 else rng.choice(["single_hip", "single_gable", "single_hip", "row_house"]) if a < 150 else rng.choice(["double_semi", "single_gable", "double_garage"]))
     wall = rng.choice(WALLS)
+    if b.get("no"):   # the house's address from the map data (tools/osm/number_houses.py)
+        number, street = b["no"], b["st"]
     return {"id": "lent_h%02d" % i, "number": number, "street": street, "district_id": DID, "display_name": name, "kit": kit,
             "position": [round(b["c"][0], 2), round(b["c"][1], 2)], "facing": "north", "plot_size": [round(max(8, min(16, math.sqrt(a) * 1.3))), 14],
             "wall_color": wall, "roof": rng.choice(["tiles", "tiles", "ibr"]), "fence": rng.choice(["palisade", "precast", "precast", "stone"]), "fence_color": "#56606e" if rng.random() < 0.5 else wall,

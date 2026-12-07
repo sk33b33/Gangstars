@@ -3,7 +3,7 @@
  "houses": [
   {
    "id": "kalk_h01",
-   "number": 19,
+   "number": 18,
    "street": "Bering",
    "district_id": "district_west",
    "display_name": "Willemse family",
@@ -39,7 +39,7 @@
   },
   {
    "id": "kalk_h02",
-   "number": 17,
+   "number": 13,
    "street": "Park Avenue",
    "district_id": "district_west",
    "display_name": "Esau family",
@@ -75,7 +75,7 @@
   },
   {
    "id": "kalk_h03",
-   "number": 15,
+   "number": 120,
    "street": "Park Avenue",
    "district_id": "district_west",
    "display_name": "September family",
@@ -147,7 +147,7 @@
   },
   {
    "id": "kalk_h05",
-   "number": 11,
+   "number": 4,
    "street": "Capricorn Road",
    "district_id": "district_west",
    "display_name": "Bailey family",
@@ -183,7 +183,7 @@
   },
   {
    "id": "kalk_h06",
-   "number": 9,
+   "number": 8,
    "street": "Capricorn Road",
    "district_id": "district_west",
    "display_name": "Kleinsmidt family",
@@ -219,7 +219,7 @@
   },
   {
    "id": "kalk_h07",
-   "number": 7,
+   "number": 118,
    "street": "Park Avenue",
    "district_id": "district_west",
    "display_name": "Empty house",
@@ -253,7 +253,7 @@
   },
   {
    "id": "kalk_h08",
-   "number": 5,
+   "number": 22,
    "street": "Bering",
    "district_id": "district_west",
    "display_name": "Hendricks family",
@@ -289,7 +289,7 @@
   },
   {
    "id": "kalk_h09",
-   "number": 3,
+   "number": 124,
    "street": "Park Avenue",
    "district_id": "district_west",
    "display_name": "Ontong family",
@@ -325,7 +325,7 @@
   },
   {
    "id": "kalk_h10",
-   "number": 1,
+   "number": 16,
    "street": "Capricorn Road",
    "district_id": "district_west",
    "display_name": "Plaatjies family",
@@ -361,7 +361,7 @@
   },
   {
    "id": "kalk_h11",
-   "number": 16,
+   "number": 11,
    "street": "Aegean",
    "district_id": "district_west",
    "display_name": "Rossouw family",
@@ -397,7 +397,7 @@
   },
   {
    "id": "kalk_h12",
-   "number": 14,
+   "number": 4,
    "street": "Libra Close",
    "district_id": "district_west",
    "display_name": "Bailey family",
@@ -433,7 +433,7 @@
   },
   {
    "id": "kalk_h13",
-   "number": 12,
+   "number": 1,
    "street": "Libra Close",
    "district_id": "district_west",
    "display_name": "Domingo family",
@@ -469,7 +469,7 @@
   },
   {
    "id": "kalk_h14",
-   "number": 10,
+   "number": 13,
    "street": "Aegean",
    "district_id": "district_west",
    "display_name": "Kleinsmidt family",
@@ -505,7 +505,7 @@
   },
   {
    "id": "kalk_h15",
-   "number": 8,
+   "number": 18,
    "street": "Capricorn Road",
    "district_id": "district_west",
    "display_name": "Hendricks family",
@@ -541,7 +541,7 @@
   },
   {
    "id": "kalk_h16",
-   "number": 6,
+   "number": 3,
    "street": "Libra Close",
    "district_id": "district_west",
    "display_name": "Esau family",
@@ -577,7 +577,7 @@
   },
   {
    "id": "kalk_h17",
-   "number": 4,
+   "number": 16,
    "street": "Libra Close",
    "district_id": "district_west",
    "display_name": "September family",
@@ -613,7 +613,7 @@
   },
   {
    "id": "kalk_h18",
-   "number": 2,
+   "number": 14,
    "street": "Libra Close",
    "district_id": "district_west",
    "display_name": "Plaatjies family",
@@ -651,7 +651,7 @@
   },
   {
    "id": "kalk_h19",
-   "number": 10,
+   "number": 22,
    "street": "Capricorn Road",
    "district_id": "district_west",
    "display_name": "Mentoor family",
@@ -687,7 +687,7 @@
   },
   {
    "id": "kalk_h20",
-   "number": 6,
+   "number": 18,
    "street": "Balearic",
    "district_id": "district_west",
    "display_name": "Ma Lena's smokkie",
@@ -723,7 +723,7 @@
   },
   {
    "id": "kalk_h21",
-   "number": 8,
+   "number": 9,
    "street": "Libra Close",
    "district_id": "district_west",
    "display_name": "Cloete family",
@@ -759,7 +759,7 @@
   },
   {
    "id": "kalk_h22",
-   "number": 2,
+   "number": 14,
    "street": "Balearic",
    "district_id": "district_west",
    "display_name": "January family",

@@ -3,7 +3,7 @@
  "houses": [
   {
    "id": "taf_h01",
-   "number": 3,
+   "number": 6,
    "street": "Dexter Close",
    "district_id": "district_tafelsig",
    "display_name": "Damons block",
@@ -40,7 +40,7 @@
   },
   {
    "id": "taf_h02",
-   "number": 5,
+   "number": 4,
    "street": "Dexter Close",
    "district_id": "district_tafelsig",
    "display_name": "Ockhuis block",
@@ -77,7 +77,7 @@
   },
   {
    "id": "taf_h03",
-   "number": 5,
+   "number": 8,
    "street": "Ayrshire Close",
    "district_id": "district_tafelsig",
    "display_name": "Maans family",
@@ -113,7 +113,7 @@
   },
   {
    "id": "taf_h04",
-   "number": 7,
+   "number": 8,
    "street": "Dexter Close",
    "district_id": "district_tafelsig",
    "display_name": "Hartnick family",
@@ -149,7 +149,7 @@
   },
   {
    "id": "taf_h05",
-   "number": 9,
+   "number": 3,
    "street": "Angus Road",
    "district_id": "district_tafelsig",
    "display_name": "Van Wyk family",
@@ -185,7 +185,7 @@
   },
   {
    "id": "taf_h06",
-   "number": 11,
+   "number": 7,
    "street": "Dexter Close",
    "district_id": "district_tafelsig",
    "display_name": "Empty house",
@@ -219,7 +219,7 @@
   },
   {
    "id": "taf_h07",
-   "number": 13,
+   "number": 5,
    "street": "Angus Road",
    "district_id": "district_tafelsig",
    "display_name": "Hartnick family",
@@ -255,7 +255,7 @@
   },
   {
    "id": "taf_h08",
-   "number": 15,
+   "number": 9,
    "street": "Angus Road",
    "district_id": "district_tafelsig",
    "display_name": "Maans family",
@@ -291,7 +291,7 @@
   },
   {
    "id": "taf_h09",
-   "number": 17,
+   "number": 7,
    "street": "Angus Road",
    "district_id": "district_tafelsig",
    "display_name": "Rhode family",
@@ -327,7 +327,7 @@
   },
   {
    "id": "taf_h10",
-   "number": 19,
+   "number": 5,
    "street": "Ayrshire Close",
    "district_id": "district_tafelsig",
    "display_name": "Isaacs family",
@@ -363,7 +363,7 @@
   },
   {
    "id": "taf_h11",
-   "number": 2,
+   "number": 6,
    "street": "Ayrshire Close",
    "district_id": "district_tafelsig",
    "display_name": "Lottering block",
@@ -437,7 +437,7 @@
   },
   {
    "id": "taf_h13",
-   "number": 6,
+   "number": 21,
    "street": "Jersey Street",
    "district_id": "district_tafelsig",
    "display_name": "Van Wyk block",
@@ -474,7 +474,7 @@
   },
   {
    "id": "taf_h14",
-   "number": 8,
+   "number": 1,
    "street": "Dexter Close",
    "district_id": "district_tafelsig",
    "display_name": "Lottering block",
@@ -512,7 +512,7 @@
   },
   {
    "id": "taf_h15",
-   "number": 10,
+   "number": 5,
    "street": "Dexter Close",
    "district_id": "district_tafelsig",
    "display_name": "Rhode family",
@@ -548,7 +548,7 @@
   },
   {
    "id": "taf_h16",
-   "number": 6,
+   "number": 3,
    "street": "Ayrshire Close",
    "district_id": "district_tafelsig",
    "display_name": "Hartnick family",
@@ -584,7 +584,7 @@
   },
   {
    "id": "taf_h17",
-   "number": 4,
+   "number": 2,
    "street": "Ayrshire Close",
    "district_id": "district_tafelsig",
    "display_name": "Empty house",
@@ -618,7 +618,7 @@
   },
   {
    "id": "taf_h18",
-   "number": 2,
+   "number": 38,
    "street": "Jersey Street",
    "district_id": "district_tafelsig",
    "display_name": "Booysen family",
@@ -654,7 +654,7 @@
   },
   {
    "id": "taf_h19",
-   "number": 3,
+   "number": 2,
    "street": "Dorper Way",
    "district_id": "district_tafelsig",
    "display_name": "Rhode family",
@@ -690,7 +690,7 @@
   },
   {
    "id": "taf_h20",
-   "number": 1,
+   "number": 13,
    "street": "Angus Road",
    "district_id": "district_tafelsig",
    "display_name": "Ockhuis family",

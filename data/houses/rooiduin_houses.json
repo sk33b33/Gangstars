@@ -3,7 +3,7 @@
  "houses": [
   {
    "id": "rooi_h01",
-   "number": 1,
+   "number": 4,
    "street": "Saaier Close",
    "district_id": "district_east",
    "display_name": "Lottering block",
@@ -40,7 +40,7 @@
   },
   {
    "id": "rooi_h02",
-   "number": 3,
+   "number": 1,
    "street": "Saaier Close",
    "district_id": "district_east",
    "display_name": "Titus block",
@@ -77,7 +77,7 @@
   },
   {
    "id": "rooi_h03",
-   "number": 5,
+   "number": 6,
    "street": "Ranger Close",
    "district_id": "district_east",
    "display_name": "Hartnick family",
@@ -113,7 +113,7 @@
   },
   {
    "id": "rooi_h04",
-   "number": 7,
+   "number": 10,
    "street": "Ranger Close",
    "district_id": "district_east",
    "display_name": "Maans family",
@@ -149,7 +149,7 @@
   },
   {
    "id": "rooi_h05",
-   "number": 9,
+   "number": 8,
    "street": "Ranger Close",
    "district_id": "district_east",
    "display_name": "Jacobs family",
@@ -185,7 +185,7 @@
   },
   {
    "id": "rooi_h06",
-   "number": 11,
+   "number": 2,
    "street": "Ranger Close",
    "district_id": "district_east",
    "display_name": "Empty house",
@@ -219,7 +219,7 @@
   },
   {
    "id": "rooi_h07",
-   "number": 13,
+   "number": 11,
    "street": "Baker Close",
    "district_id": "district_east",
    "display_name": "Booysen family",
@@ -255,7 +255,7 @@
   },
   {
    "id": "rooi_h08",
-   "number": 15,
+   "number": 9,
    "street": "Baker Close",
    "district_id": "district_east",
    "display_name": "Witbooi family",
@@ -291,7 +291,7 @@
   },
   {
    "id": "rooi_h09",
-   "number": 17,
+   "number": 11,
    "street": "Ranger Close",
    "district_id": "district_east",
    "display_name": "Booysen family",
@@ -327,7 +327,7 @@
   },
   {
    "id": "rooi_h10",
-   "number": 19,
+   "number": 13,
    "street": "Baker Close",
    "district_id": "district_east",
    "display_name": "Lottering family",
@@ -363,7 +363,7 @@
   },
   {
    "id": "rooi_h11",
-   "number": 2,
+   "number": 9,
    "street": "Ranger Close",
    "district_id": "district_east",
    "display_name": "Booysen block",
@@ -400,7 +400,7 @@
   },
   {
    "id": "rooi_h12",
-   "number": 4,
+   "number": 10,
    "street": "Baker Close",
    "district_id": "district_east",
    "display_name": "Van Wyk block",
@@ -437,7 +437,7 @@
   },
   {
    "id": "rooi_h13",
-   "number": 6,
+   "number": 4,
    "street": "Baker Close",
    "district_id": "district_east",
    "display_name": "Hartnick block",
@@ -474,7 +474,7 @@
   },
   {
    "id": "rooi_h14",
-   "number": 8,
+   "number": 1,
    "street": "Farrier Street",
    "district_id": "district_east",
    "display_name": "Fortuin block",
@@ -512,7 +512,7 @@
   },
   {
    "id": "rooi_h15",
-   "number": 2,
+   "number": 15,
    "street": "Baker Close",
    "district_id": "district_east",
    "display_name": "Jacobs family",
@@ -548,7 +548,7 @@
   },
   {
    "id": "rooi_h16",
-   "number": 8,
+   "number": 7,
    "street": "Baker Close",
    "district_id": "district_east",
    "display_name": "Lottering family",
@@ -584,7 +584,7 @@
   },
   {
    "id": "rooi_h17",
-   "number": 6,
+   "number": 5,
    "street": "Ranger Close",
    "district_id": "district_east",
    "display_name": "Doreen's smokkie",
@@ -620,7 +620,7 @@
   },
   {
    "id": "rooi_h18",
-   "number": 10,
+   "number": 16,
    "street": "Baker Close",
    "district_id": "district_east",
    "display_name": "Maans family",
@@ -656,7 +656,7 @@
   },
   {
    "id": "rooi_h19",
-   "number": 10,
+   "number": 12,
    "street": "Farrier Street",
    "district_id": "district_east",
    "display_name": "Maans family",
@@ -692,7 +692,7 @@
   },
   {
    "id": "rooi_h20",
-   "number": 12,
+   "number": 29,
    "street": "Harvester Way",
    "district_id": "district_east",
    "display_name": "Damons family",

@@ -3,7 +3,7 @@
  "houses": [
   {
    "id": "tc_h01",
-   "number": 1,
+   "number": 31,
    "street": "Silverhurst Street",
    "district_id": "district_town_centre",
    "display_name": "Carelse block",
@@ -40,7 +40,7 @@
   },
   {
    "id": "tc_h02",
-   "number": 3,
+   "number": 33,
    "street": "Silverhurst Street",
    "district_id": "district_town_centre",
    "display_name": "Lakay block",
@@ -77,7 +77,7 @@
   },
   {
    "id": "tc_h03",
-   "number": 5,
+   "number": 19,
    "street": "Silverhurst Street",
    "district_id": "district_town_centre",
    "display_name": "Gamieldien block",
@@ -115,7 +115,7 @@
   },
   {
    "id": "tc_h04",
-   "number": 7,
+   "number": 17,
    "street": "Silverhurst Street",
    "district_id": "district_town_centre",
    "display_name": "Fortuin block",
@@ -152,7 +152,7 @@
   },
   {
    "id": "tc_h05",
-   "number": 9,
+   "number": 2,
    "street": "Eureka Close",
    "district_id": "district_town_centre",
    "display_name": "Fortuin block",
@@ -189,7 +189,7 @@
   },
   {
    "id": "tc_h06",
-   "number": 2,
+   "number": 15,
    "street": "Wespoort Drive",
    "district_id": "district_town_centre",
    "display_name": "Jacobs block",
@@ -226,7 +226,7 @@
   },
   {
    "id": "tc_h07",
-   "number": 4,
+   "number": 1,
    "street": "Simonsig Avenue",
    "district_id": "district_town_centre",
    "display_name": "Kamaldien block",
@@ -263,8 +263,8 @@
   },
   {
    "id": "tc_h08",
-   "number": 6,
-   "street": "Alphen Close",
+   "number": 4,
+   "street": "Silverhurst Street",
    "district_id": "district_town_centre",
    "display_name": "Lakay block",
    "kit": "flats",
@@ -300,7 +300,7 @@
   },
   {
    "id": "tc_h09",
-   "number": 8,
+   "number": 17,
    "street": "Wespoort Drive",
    "district_id": "district_town_centre",
    "display_name": "Carelse block",
@@ -337,7 +337,7 @@
   },
   {
    "id": "tc_h10",
-   "number": 10,
+   "number": 4,
    "street": "Buukbay Close",
    "district_id": "district_town_centre",
    "display_name": "Ndlovu block",

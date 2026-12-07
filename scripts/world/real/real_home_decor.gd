@@ -145,7 +145,8 @@ static func draw(decor: Dictionary, yard: Dictionary, front: Dictionary, ring: P
 	var n: Vector2 = front.normal
 	var mid: Vector2 = front.mid
 	var t := Vector2(-n.y, n.x)
-	draw_number(root, mid, t, n, number_for(house_number, seed_value), surfaces, materials)
+	if house_number > 0:   # a house without an address (far from any named street) has no number plate
+		draw_number(root, mid, t, n, house_number, surfaces, materials)
 	if seed_value % 5 < 3:   # a lit home: its light falls on the ground out front at night
 		var glow := RealChunkBuilder._tool("night_glow", surfaces, materials, NightGlow.material())
 		RealStreetDecor.decal(glow, mid + n * 1.7, n, 3.4, 2.4, RealStreetDecor.Y_GROUND_DECAL + 0.004)
@@ -209,8 +210,9 @@ static func draw(decor: Dictionary, yard: Dictionary, front: Dictionary, ring: P
 
 ## The number on a home: the game's own number for the homes that are in the game's data, else one made from the outline's seed (1 to 98),
 ## so every home has a number that never changes.
-static func number_for(game_number: int, seed_value: int) -> int:
-	return game_number if game_number > 0 else 1 + seed_value % 98
+## The number on a house: its address from the map data (`no`, tools/osm/number_houses.py), or none (0).
+static func number_for(data_number: int) -> int:
+	return maxi(data_number, 0)
 
 
 ## A small white plate on the wall beside the front door, the number in black on it. The number is a Label3D that only shows within
