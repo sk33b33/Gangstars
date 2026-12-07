@@ -8,6 +8,7 @@ config/quit_on_go_back=false
 config/description="3D neighbourhood crime-and-empire game. Starter district: Westridge."
 run/main_scene="res://scenes/main/main.tscn"
 config/features=PackedStringArray("4.5", "Forward Plus")
+config/icon="res://icon.png"
 
 [display]
 

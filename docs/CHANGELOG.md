@@ -1,5 +1,8 @@
 # Changelog
 
+## Project icon
+- `icon.png` (512 x 512, Table Mountain at dusk with its cloud over a row of Cape Flats houses, GANGSTARS in gold) is the project icon Godot shows in its project list (`config/icon`) and the default icon for exports. Drawn by `tools/make_icon.py` (Pillow): edit and rerun.
+
 ## The Hilux is removed
 - The SAPN Hilux (CC BY-NC) is gone, with its source, build script, credit and the police tests that named it. Police go back to the main set's bakkie (with the old POLICE lettering and crest positions and dimensions) until a replacement is supplied: `EXTRA_SOURCES` has no "police" entry, so adding one later is a one-line change.
 
