@@ -3720,7 +3720,7 @@ func _test_rails_units() -> void:
 	var platforms := 0
 	for key: Vector2i in data.chunk_keys:
 		platforms += data.rail_platforms(key).size()
-	_check(sites.size() >= 7 and foot.size() >= 9 and pieces > 100 and platforms >= 4, "the map has its railway from OpenStreetMap: %d road bridges, %d footbridges, %d pieces of track, %d platforms" % [sites.size(), foot.size(), pieces, platforms])
+	_check(sites.size() >= 7 and foot.size() >= 5 and pieces > 100 and platforms >= 4, "the map has its railway from OpenStreetMap: %d road bridges, %d footbridges, %d pieces of track, %d platforms" % [sites.size(), foot.size(), pieces, platforms])
 	# the ground: a 200 m square with a 30 x 10 m hole turned 30 degrees, worked example: area 40000 - 300 = 39700
 	var square := PackedVector2Array([Vector2(0, 0), Vector2(200, 0), Vector2(200, 200), Vector2(0, 200)])
 	var u := Vector2.from_angle(deg_to_rad(30))

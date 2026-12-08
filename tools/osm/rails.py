@@ -21,6 +21,7 @@ import xml.etree.ElementTree as ET
 
 from shapely.geometry import LineString, Point, Polygon
 from shapely.ops import unary_union
+from shapely.strtree import STRtree
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 spec = importlib.util.spec_from_file_location("bw", os.path.join(ROOT, "tools", "osm", "build_westridge.py"))
@@ -35,6 +36,8 @@ PARAPET = 0.4
 ROAD_BRIDGES = ("motorway", "trunk", "primary", "secondary", "tertiary", "residential", "unclassified", "service")
 FOOT_BRIDGE_GAP = 18.0  # a footway bridge this close to a road bridge is that road's pavement
 WAY_UP = 9.5           # the stair at each end of a footbridge
+FOOT_HEIGHT = 5.0
+STAIR = 1.85           # metres of stair run per metre of rise
 
 
 def read(osm_dir):
@@ -203,30 +206,54 @@ def main(osm_dir, world):
         if bad:
             print("  note: %s cutting is crossed by %s" % (s["id"], ", ".join(bad)))
 
-    # standalone footbridges: not the pavement of a road bridge
+    # standalone footbridges: not the pavement of a road bridge. Each is sized from the rails it spans (3 m clear
+    # at each side of the outer rails, then a stair at each end) and dropped if a stair would land on a building or a street.
+    buildings = [Polygon(b["p"]).buffer(0) for d in chunks.values() for b in d.get("buildings", []) if len(b["p"]) >= 3]
+    btree = STRtree(buildings)
+    streets = [LineString(r["p"]).buffer(float(r["w"]) * 0.5) for r in roads if r.get("c") in ("main", "collector") and len(r["p"]) >= 2]
+    stree = STRtree(streets)
     deck_union = unary_union([rect(s["deck"]["c"], s["deck"]["u"], s["deck"]["hl"], s["deck"]["hw"] + FOOT_BRIDGE_GAP) for s in sites]) if sites else Polygon()
     foot = []
+    run = FOOT_HEIGHT * STAIR
     for i, fl in foots:
-        if fl.distance(deck_union) < 0.5 or fl.length < 4:
+        if fl.distance(deck_union) < 0.5 or fl.length < 4 or not fl.intersects(area):
             continue
-        crossing = fl.intersection(rail_all)
-        if crossing.is_empty or not fl.intersects(area):
+        a_, b_ = fl.coords[0], fl.coords[-1]
+        mid0 = ((a_[0] + b_[0]) / 2, (a_[1] + b_[1]) / 2)
+        u = unit(b_[0] - a_[0], b_[1] - a_[1])
+        near = min(rails, key=lambda r: r.distance(Point(mid0)))
+        d0 = near.project(Point(mid0))
+        p0, p1 = near.interpolate(max(0.0, d0 - 2.0)), near.interpolate(d0 + 2.0)
+        rd = unit(p1.x - p0.x, p1.y - p0.y)   # the line's direction here: a footbridge that cannot stand where the way is may slide along it
+        placed = None
+        for shift in (0.0, 6.0, -6.0, 12.0, -12.0, 20.0, -20.0, 30.0, -30.0):
+            mid = (mid0[0] + rd[0] * shift, mid0[1] + rd[1] * shift)
+            axis = LineString([(mid[0] - u[0] * 80, mid[1] - u[1] * 80), (mid[0] + u[0] * 80, mid[1] + u[1] * 80)])
+            hit = axis.intersection(rail_all)
+            ts = [(g.x - mid[0]) * u[0] + (g.y - mid[1]) * u[1] for g in (hit.geoms if hasattr(hit, "geoms") else [hit]) if g.geom_type == "Point"]
+            if not ts:
+                continue
+            lo, hi = min(ts) - 3.0 - run, max(ts) + 3.0 + run
+            blocked = False
+            for t0, t1 in ((lo, lo + run), (hi - run, hi)):
+                stair = LineString([(mid[0] + u[0] * t0, mid[1] + u[1] * t0), (mid[0] + u[0] * t1, mid[1] + u[1] * t1)]).buffer(1.9)
+                blocked = blocked or len(btree.query(stair, predicate="intersects")) > 0 or len(stree.query(stair, predicate="intersects")) > 0
+            if not blocked:
+                placed = (mid, lo, hi)
+                break
+        if placed is None:
+            print("  footbridge near (%.0f, %.0f) dropped: no clear place for its stairs within 30 m" % mid0)
             continue
-        a, b = fl.coords[0], fl.coords[-1]
-        mid = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
-        dup = False
-        for f in foot:
-            if math.hypot(f["c"][0] - mid[0], f["c"][1] - mid[1]) < 12:
-                dup = True
-        if dup:
+        mid, lo, hi = placed
+        c = (mid[0] + u[0] * (lo + hi) / 2, mid[1] + u[1] * (lo + hi) / 2)
+        if any(math.hypot(f["c"][0] - c[0], f["c"][1] - c[1]) < 14 for f in foot):
             continue
-        u = unit(b[0] - a[0], b[1] - a[1])
-        foot.append({"id": "fb_%d" % len(foot), "c": [round(mid[0], 2), round(mid[1], 2)], "u": [round(u[0], 4), round(u[1], 4)],
-                     "hl": round(math.hypot(b[0] - a[0], b[1] - a[1]) / 2 + 3.0, 2), "w": 2.6})
+        foot.append({"id": "fb_%d" % len(foot), "c": [round(c[0], 2), round(c[1], 2)], "u": [round(u[0], 4), round(u[1], 4)],
+                     "hl": round((hi - lo) / 2, 2), "w": 2.6})
 
     grade = rail_all.difference(unary_union(holes)) if holes else rail_all
     out = {
-        "tuning": {"depth": DEPTH, "ramp": RAMP, "way_up": WAY_UP, "foot_height": 5.0},
+        "tuning": {"depth": DEPTH, "ramp": RAMP, "way_up": WAY_UP, "foot_height": FOOT_HEIGHT},
         "tracks": [], "platforms": [], "bridges": sites, "foot": foot,
     }
     for g in (grade.geoms if hasattr(grade, "geoms") else [grade]):

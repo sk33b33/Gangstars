@@ -10,7 +10,7 @@ OpenStreetMap tiles. Checks: `_test_rails_units` in `tests/run_tests.gd`.
 Mitchells Plain has train lines with road bridges over them and footbridges at the stations. The map now has the
 real lines (from OpenStreetMap), station platforms, the 7 road bridges over the tracks inside the map
 (Wespoort Drive, Morgenster Road, Highlands Drive, Spine Road, Swartklip Road and the Cape Flats Freeway twice) and
-9 footbridges. All streets stay flat at ground height; a road bridge is built by putting the rails in a cutting
+5 footbridges. All streets stay flat at ground height; a road bridge is built by putting the rails in a cutting
 that dips under the road, so traffic, people, markings, lamps and navigation all keep working unchanged.
 Footbridges are the other way round: a raised walkway with stairs the player climbs.
 
@@ -61,6 +61,7 @@ into it.
   (tools/osm/rails.py prints these; today only footpaths, none of them roads).
 - The scrub, animals and street trees keep off the railway: `tools/osm/open_ground.py` leaves 7 m round track, 3 m
   round platforms and 4 m round cuttings clear of `wild` ground, and the chunk builder drops props over a cutting.
+- A footbridge is sized from the rails it spans (3 m clear beyond the outer rails, then a stair each end) and slid up to 30 m along the line to a place where neither stair lands on a building or a main road; if there is none it is not built (the Mandalay one and three at the Mitchells Plain station were dropped this way).
 - Bridges and footbridges outside the map's regions (Mew Way, Stock Road, New Eisleben Road) are not built.
 - Both bridges and holes are built once, with the ground, so they never pop in or out when chunks stream.
 
