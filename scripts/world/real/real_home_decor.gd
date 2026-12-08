@@ -178,9 +178,10 @@ static func draw(decor: Dictionary, yard: Dictionary, front: Dictionary, ring: P
 		var at: Vector2 = plant.at
 		match str(plant.kind):
 			"aloe":
-				RealStreetDecor.add_prop(props, "aloe", at, float(seed_value % 7))
+				var kind_by_seed := ["aloe", "aloe", "strelitzia", "aloe", "prickly_pear", "aloe", "fynbos"]
+				RealStreetDecor.add_prop(props, kind_by_seed[absi(seed_value + int(at.x * 3.0)) % kind_by_seed.size()], at, float(seed_value % 7))
 			"lemon_tree":
-				RealStreetDecor.add_prop(props, "tree_b", at, float(seed_value % 5), 0.55)
+				RealStreetDecor.add_prop(props, "wild_olive" if seed_value % 3 == 0 else "tree_b", at, float(seed_value % 5), 0.55)
 				var fruit := RealStreetDecor._flat("lemons", "#f2d23a", surfaces, materials)
 				for k in 5:
 					var a := TAU * k / 5.0 + seed_value
@@ -194,7 +195,7 @@ static func draw(decor: Dictionary, yard: Dictionary, front: Dictionary, ring: P
 			"flowers":
 				RealStreetDecor.add_prop(props, ["flowers_pink", "flowers_yellow", "flowers_purple"][int(plant.get("variant", 0)) % 3], at, atan2(t.x, t.y) + PI * 0.5)
 			"bush":
-				RealStreetDecor.add_prop(props, ["bush", "bush_pink", "bush_yellow", "bush_white"][int(plant.get("variant", 0)) % 4], at, float(seed_value % 7), 0.8)
+				RealStreetDecor.add_prop(props, ["bush", "bush_pink", "bougainvillea", "bush_white", "fynbos"][absi(int(plant.get("variant", 0)) + seed_value) % 5], at, float(seed_value % 7), 0.8)
 			"pot":
 				RealLandmarks._prism(RealStreetDecor._flat("terracotta", "#b8714e", surfaces, materials), at, 0.22, 8, 0.0, 0.42, true)
 				RealLandmarks._prism(RealStreetDecor._flat("pot_plant", "#4f8a3c", surfaces, materials), at, 0.26, 8, 0.42, 0.75, true)

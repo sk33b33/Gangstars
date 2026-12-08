@@ -29,6 +29,7 @@ func _run() -> void:
 	District.real_clock_rate = 1.0   # the checks are timed for one game minute per real second; the walks that need the game's slower real clock set it themselves
 	if _args.has("real-only"):   # --real-only: just the real Westridge world (quick while working on it)
 		_test_real_world_units()
+		_test_fauna_flora_units()
 		await _test_real_world_streaming()
 		await _test_real_people_and_traffic()
 		print("\n%d passed, %d failed" % [_passed, _failed.size()])
@@ -86,6 +87,7 @@ func _run() -> void:
 	_test_real_world_units()
 	_test_lentegeur_units()
 	_test_real_suburbs_units()
+	_test_fauna_flora_units()
 	await _test_real_world_streaming()
 	_test_survival_units()
 	_test_touch_layout_units()
@@ -3693,6 +3695,200 @@ func _test_real_world_units() -> void:
 		"an edge line runs beside the road line and turns its corners inside (%s)" % [side])
 
 
+func _test_fauna_flora_units() -> void:
+	print("== fauna and flora (design/gdd/fauna_flora.md)")
+	var t := FaunaPlan.table()
+	var species: Dictionary = t.species
+	var table_ok := species.size() >= 9
+	for kind: String in t.habitats:
+		for e: Array in t.habitats[kind]:
+			table_ok = table_ok and species.has(e[0]) and float(e[1]) > 0.0
+	for sp: String in species:
+		var s: Dictionary = species[sp]
+		table_ok = table_ok and s.has_all(["fly", "flee", "walk", "run", "range", "colours", "night"]) and (s.colours as Array).size() >= 2 and float(s.flee) > 0.0
+	_check(table_ok, "every habitat lists known species, and every species has its flee distance, speeds, range, colours and night habit")
+	var scene := load(FaunaAnimal.MODEL_PATH) as PackedScene
+	var model := scene.instantiate()
+	var parts_ok := true
+	for sp: String in species:
+		var n := model.get_node_or_null(sp)
+		var want: Array = ["body", "head", "tail"] + (["leg_fl", "leg_fr", "leg_bl", "leg_br"] if sp in ["cat", "horse"] else ["wing_l", "wing_r", "leg_l", "leg_r"])
+		for part: String in want:
+			parts_ok = parts_ok and n != null and n.get_node_or_null(sp + "_" + part) is MeshInstance3D
+	model.free()
+	_check(parts_ok, "the animal model has every species with its body, head, tail, and wings and legs (or four legs) as separate parts to turn")
+	var flora_ok := true
+	for prop in ["rooikrans", "gum_tree", "reeds", "strelitzia", "prickly_pear", "dune_grass", "vygie", "bougainvillea", "fynbos", "wild_olive"]:
+		var m := PropLibrary.mesh(prop)
+		flora_ok = flora_ok and m != null and m.get_surface_count() > 0 and ContactShadows.RADIUS.has(prop) == (prop not in ["reeds", "dune_grass", "vygie"])
+	_check(flora_ok, "the new plants (rooikrans, gum, reeds, strelitzia, prickly pear, dune grass, vygie, bougainvillea, fynbos, wild olive) exist as props; trees and shrubs cast contact shadows")
+	_check(RealChunkBuilder.AREA_COLORS.has("wet") and RealChunkBuilder.AREA_COLORS.has("veld") and RealChunkBuilder.AREA_COLORS.has("wood"), "wetland, veld and woodland are ground kinds with a colour")
+	var tree_kinds := {}
+	for i in 200:
+		for base in ["tree_a", "tree_b", "tree_c"]:
+			tree_kinds[RealStreetDecor.vary_tree(base, Vector2(i * 7.3, i * 3.1), true)] = true
+	_check(tree_kinds.has("wild_olive") and tree_kinds.has("rooikrans") and tree_kinds.has("gum_tree") and tree_kinds.has("tree_a") and not RealStreetDecor.vary_tree("tree_c", Vector2(3, 4), false) == "gum_tree"
+		and RealStreetDecor.vary_tree("tree_a", Vector2(5.5, 6.5)) == RealStreetDecor.vary_tree("tree_a", Vector2(5.5, 6.5)), "street trees come in more species by position (stable), gums only on bigger roads")
+	# The map data: open ground and the new ground kinds.
+	var data := RealDistrictData.new()
+	data.load_meta()
+	var wild_area := 0.0
+	var rect_ok := true
+	var veld := 0
+	var picks: Array[Vector2i] = []
+	for key: Vector2i in data.chunk_keys:
+		var c := data.peek_chunk(key)
+		var has_ground := false
+		for a: Dictionary in c.get("areas", []):
+			veld += 1 if str(a.k) == "veld" else 0
+			has_ground = has_ground or str(a.k) in ["park", "school", "dunes", "veld", "market", "rank"]
+		if has_ground and picks.size() < 6 and key.x % 2 == 0:
+			picks.append(key)
+		var rings: Array = []
+		for b: Dictionary in c.get("buildings", []):
+			rings.append(RealChunkBuilder._line(b.p))
+		for r: Array in c.get("wild", []):
+			wild_area += (float(r[2]) - float(r[0])) * (float(r[3]) - float(r[1]))
+			var centre := Vector2((float(r[0]) + float(r[2])) * 0.5, (float(r[1]) + float(r[3])) * 0.5)
+			rect_ok = rect_ok and float(r[2]) - float(r[0]) >= 8.0 and float(r[3]) - float(r[1]) >= 8.0
+			for ring: PackedVector2Array in rings:
+				if RealChunkBuilder.point_in_ring(centre, ring):
+					rect_ok = false
+	_check(wild_area > 1000000.0 and rect_ok and veld >= 5, "the map has %.1f km2 of open ground (rectangles at least 8 m across, none on a building) and %d veld areas" % [wild_area / 1000000.0, veld])
+	# Plans.
+	picks.append(data.chunk_at(Vector3(-150, 0, -128)))
+	var total := 0
+	var plan_ok := true
+	var clear_ok := true
+	var half_ok := true
+	var ids := {}
+	for key: Vector2i in picks:
+		var c := data.load_chunk(key)
+		var ground := FaunaPlan.ground_of(data, key)
+		var a1 := FaunaPlan.plan(key, c, ground, 1.0)
+		var a2 := FaunaPlan.plan(key, c, ground, 1.0)
+		plan_ok = plan_ok and str(a1) == str(a2)
+		half_ok = half_ok and FaunaPlan.plan(key, c, ground, 0.5).size() <= a1.size()
+		for rec: Dictionary in a1:
+			total += 1
+			clear_ok = clear_ok and ground.is_clear(rec.at) and species.has(rec.species) and not ids.has(rec.id)
+			ids[rec.id] = true
+	_check(plan_ok and half_ok and total >= 6, "an animal plan is the same every time and thinner at half density (%d animals in %d pieces)" % [total, picks.size()])
+	_check(clear_ok, "no planned animal stands inside a building, on a road, or shares an id")
+	_check(FaunaPlan.count_for(2000.0, 1.0, 1.0, 7, 0.9) == 2 and FaunaPlan.count_for(2500.0, 1.0, 1.0, 7, 0.4) == 3 and FaunaPlan.count_for(2500.0, 1.0, 1.0, 7, 0.6) == 2 \
+		and FaunaPlan.count_for(90000.0, 1.0, 1.0, 7, 0.0) == 7 and FaunaPlan.count_for(2000.0, 1.0, 0.5, 7, 0.9) == 1, "animals per area: 2000 m2 at 1 per 1000 is 2, the fraction is a chance, the cap holds, half density halves")
+	# Fleeing.
+	var g := FaunaPlan.Ground.new()
+	g.add_building(PackedVector2Array([Vector2(20, -5), Vector2(30, -5), Vector2(30, 5), Vector2(20, 5)]))
+	g.add_road(PackedVector2Array([Vector2(-40, 30), Vector2(40, 30)]), 3.0)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 5
+	var flee_ok := true
+	for i in 40:
+		var fly := FaunaAnimal.flee_target(Vector2.ZERO, Vector2(-3, 0), true, g, rng)
+		var run := FaunaAnimal.flee_target(Vector2.ZERO, Vector2(-3, 0), false, g, rng)
+		flee_ok = flee_ok and fly.x != INF and run.x != INF and g.is_clear(fly) and g.is_clear(run) and g.walk_clear(Vector2.ZERO, run) \
+			and fly.distance_to(Vector2(-3, 0)) > 3.0 and run.distance_to(Vector2(-3, 0)) > 3.0 and fly.length() >= FaunaAnimal.FLEE_MIN - 0.01 and run.length() <= 9.01
+	var boxed := FaunaPlan.Ground.new()
+	boxed.add_building(PackedVector2Array([Vector2(0.5, -60), Vector2(60, -60), Vector2(60, 60), Vector2(0.5, 60)]))
+	_check(flee_ok and FaunaAnimal.flee_target(Vector2.ZERO, Vector2(-3, 0), true, boxed, rng).x == INF and not boxed.walk_clear(Vector2(-5, 0), Vector2(5, 0)),
+		"a scared animal picks a clear spot farther from the threat (flyers 9 m or more, runners within 9 m) and finds none when walled in")
+	# One animal's behaviour.
+	var pigeon := _fauna_animal("pigeon", Vector2.ZERO, g)
+	var peak := 0.0
+	var worst := 0.0
+	for f in 150:
+		pigeon.step(1.0 / 30.0, Vector2(-2, 0), 0.0)
+		peak = maxf(peak, pigeon.position.y)
+		worst = maxf(worst, pigeon.max_step)
+	_check(pigeon.flights == 1 and peak > 3.0 and absf(pigeon.position.y) < 0.01 and pigeon.state == FaunaAnimal.State.IDLE and pigeon.ground_pos().distance_to(Vector2(-2, 0)) > 8.0 and g.is_clear(pigeon.ground_pos()) and worst <= FaunaAnimal.FLIGHT_SPEED / 30.0 + 0.05,
+		"a pigeon with the player two metres away takes off in an arc (%.1f m high), lands on clear ground well away from them and settles; it never jumps (%.2f m a frame at most)" % [peak, worst])
+	var hen := _fauna_animal("hen", Vector2.ZERO, g)
+	hen.step(1.0 / 30.0, Vector2(-2, 0), 0.0)
+	var ran := hen.state == FaunaAnimal.State.RUN
+	for f in 150:
+		hen.step(1.0 / 30.0, Vector2(-2, 0), 0.0)
+	_check(ran and hen.runs == 1 and hen.flights == 0 and hen.position.y == 0.0 and g.is_clear(hen.ground_pos()), "a hen runs rather than flies, and stays on the ground")
+	var calm := _fauna_animal("goose", Vector2(0, 10), g)
+	var calm_ok := true
+	for f in 1500:
+		calm.step(1.0 / 30.0, Vector2(500, 500), 0.0)
+		calm_ok = calm_ok and g.is_clear(calm.ground_pos()) and calm.ground_pos().distance_to(Vector2(0, 10)) <= float(species.goose.range) + 1.0
+	_check(calm_ok and calm.flights == 0 and calm.max_step < 0.1, "an animal left alone wanders near its home over clear ground, a step at a time (%.3f m)" % calm.max_step)
+	var night_bird := _fauna_animal("pigeon", Vector2(0, 10), g)
+	night_bird.step(0.1, Vector2(500, 500), 1.0)
+	var night_hidden := not night_bird.visible and night_bird.state == FaunaAnimal.State.ROOST
+	night_bird.step(0.1, Vector2(500, 500), 0.0)
+	var cat := _fauna_animal("cat", Vector2(0, 10), g)
+	cat.step(0.1, Vector2(500, 500), 1.0)
+	_check(night_hidden and night_bird.visible and cat.visible, "roosting birds are gone at night and back by day; cats stay out")
+	for a in [pigeon, hen, calm, night_bird, cat]:
+		a.free()
+
+
+func _frames(n: int) -> void:
+	for i in n:
+		await physics_frame
+
+
+func _fauna_animal(species: String, at: Vector2, ground: FaunaPlan.Ground) -> FaunaAnimal:
+	var a := FaunaAnimal.new()
+	root.add_child(a)
+	var colours: Array = FaunaPlan.table().species[species].colours
+	a.setup({"id": "t_" + species, "species": species, "at": at, "home": at, "range": float(FaunaPlan.table().species[species].range), "colour": Color(str(colours[0])), "yaw": 0.0}, ground)
+	return a
+
+
+func _test_fauna_in_game(main: Node, district: District, player: Player) -> void:
+	district.weather.enabled = false
+	district.director.clock.set_hour(11.0)
+	var fauna := district.fauna
+	await _frames(30)
+	_check(fauna != null and fauna.planned_count() > 0 and fauna.cap == int(FaunaPlan.table().active_cap.desktop) and fauna.get_parent() == district, "the animals of the loaded map pieces are planned (%d)" % (fauna.planned_count() if fauna else 0))
+	var home := player.global_position
+	var spot := Vector3.INF
+	for k: Vector2i in fauna.plans:
+		for rec: Dictionary in fauna.plans[k].animals:
+			if str(rec.species) in ["pigeon", "sparrow", "gull"] and Vector2(rec.at).distance_to(Vector2(home.x, home.z)) < 300.0:
+				spot = Vector3(rec.at.x + 25.0, 0.1, rec.at.y)
+				break
+		if spot != Vector3.INF:
+			break
+	_check(spot != Vector3.INF, "birds are planned within reach of the player")
+	if spot == Vector3.INF:
+		return
+	player.global_position = spot
+	player.snap_camera()
+	await _frames(120)
+	var ok := fauna.active.size() > 0 and fauna.active.size() <= fauna.cap
+	var clear := true
+	var worst := 0.0
+	for id: String in fauna.active:
+		var a: FaunaAnimal = fauna.active[id]
+		worst = maxf(worst, a.max_step)
+		clear = clear and a.is_flying() or a.ground.is_clear(a.ground_pos())
+	_check(ok and clear and worst < 0.5, "animals near the player come to life (%d of at most %d), stand on clear ground and never jump (%.2f m a frame)" % [fauna.active.size(), fauna.cap, worst])
+	var target: FaunaAnimal
+	for id: String in fauna.active:
+		var a: FaunaAnimal = fauna.active[id]
+		if a.state == FaunaAnimal.State.IDLE or a.state == FaunaAnimal.State.WALK:
+			target = a
+			break
+	if target != null:
+		var before := target.flights + target.runs
+		player.global_position = Vector3(target.ground_pos().x + 1.5, 0.1, target.ground_pos().y)
+		await _frames(20)
+		_check(target.flights + target.runs > before, "walk up to an animal and it flees (%s)" % target.species)
+	var left_behind: Array = fauna.active.keys()
+	player.global_position = Vector3(home.x + 900.0, 0.1, home.z)   # far away: they are sent off
+	await _frames(70)
+	_check(not left_behind.is_empty() and left_behind.all(func(id): return not fauna.active.has(id)) and fauna.active.size() <= fauna.cap,
+		"animals left far behind are removed (%d of them), and no more than the cap are active (%d)" % [left_behind.size(), fauna.active.size()])
+	player.global_position = home
+	player.snap_camera()
+	await _frames(10)
+
+
 func _test_real_world_streaming() -> void:
 	var data := RealDistrictData.new()
 	data.load_meta()
@@ -5567,6 +5763,9 @@ func _test_district() -> void:
 		await district.navigation_ready
 	for i in 5:
 		await process_frame
+	if _args.has("fauna-only"):   # --district-only --fauna-only: just the animals round the player (quick while working on them)
+		await _test_fauna_in_game(main, district, player)
+		return
 	# New game: the crew choice comes first. Join the Spine Road Stylers through the picker's button.
 	main.session.turf.state.next_push = 1e9   # no surprise rival pushes during the other tests
 	main.session.autosave_enabled = false     # a test's own save is never overwritten behind its back
@@ -5858,6 +6057,8 @@ func _test_district() -> void:
 	await _test_greetings(main, district, player)
 	print("== ambient life (kids' kick-about, dogs)")
 	await _test_ambient_life(main, district, player)
+	print("== fauna (birds, hens, cats and horses round the player)")
+	await _test_fauna_in_game(main, district, player)
 	print("== police and combat")
 	await _test_combat_in_game(main, district, player)
 	print("== crews (choice, allies and rivals, perks, crew missions)")

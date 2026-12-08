@@ -120,6 +120,25 @@ const TUFTS := ["grass_green", "grass_dry", "grass_green"]
 
 ## Trees, shrubs, flower beds and grass at the back of the verge on both sides of a street: a tree now and then (palms on the
 ## bigger roads), bushes, flower beds and tufts in between. Clear of lamps and power poles, the junction ends and the bus shelter.
+## A stable number for a spot on the map, so plant variety follows position and never touches the random stream.
+static func _spot(p: Vector2) -> int:
+	return absi(hash(Vector2i(roundi(p.x * 3.0), roundi(p.y * 3.0))))
+
+
+## The same kind of tree in the Cape Flats' other species: milkwood-like crowns stay, some become wild olives, rooikrans or (on main
+## roads) blue gums. `p` decides, so the result is stable.
+static func vary_tree(tree: String, p: Vector2, big_road := true) -> String:
+	var h := _spot(p)
+	match tree:
+		"tree_a":
+			return "wild_olive" if h % 4 == 0 else tree
+		"tree_b":
+			return "rooikrans" if h % 5 == 0 else tree
+		"tree_c":
+			return "gum_tree" if (big_road and h % 6 == 0) else tree
+	return tree
+
+
 static func _verge_greenery(line: PackedVector2Array, width: float, pave: float, cls: String, length: float, lamps: PackedVector3Array, poles: Array, rng: RandomNumberGenerator, props: Dictionary) -> void:
 	var offset := width * 0.5 + maxf(0.8, minf(pave, RealYards.PAVE_KEEP) - 0.3)
 	for side: float in [-1.0, 1.0]:
@@ -143,14 +162,16 @@ static func _verge_greenery(line: PackedVector2Array, width: float, pave: float,
 					var tree := "tree_c" if rng.randi() % 3 == 0 else ("tree_a" if rng.randi() % 2 == 0 else "tree_b")
 					if cls != "street" and rng.randi() % 3 == 0:
 						tree = "palm"
-					add_prop(props, tree, p, rng.randf() * TAU, rng.randf_range(0.8, 1.15))
+					add_prop(props, vary_tree(tree, p, cls != "street"), p, rng.randf() * TAU, rng.randf_range(0.8, 1.15))
 				elif roll < 0.5:
-					add_prop(props, BUSHES[rng.randi() % BUSHES.size()], p, rng.randf() * TAU, rng.randf_range(0.8, 1.2))
+					var bush: String = BUSHES[rng.randi() % BUSHES.size()]
+					add_prop(props, "bougainvillea" if _spot(p) % 7 == 0 else bush, p, rng.randf() * TAU, rng.randf_range(0.8, 1.2))
 				elif roll < 0.75:
-					add_prop(props, BEDS[rng.randi() % BEDS.size()], p, here[1].angle() + (PI * 0.5 if rng.randi() % 2 == 0 else 0.0))
+					var bed: String = BEDS[rng.randi() % BEDS.size()]
+					add_prop(props, "vygie" if _spot(p) % 6 == 0 else bed, p, here[1].angle() + (PI * 0.5 if rng.randi() % 2 == 0 else 0.0))
 				else:
 					for k in 2:
-						add_prop(props, TUFTS[rng.randi() % TUFTS.size()], p + Vector2(rng.randf_range(-0.5, 0.5), rng.randf_range(-0.5, 0.5)), rng.randf() * TAU, rng.randf_range(0.8, 1.4))
+						add_prop(props, "dune_grass" if _spot(p) % 5 == 0 else TUFTS[rng.randi() % TUFTS.size()], p + Vector2(rng.randf_range(-0.5, 0.5), rng.randf_range(-0.5, 0.5)), rng.randf() * TAU, rng.randf_range(0.8, 1.4))
 			dist += step
 
 

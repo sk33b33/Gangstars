@@ -68,6 +68,8 @@ var player: Node3D:
 			real_people.player = v
 		if real_traffic:
 			real_traffic.player = v
+		if fauna:
+			fauna.focus = v
 
 
 ## Real-world mode (design/gdd/real_world.md): the districts are parts of the real Westridge. The
@@ -76,6 +78,8 @@ var player: Node3D:
 var real: RealWorld
 var real_people: RealPopulation
 var real_traffic: RealTraffic
+## The birds, hens, cats and horses of the whole map (design/gdd/fauna_flora.md).
+var fauna: RealFauna
 
 
 func _ready() -> void:
@@ -109,6 +113,10 @@ func _ready() -> void:
 	birds.name = "BirdFlock"
 	add_child(birds)
 	birds.setup(day_night)
+	fauna = RealFauna.new()
+	fauna.name = "Fauna"
+	add_child(fauna)
+	fauna.setup(real, player, day_night, is_phone())
 	var litter := WindLitter.new()
 	litter.name = "WindLitter"
 	add_child(litter)

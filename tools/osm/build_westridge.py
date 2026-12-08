@@ -88,7 +88,12 @@ AREA = {("leisure", "park"): "park", ("leisure", "garden"): "park", ("leisure", 
         ("leisure", "nature_reserve"): "dunes", ("natural", "heath"): "dunes", ("natural", "scrub"): "dunes", ("landuse", "grass"): "park",
         ("amenity", "school"): "school", ("amenity", "parking"): "parking", ("landuse", "retail"): "retail", ("leisure", "swimming_pool"): "pool",
         ("leisure", "sports_centre"): "sports", ("amenity", "taxi"): "rank", ("amenity", "bus_station"): "rank",
-        ("amenity", "marketplace"): "market"}
+        ("amenity", "marketplace"): "market",
+        # Added with the fauna and flora pass (design/gdd/fauna_flora.md): the wild ground between the suburbs.
+        ("natural", "wetland"): "wet", ("natural", "marsh"): "wet", ("wetland", "reedbed"): "wet", ("wetland", "marsh"): "wet",
+        ("natural", "grassland"): "veld", ("landuse", "meadow"): "veld", ("landuse", "farmland"): "veld", ("landuse", "brownfield"): "veld",
+        ("natural", "sand"): "dunes", ("natural", "wood"): "wood", ("landuse", "forest"): "wood"}
+WILD_KINDS = ("wet", "veld", "wood")   # no landmark is made from a named patch of these
 
 
 def xz(lat, lon):
@@ -279,7 +284,7 @@ def main(raw, ms_file):
                 if r:
                     chunks[chunk_of(c)]["areas"].append({"k": kind, "n": tags.get("name", ""), "p": rnd(r)})
                     counts["area_" + kind] += 1
-                    if tags.get("name"):
+                    if tags.get("name") and kind not in WILD_KINDS:
                         landmarks.append({"name": tags["name"], "kind": kind, "at": [round(c[0], 1), round(c[1], 1)]})
                 break
     # Houses: Microsoft footprints inside the boundary.
@@ -365,6 +370,8 @@ def main(raw, ms_file):
     clear_roads.main(OUT)
     import number_houses   # every home gets a street address (the few OpenStreetMap ones win)
     number_houses.main(OUT, os.path.join(os.path.dirname(os.path.abspath(__file__)), "osm_addresses.json"))
+    import open_ground   # the unbuilt ground: veld scrub, grass and animals live there
+    open_ground.main(OUT)
 
 
 if __name__ == "__main__":

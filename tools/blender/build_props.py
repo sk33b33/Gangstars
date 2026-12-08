@@ -15,7 +15,7 @@ import bpy
 from mathutils import Vector
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-OUT = os.path.join(ROOT, "assets", "models", "props", "props.glb")
+OUT = os.environ.get("PROPS_OUT") or os.path.join(ROOT, "assets", "models", "props", "props.glb")
 random.seed(7)
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -76,6 +76,19 @@ M = {
     "palm_leaf": mat("palm_leaf", srgb("#4a8a3a")),
     "grass_dry": mat("grass_dry", srgb("#b9a65a")),
     "grass_green": mat("grass_green", srgb("#7aa245")),
+    "grass_pale": mat("grass_pale", srgb("#cdbf86")),
+    "reed": mat("reed", srgb("#8a9a4a")),
+    "reed_head": mat("reed_head", srgb("#6b4a2e")),
+    "gum_bark": mat("gum_bark", srgb("#cfc6b0")),
+    "gum_leaf": mat("gum_leaf", srgb("#6f8f6a")),
+    "rooi_leaf": mat("rooi_leaf", srgb("#355e2f")),
+    "vygie_magenta": mat("vygie_magenta", srgb("#d62d8f")),
+    "strelitzia_orange": mat("strelitzia_orange", srgb("#f08a1c")),
+    "strelitzia_blue": mat("strelitzia_blue", srgb("#3a6fd0")),
+    "fynbos_leaf": mat("fynbos_leaf", srgb("#7d8f66")),
+    "protea": mat("protea", srgb("#e86f8a")),
+    "cactus": mat("cactus", srgb("#5f9a5a")),
+    "cactus_fruit": mat("cactus_fruit", srgb("#c8402e")),
 }
 
 
@@ -820,6 +833,107 @@ def crescent_finial(x):
     return join(p, "crescent_finial", (x, 0, 0))
 
 
+def shrub(x, name, leaf_a, leaf_b, blooms=None, size=1.0, squash=0.85, n=6):
+    """A round shrub in two leaf materials, optionally dotted with blooms (bougainvillea, fynbos with protea heads)."""
+    random.seed(len(name) * 17)
+    p = []
+    for i in range(n):
+        a = i / n * math.tau
+        r = 0.32 * size if i else 0.0
+        h = (0.38 + random.uniform(-0.05, 0.12)) * size
+        s = random.uniform(0.34, 0.46) * size
+        p.append(add("sphere", (math.cos(a) * r, math.sin(a) * r, h), (s, s, s * squash), leaf_a if i % 2 else leaf_b, sub=1, jitter=0.04))
+    if blooms:
+        for i in range(18):
+            a = random.uniform(0, math.tau)
+            e = random.uniform(0.2, 0.85)
+            r = 0.52 * size * math.cos(e)
+            p.append(add("sphere", (math.cos(a) * r, math.sin(a) * r, (0.1 + 0.55 * math.sin(e)) * size + 0.12), (0.07, 0.07, 0.06), blooms, sub=1))
+    return join(p, name, (x, 0, 0))
+
+
+def rooikrans(x):
+    """A rooikrans (Acacia cyclops): a dense, dark, multi-stemmed dune tree, 3 m high and 3.4 m across."""
+    random.seed(53)
+    p = []
+    for k in range(3):
+        a = k / 3 * math.tau + 0.4
+        p.append(add("cyl", (math.cos(a) * 0.22, math.sin(a) * 0.22, 0.7), (0.07, 0.07, 0.75), "bark", seg=6,
+                     rot=(-math.sin(a) * 0.3, math.cos(a) * 0.3, 0)))
+    for i in range(10):
+        a = i / 10 * math.tau + random.uniform(-0.3, 0.3)
+        r = random.uniform(0.7, 1.5) if i else 0.0
+        h = 1.9 + random.uniform(-0.3, 0.5)
+        s = random.uniform(0.7, 1.0)
+        p.append(add("sphere", (math.cos(a) * r, math.sin(a) * r, h), (s, s, s * 0.7), "rooi_leaf" if i % 2 else "leaf_dark", sub=1, jitter=0.07))
+    return join(p, "rooikrans", (x, 0, 0))
+
+
+def gum_tree(x):
+    """A tall blue gum: a straight pale trunk and a thin, drooping crown, 8 m high."""
+    random.seed(67)
+    p = [add("cyl", (0, 0, 2.6), (0.17, 0.17, 2.6), "gum_bark", seg=8, r2=0.55, jitter=0.01)]
+    p.append(add("cone", (0, 0, 0.3), (0.28, 0.28, 0.3), "gum_bark", seg=8, r2=0.6))
+    for i in range(8):
+        a = i / 8 * math.tau + random.uniform(-0.3, 0.3)
+        r = random.uniform(0.4, 0.9)
+        h = 5.0 + random.uniform(-0.6, 2.4)
+        p.append(add("cone", (math.cos(a) * r, math.sin(a) * r, h), (0.45, 0.35, 1.1), "gum_leaf", seg=6,
+                     rot=(math.sin(a) * 0.35, -math.cos(a) * 0.35, 0), r2=0.1))
+        p.append(add("cyl", (math.cos(a) * r * 0.5, math.sin(a) * r * 0.5, 4.4 + (h - 5.0) * 0.4), (0.04, 0.04, 0.6), "gum_bark", seg=5,
+                     rot=(-math.sin(a) * 0.8, math.cos(a) * 0.8, 0)))
+    return join(p, "gum_tree", (x, 0, 0))
+
+
+def reeds(x):
+    """A clump of wetland reeds (Phragmites): 1.8 m stems with brown seed heads, 1.2 m across."""
+    random.seed(71)
+    p = []
+    for i in range(18):
+        a = random.uniform(0, math.tau)
+        r = random.uniform(0.0, 0.5)
+        h = random.uniform(1.2, 1.9)
+        tilt = random.uniform(0.04, 0.22)
+        p.append(add("cone", (math.cos(a) * r, math.sin(a) * r, h * 0.5), (0.025, 0.025, h * 0.5), "reed", seg=4, r2=0.3,
+                     rot=(-math.sin(a) * tilt, math.cos(a) * tilt, 0)))
+        if i % 2 == 0:
+            p.append(add("sphere", (math.cos(a) * r - math.sin(a) * tilt * h * 0.4, math.sin(a) * r + math.cos(a) * tilt * h * 0.4, h),
+                         (0.05, 0.05, 0.16), "reed_head", sub=1))
+    return join(p, "reeds", (x, 0, 0))
+
+
+def strelitzia(x):
+    """A clump of Strelitzia (crane flower): paddle leaves 1.3 m high and three orange-and-blue blooms."""
+    random.seed(79)
+    p = []
+    for i in range(9):
+        a = i / 9 * math.tau
+        tilt = 0.18 + (i % 3) * 0.1
+        h = 0.5 + (i % 3) * 0.12
+        p.append(add("cone", (math.cos(a) * 0.1, math.sin(a) * 0.1, h), (0.12, 0.02, h), "leaf_dark" if i % 2 else "leaf", seg=6,
+                     rot=(-math.sin(a) * tilt, math.cos(a) * tilt, a), r2=0.35))
+    for i in range(3):
+        a = i * 2.1
+        bx, by = math.cos(a) * 0.18, math.sin(a) * 0.18
+        p.append(add("cyl", (bx, by, 0.6), (0.012, 0.012, 0.6), "leaf", seg=5))
+        p.append(add("cone", (bx, by, 1.28), (0.05, 0.02, 0.16), "strelitzia_orange", seg=5, rot=(0, 0.9, a)))
+        p.append(add("cone", (bx, by, 1.24), (0.025, 0.02, 0.1), "strelitzia_blue", seg=5, rot=(0, 1.1, a)))
+    return join(p, "strelitzia", (x, 0, 0))
+
+
+def prickly_pear(x):
+    """A prickly pear cactus (turksvy): stacked flat pads with red fruit, 1.2 m high."""
+    random.seed(83)
+    p = []
+    pads = [(0, 0, 0.3, 0.0), (0.22, 0.05, 0.75, 0.4), (-0.24, -0.05, 0.7, -0.5), (0.05, 0.1, 1.05, 0.15), (0.3, -0.1, 1.1, 0.6)]
+    for (px, py, pz, rz) in pads:
+        p.append(add("sphere", (px, py, pz), (0.28, 0.07, 0.3), "cactus", sub=1, rot=(0, 0, rz)))
+    for (px, py, pz, rz) in pads[3:]:
+        p.append(add("sphere", (px + 0.1, py, pz + 0.3), (0.05, 0.05, 0.06), "cactus_fruit", sub=1))
+    return join(p, "prickly_pear", (x, 0, 0))
+
+
+
 x = 0.0
 for build in (wheelie_bin, lambda x: tree(x, "tree_a", 1.8, 7, 3), lambda x: tree(x, "tree_b", 2.4, 9, 11), aloe,
               satellite_dish, washing_line, tyre_planters, jojo_tank, plastic_chair, gas_bottle, crate,
@@ -830,7 +944,13 @@ for build in (wheelie_bin, lambda x: tree(x, "tree_a", 1.8, 7, 3), lambda x: tre
               lambda x: flower_bed(x, "flowers_pink", "bloom_pink", "bloom_white"), lambda x: flower_bed(x, "flowers_yellow", "bloom_yellow", "bloom_red"),
               lambda x: flower_bed(x, "flowers_purple", "bloom_purple", "bloom_pink"),
               lambda x: grass_tuft(x, "grass_dry", "grass_dry", 0.55), lambda x: grass_tuft(x, "grass_green", "grass_green", 0.4),
-              agave, palm, shade_tree, hedge, solar_geyser, braai_drum, kennel, bicycle, letterbox, park_bench, picnic_table, litter_bin, boulder, fallen_log, park_lamp, seesaw, spring_rider, monkey_bars, netball_post, flagpole, bike_rack, fire_hydrant, post_box, drinks_fridge, chest_freezer, a_frame, gas_cage, tyre_stack, oil_drums, air_machine, bollard, price_pylon, crescent_finial):
+              agave, palm, shade_tree, hedge, solar_geyser, braai_drum, kennel, bicycle, letterbox, park_bench, picnic_table, litter_bin, boulder, fallen_log, park_lamp, seesaw, spring_rider, monkey_bars, netball_post, flagpole, bike_rack, fire_hydrant, post_box, drinks_fridge, chest_freezer, a_frame, gas_cage, tyre_stack, oil_drums, air_machine, bollard, price_pylon, crescent_finial,
+              rooikrans, gum_tree, reeds, strelitzia, prickly_pear,
+              lambda x: grass_tuft(x, "dune_grass", "grass_pale", 0.9),
+              lambda x: flower_bed(x, "vygie", "vygie_magenta", "bloom_yellow"),
+              lambda x: shrub(x, "bougainvillea", "leaf", "leaf_dark", "vygie_magenta", 1.15),
+              lambda x: shrub(x, "fynbos", "fynbos_leaf", "leaf_dark", "protea", 0.8, 0.75),
+              lambda x: shrub(x, "wild_olive", "gum_leaf", "fynbos_leaf", None, 1.2, 0.95, 7)):
     build(x)
     x += 6.0
 

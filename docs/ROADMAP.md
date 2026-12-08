@@ -214,4 +214,5 @@ The "rebuild the other suburbs" items above are dropped: only Westridge is built
 - [x] Rocklands and the Town Centre moved onto the real suburbs (2026-12-08). To check on a phone: the walk or drive over Spine Road and along Wespoort Drive, the car parks, Melody Walk.
 - [x] Tafelsig moved onto the real Tafelsig (2026-12-08). To check on a phone: the walk along Spine Road to Tafelsig.
 - [x] The whole of Mitchells Plain inside the outline on the map (2026-12-08): 881 pieces, eight more suburbs with streets, houses, people and cars. To check on a phone: walking or driving out of the game's districts.
+- [x] Fauna and flora across the whole map (2026-12-08): nine kinds of bird and animal that flee when you come close, ten new plants, 5.2 km2 of open ground planted as veld, thickets and meadow (`design/gdd/fauna_flora.md`). To check on a phone: the park lawns, the taxi rank, walking out onto the dunes; the animal count and frame rate.
 - [ ] Next: parked-car density per lot to tune on a phone; plan a piece's yards and decor off the main thread (dense pieces take up to ~0.3 s); game places (shops, missions) in the new suburbs.

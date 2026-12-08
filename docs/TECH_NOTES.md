@@ -412,6 +412,15 @@ tools/export_windows.sh     # -> build/windows/Gangstars.exe + Gangstars-windows
   - On-screen button names come from `scripts/ui/input_hints.gd`.
 - Tests simulate pad input with `Input.parse_input_event` (`_test_gamepad_in_game`).
 
+## Fauna and flora (2026-12-08)
+
+Design: `design/gdd/fauna_flora.md`. Animals: `scripts/world/real/fauna_plan.gd` (pure plan and ground geometry), `fauna_animal.gd` (one animal, a small state machine), `real_fauna.gd` (the manager; `District.fauna`); tuning in `data/world/fauna.json`.
+- Models: `blender -b --factory-startup --python tools/blender/build_fauna.py` writes `assets/models/animals/fauna.glb`; parts are named `<species>_<part>` (Blender object names are global) and `FaunaAnimal` finds them as children of the species root. Plants: `build_props.py` (set `PROPS_OUT` / `FAUNA_OUT` to build somewhere else and compare).
+- Plans are per map piece and cached only while it is loaded; the manager plans one queued piece per frame, spawns animals within `spawn_radius` of the player and frees them beyond `despawn_radius`. A piece's ground (buildings and streets of it and its eight neighbours) answers `is_clear(p)` and `walk_clear(a, b)`.
+- Open ground: `python3 tools/osm/open_ground.py [world_dir]` adds `wild` rectangles to every piece (only that key changes; safe to rerun; `build_westridge.py` calls it last). `RealParkDecor.draw_wild` plants them, `RealStreetDecor.vary_tree` / `_spot` choose species by position so no random stream moves.
+- A full `build_westridge.py` rebuild into a fresh folder does not reproduce the committed house numbers in about fifty pieces (they were changed by `relocate_district.py` and by later fixes), so new ground kinds were merged into the existing pieces instead of rebuilding them.
+- Quick checks: `tests/run.sh --real-only` (units), `godot --path . -s tests/run_tests.gd -- --district-only --fauna-only` (in game, needs a display), screenshots `--player=x,z --cam=...` in the full game.
+
 ## Known limitations
 
 - The Windows build has not yet been tried on real Windows hardware or with a physical controller;

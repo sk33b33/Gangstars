@@ -15,7 +15,7 @@ const Y_ROAD := 0.03
 const Y_PAINT := 0.04
 const WALL_PAINTS := ["#e8967a", "#a6d455", "#8fb8d8", "#f2e4b8", "#c3b0d8", "#ece9e2", "#f1d36b", "#9fd8b8", "#d9b38c", "#e6c7b0"]
 const AREA_COLORS := {"park": "#7fae55", "pitch": "#5c9a45", "playground": "#9bbf6a", "school": "#b8a888", "parking": "#77777d",
-	"dunes": "#cdb980", "retail": "#77777d", "pool": "#5aa0d0", "sports": "#86b06a"}
+	"dunes": "#cdb980", "retail": "#77777d", "pool": "#5aa0d0", "sports": "#86b06a", "wet": "#6b8f5a", "veld": "#b3a56c", "wood": "#55803f"}
 const PUBLIC_WALL := "#d9d4c8"
 ## Roads: the kerb is a concrete strip just outside the carriageway, the gutter a darker concrete
 ## channel just inside it. They are drawn as wider ribbons under the asphalt, so where a side street
@@ -116,6 +116,7 @@ static func build(key: Vector2i, chunk: Dictionary, stats: Dictionary = {}, near
 	stats["yards"] = yards.size()
 	if ctx.has("strips"):
 		RealParkDecor.draw_areas(chunk.get("areas", []), ctx.strips, rings, surfaces, materials, props)
+		RealParkDecor.draw_wild(chunk.get("wild", []), props)
 	RealParkDecor.draw_school_fence(ctx.get("schools", []), surfaces, materials, collision)
 	RealParkDecor.draw_stalls(ctx.get("stalls", []), root, surfaces, materials, props, collision)
 	RealCarParkDecor.draw(ctx.get("car_parks", []), root, surfaces, materials, collision)

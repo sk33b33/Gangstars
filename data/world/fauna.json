@@ -1,0 +1,35 @@
+{
+  "_doc": "Animals of the Mitchells Plain map (design/gdd/fauna_flora.md). Species behaviour and where each one lives. per_1000 = animals per 1000 square metres of that kind of ground (rounded per area, capped by max_per_area).",
+  "spawn_radius": 90.0,
+  "despawn_radius": 125.0,
+  "active_cap": {"desktop": 48, "phone": 14},
+  "density": {"desktop": 1.0, "phone": 0.5},
+  "max_per_area": 7,
+  "home_chance": {"cat": 0.1, "hen": 0.045, "rooster": 0.015, "pigeon": 0.04},
+  "species": {
+    "pigeon":  {"fly": true,  "flee": 5.0, "walk": 0.9, "run": 2.2, "scale": 1.0, "night": "roost", "range": 6.0, "colours": ["#8a8f98", "#b9b4aa", "#5d6068", "#d8d6d0", "#7a6f6a"]},
+    "sparrow": {"fly": true,  "flee": 4.0, "walk": 0.7, "run": 2.0, "scale": 1.0, "night": "roost", "range": 5.0, "colours": ["#9a7b55", "#8d7a62", "#a8896a"]},
+    "gull":    {"fly": true,  "flee": 6.0, "walk": 0.9, "run": 2.4, "scale": 1.0, "night": "roost", "range": 7.0, "colours": ["#e8e8e4", "#d8dad8"]},
+    "goose":   {"fly": true,  "flee": 7.0, "walk": 0.8, "run": 2.4, "scale": 1.0, "night": "roost", "range": 8.0, "colours": ["#a38a6e", "#8c7660", "#b09c80"]},
+    "hadeda":  {"fly": true,  "flee": 8.0, "walk": 0.9, "run": 2.6, "scale": 1.0, "night": "roost", "range": 8.0, "colours": ["#6f6a62", "#7c776e"]},
+    "hen":     {"fly": false, "flee": 4.0, "walk": 0.7, "run": 3.0, "scale": 1.0, "night": "stay",  "range": 5.0, "colours": ["#9a5a30", "#d8ccb4", "#4a3a30", "#c08a50"]},
+    "rooster": {"fly": false, "flee": 4.5, "walk": 0.8, "run": 3.2, "scale": 1.0, "night": "stay",  "range": 6.0, "colours": ["#8a3a22", "#2e2a28", "#b4682c"]},
+    "cat":     {"fly": false, "flee": 5.0, "walk": 0.8, "run": 4.2, "scale": 1.0, "night": "roam",  "range": 9.0, "colours": ["#2a2a2e", "#c8803a", "#a09a92", "#e8e2d8", "#6a5a48"]},
+    "horse":   {"fly": false, "flee": 4.0, "walk": 1.1, "run": 4.0, "scale": 1.0, "night": "stay",  "range": 14.0, "colours": ["#6a4528", "#2e2622", "#b08858", "#d8d2c6"]}
+  },
+  "habitats": {
+    "park":       [["pigeon", 0.9], ["sparrow", 0.9], ["goose", 0.5], ["hadeda", 0.4]],
+    "playground": [["pigeon", 1.2], ["sparrow", 1.2]],
+    "school":     [["pigeon", 0.5], ["sparrow", 0.6], ["hadeda", 0.25], ["goose", 0.15]],
+    "pitch":      [["gull", 0.5], ["hadeda", 0.3], ["pigeon", 0.4]],
+    "sports":     [["gull", 0.4], ["pigeon", 0.4]],
+    "retail":     [["pigeon", 0.5], ["gull", 0.25], ["sparrow", 0.3]],
+    "parking":    [["pigeon", 0.4], ["gull", 0.2]],
+    "rank":       [["pigeon", 1.4], ["gull", 0.4], ["sparrow", 0.6]],
+    "market":     [["pigeon", 1.6], ["sparrow", 1.0], ["gull", 0.4], ["cat", 0.3]],
+    "dunes":      [["sparrow", 0.12], ["hadeda", 0.05], ["cat", 0.03]],
+    "wet":        [["goose", 0.7], ["hadeda", 0.6], ["gull", 0.3]],
+    "veld":       [["horse", 0.045], ["goose", 0.12], ["hadeda", 0.12], ["sparrow", 0.25]],
+    "wood":       [["sparrow", 0.3], ["hadeda", 0.1], ["cat", 0.03]]
+  }
+}

@@ -153,6 +153,8 @@ static func draw_areas(areas: Array, strips: Array, rings: Array, surfaces: Dict
 				_goals(ring, surfaces, materials)
 			"dunes":
 				_dunes(ring, strips, rings, rng, props)
+			"wet", "veld", "wood":
+				_wild_ground(kind, ring, strips, rings, rng, props)
 			"school":
 				_school_grounds(ring, strips, rings, rng, surfaces, materials, props)
 
@@ -168,11 +170,11 @@ static func _park(ring: PackedVector2Array, strips: Array, rings: Array, rng: Ra
 			var p := Vector2(x, y) + Vector2(rng.randf_range(-3.0, 3.0), rng.randf_range(-3.0, 3.0))
 			if RealChunkBuilder.point_in_ring(p, ring) and rng.randf() < 0.75 and _clear(p, near_strips, near_rings) and p.distance_to(box.get_center()) > PARK_LOOP_RADIUS + 3.5:
 				var roll := rng.randi() % 8
-				var tree := "tree_c" if roll < 2 else ("palm" if roll == 2 else ("tree_a" if roll < 5 else "tree_b"))
+				var tree := RealStreetDecor.vary_tree("tree_c" if roll < 2 else ("palm" if roll == 2 else ("tree_a" if roll < 5 else "tree_b")), p)
 				RealStreetDecor.add_prop(props, tree, p, rng.randf() * TAU, rng.randf_range(0.8, 1.25))
 			y += PARK_TREE_SPACING
 		x += PARK_TREE_SPACING
-	_undergrowth(ring, box, near_strips, near_rings, rng, props, 6.0, 0.6, ["bush", "bush_pink", "bush_yellow", "bush_white", "flowers_pink", "flowers_yellow", "flowers_purple", "grass_green", "grass_green", "agave"], box.get_center(), PARK_LOOP_RADIUS + 2.5)
+	_undergrowth(ring, box, near_strips, near_rings, rng, props, 6.0, 0.6, ["bush", "bush_pink", "bush_yellow", "bush_white", "flowers_pink", "flowers_yellow", "flowers_purple", "grass_green", "grass_green", "agave", "strelitzia", "bougainvillea", "vygie", "fynbos", "dune_grass", "wild_olive"], box.get_center(), PARK_LOOP_RADIUS + 2.5)
 	_park_furniture(ring, box, near_strips, near_rings, rng, surfaces, materials, props)
 	_undergrowth(ring, box, near_strips, near_rings, rng, props, 11.0, 0.5, ["boulder", "fallen_log", "boulder"], box.get_center(), PARK_LOOP_RADIUS + 2.5)
 
@@ -232,7 +234,80 @@ static func _dunes(ring: PackedVector2Array, strips: Array, rings: Array, rng: R
 	var box := RealChunkBuilder.ring_box(ring)
 	var near_strips: Array = strips.filter(func(s): return (s.box as Rect2).intersects(box.grow(5.0)))
 	var near_rings: Array = rings.filter(func(r): return RealChunkBuilder.ring_box(r).intersects(box.grow(5.0)))
-	_undergrowth(ring, box, near_strips, near_rings, rng, props, 4.5, 0.7, ["grass_dry", "grass_dry", "grass_green", "agave", "bush", "grass_dry", "bush_white"])
+	_undergrowth(ring, box, near_strips, near_rings, rng, props, 4.5, 0.7, DUNE_PLANTS)
+
+
+const DUNE_PLANTS := ["grass_dry", "dune_grass", "fynbos", "rooikrans", "vygie", "agave", "bush_white", "prickly_pear", "grass_dry", "dune_grass", "fynbos", "vygie", "grass_green"]
+const WILD_MOODS := {
+	"scrub": ["grass_dry", "grass_dry", "dune_grass", "fynbos", "fynbos", "vygie", "agave", "bush_white", "prickly_pear", "grass_green"],
+	"thicket": ["rooikrans", "rooikrans", "fynbos", "bush", "wild_olive", "grass_dry", "dune_grass", "gum_tree", "fynbos"],
+	"meadow": ["grass_green", "grass_green", "dune_grass", "flowers_yellow", "flowers_purple", "vygie", "bush_yellow", "wild_olive", "grass_dry", "reeds"],
+}
+const WILD_MAX := 300            # most shrubs and trees one map piece gets from its open ground (the phone gets WILD_MAX_PHONE)
+const WILD_MAX_PHONE := 90
+const WILD_FILL_MAX := 420       # most grass tufts and low flowers (cheap to draw) on top of them
+const WILD_FILL_MAX_PHONE := 140
+const WILD_FILL := ["grass_dry", "dune_grass", "grass_green", "vygie", "grass_dry", "grass_dry", "dune_grass"]
+const WILD_SPACING := 5.0
+const WILD_CHANCE := 0.55
+const WILD_PATCH := 60.0         # open ground in the same 60 m square shares one mood (scrub, thicket or meadow)
+
+
+## The open ground of a piece (rectangles [x0, z0, x1, z1] found by tools/osm/open_ground.py): veld scrub, thickets of rooikrans or
+## meadow grass, in patches. Spacing widens when a piece has a lot of it, so the plant count never goes over the cap.
+static func draw_wild(wild: Array, props: Dictionary) -> void:
+	if wild.is_empty():
+		return
+	var area := 0.0
+	for r: Array in wild:
+		area += (float(r[2]) - float(r[0])) * (float(r[3]) - float(r[1]))
+	var cap := WILD_MAX_PHONE if District.is_phone() else WILD_MAX
+	var spacing := maxf(WILD_SPACING, sqrt(area * WILD_CHANCE / cap))
+	var fill_cap := WILD_FILL_MAX_PHONE if District.is_phone() else WILD_FILL_MAX
+	var fill_spacing := maxf(2.4, sqrt(area * 0.8 / fill_cap))
+	var moods := WILD_MOODS.keys()
+	for r: Array in wild:
+		var x0 := float(r[0])
+		var z0 := float(r[1])
+		var x1 := float(r[2])
+		var z1 := float(r[3])
+		var rng := RandomNumberGenerator.new()
+		rng.seed = hash(Vector2i(int(x0) * 31 + int(z1), int(z0) * 17 + int(x1)))
+		var patch := Vector2i(floori((x0 + x1) * 0.5 / WILD_PATCH), floori((z0 + z1) * 0.5 / WILD_PATCH))
+		var kinds: Array = WILD_MOODS[moods[absi(hash(patch)) % moods.size()]]
+		var x := x0 + 1.0 + spacing * 0.5
+		while x < x1 - 1.0:
+			var z := z0 + 1.0 + spacing * 0.5
+			while z < z1 - 1.0:
+				if rng.randf() < WILD_CHANCE:
+					var p := Vector2(x, z) + Vector2(rng.randf_range(-0.35, 0.35), rng.randf_range(-0.35, 0.35)) * spacing
+					p = Vector2(clampf(p.x, x0 + 1.0, x1 - 1.0), clampf(p.y, z0 + 1.0, z1 - 1.0))
+					RealStreetDecor.add_prop(props, kinds[rng.randi() % kinds.size()], p, rng.randf() * TAU, rng.randf_range(0.8, 1.3))
+				z += spacing
+			x += spacing
+		x = x0 + 1.0 + fill_spacing * 0.5   # ground cover between the bigger plants
+		while x < x1 - 1.0:
+			var z := z0 + 1.0 + fill_spacing * 0.5
+			while z < z1 - 1.0:
+				if rng.randf() < 0.8:
+					var p := Vector2(x, z) + Vector2(rng.randf_range(-0.4, 0.4), rng.randf_range(-0.4, 0.4)) * fill_spacing
+					RealStreetDecor.add_prop(props, WILD_FILL[rng.randi() % WILD_FILL.size()], p, rng.randf() * TAU, rng.randf_range(0.7, 1.4))
+				z += fill_spacing
+			x += fill_spacing
+
+
+## Wetland (reeds, wild olive, green grass), veld (scrub and meadow) and woodland (gums, rooikrans) drawn from their own polygons.
+static func _wild_ground(kind: String, ring: PackedVector2Array, strips: Array, rings: Array, rng: RandomNumberGenerator, props: Dictionary) -> void:
+	var box := RealChunkBuilder.ring_box(ring)
+	var near_strips: Array = strips.filter(func(s): return (s.box as Rect2).intersects(box.grow(5.0)))
+	var near_rings: Array = rings.filter(func(r): return RealChunkBuilder.ring_box(r).intersects(box.grow(5.0)))
+	match kind:
+		"wet":
+			_undergrowth(ring, box, near_strips, near_rings, rng, props, 3.5, 0.8, ["reeds", "reeds", "reeds", "grass_green", "wild_olive", "reeds"])
+		"veld":
+			_undergrowth(ring, box, near_strips, near_rings, rng, props, 5.5, 0.5, WILD_MOODS.scrub + WILD_MOODS.meadow)
+		"wood":
+			_undergrowth(ring, box, near_strips, near_rings, rng, props, 6.0, 0.7, ["gum_tree", "rooikrans", "wild_olive", "bush", "fallen_log", "grass_green", "gum_tree"])
 
 
 ## School grounds: shade trees round the edge and across the playing fields, with shrubs along the buildings.
@@ -240,8 +315,8 @@ static func _school_grounds(ring: PackedVector2Array, strips: Array, rings: Arra
 	var box := RealChunkBuilder.ring_box(ring)
 	var near_strips: Array = strips.filter(func(s): return (s.box as Rect2).intersects(box.grow(5.0)))
 	var near_rings: Array = rings.filter(func(r): return RealChunkBuilder.ring_box(r).intersects(box.grow(5.0)))
-	_undergrowth(ring, box, near_strips, near_rings, rng, props, 13.0, 0.7, ["tree_c", "tree_a", "tree_b", "tree_c", "palm"])
-	_undergrowth(ring, box, near_strips, near_rings, rng, props, 7.0, 0.3, ["bush", "bush_pink", "flowers_yellow", "grass_green"])
+	_undergrowth(ring, box, near_strips, near_rings, rng, props, 13.0, 0.7, ["tree_c", "tree_a", "wild_olive", "tree_b", "tree_c", "palm", "rooikrans", "gum_tree"])
+	_undergrowth(ring, box, near_strips, near_rings, rng, props, 7.0, 0.3, ["bush", "bush_pink", "flowers_yellow", "grass_green", "bougainvillea", "strelitzia", "vygie"])
 	_school_yard(ring, box, near_strips, near_rings, rng, surfaces, materials, props)
 
 

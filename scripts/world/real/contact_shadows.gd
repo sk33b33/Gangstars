@@ -11,7 +11,7 @@ const RADIUS := {
 	"crate_stack": 0.5, "plastic_chair": 0.35, "braai_drum": 0.4, "kennel": 0.6, "bicycle": 0.55, "drinks_fridge": 0.5, "chest_freezer": 0.8,
 	"a_frame": 0.35, "gas_cage": 0.7, "park_lamp": 0.3, "boulder": 0.75, "fallen_log": 1.0, "seesaw": 1.3, "spring_rider": 0.4, "monkey_bars": 1.6,
 	"netball_post": 0.3, "price_pylon": 0.45, "fire_hydrant": 0.25, "post_box": 0.35, "tyre_stack": 0.42, "oil_drums": 0.65, "air_machine": 0.3,
-	"bollard": 0.15, "flagpole": 0.3, "bike_rack": 0.8, "tyre_planters": 0.7, "gas_bottle": 0.2,
+	"bollard": 0.15, "rooikrans": 1.7, "gum_tree": 0.9, "strelitzia": 0.5, "prickly_pear": 0.5, "bougainvillea": 0.8, "fynbos": 0.6, "wild_olive": 1.0, "flagpole": 0.3, "bike_rack": 0.8, "tyre_planters": 0.7, "gas_bottle": 0.2,
 }
 const Y := 0.026                 # just above the ground decals (RealStreetDecor.Y_GROUND_DECAL is 0.0245)
 const MAX_PROP_HEIGHT := 0.3     # props standing higher than this are on something, not on the ground

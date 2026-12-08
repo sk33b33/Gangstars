@@ -27,6 +27,7 @@ Wespoort Drive, cut through Westridge Gardens. Someone who lives there recognise
 ## 3. Detailed Rules
 
 ### Data (built once by the tool, stored in the project)
+- **Open ground:** each piece also has `wild`, rectangles of unbuilt land found by `tools/osm/open_ground.py` (see `design/gdd/fauna_flora.md`).
 - **Streets, footpaths, parks, pitches, school grounds, parking, named public buildings:** OpenStreetMap.
 - **House outlines:** Microsoft GlobalMLBuildingFootprints (open data). OpenStreetMap has only 65 public buildings in
   Westridge and none of the houses, so the outlines come from this second source. They were traced from aerial
