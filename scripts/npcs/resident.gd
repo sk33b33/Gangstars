@@ -28,6 +28,7 @@ const SLOW_RADIUS := 1.2      # ease in over the last metre of a trip
 const GHOST_TIME := 1.5       # after leaving the far tier, ignore other NPCs while overlaps clear
 const MAX_TRIP_TIME := 90.0  # a trip this long is "moving but not arriving": re-plan
 const FAR_ANIM_STEP := 0.1    # far NPCs animate at 10 Hz
+const FAR_EVERY := 3          # far NPCs update every 3rd physics frame (staggered), with the time saved up
 ## Activities during which a resident may settle into a nearby spot, and which kinds (in order).
 const SPOT_ACTIVITIES := {"waiting": ["sit", "lean"], "relaxing": ["sit", "lean"], "socializing": ["lean", "sit"],
 	"visiting": ["sit"], "playing": ["sit"], "shopping": ["lean"]}
@@ -103,6 +104,8 @@ var _marker: Label3D
 var _move_vel := Vector3.ZERO
 var _ghost_timer := 0.0
 var _far_anim_accum := 0.0
+var _far_wait := 0.0
+var _far_tick := -1   # set from the id in setup, so far residents take turns
 var far_anim_step := FAR_ANIM_STEP   # set by SimulationDirector: slower for people a long way off
 var spots: SpotRegistry
 ## Set by a KickAbout while this kid is playing: where to run (null = not playing).
@@ -138,6 +141,7 @@ func setup(p_data: NpcData, p_destinations: DestinationRegistry, think_offset: f
 		p_clock: SimClock = null, p_lookup: Callable = Callable()) -> void:
 	add_to_group("residents")
 	data = p_data
+	_far_tick = absi(data.id.hash()) % FAR_EVERY
 	destinations = p_destinations
 	clock = p_clock
 	lookup = p_lookup
@@ -380,6 +384,16 @@ func _process(delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	if brain == null:
 		return
+	if sim_tier == "far":   # staggered: each far resident takes its turn, with the frames it skipped
+		_far_wait += delta
+		_far_tick += 1
+		if _far_tick % FAR_EVERY != 0:
+			return
+		delta = _far_wait
+		_far_wait = 0.0
+	elif _far_wait > 0.0:
+		delta += _far_wait
+		_far_wait = 0.0
 	_think_accum += delta
 	if _think_accum >= THINK_INTERVAL[sim_tier]:
 		_think(_think_accum)
