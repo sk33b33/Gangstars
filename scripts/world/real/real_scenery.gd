@@ -28,7 +28,8 @@ var thuds := 0
 var _grid := {}                    # Vector2i -> Array of entries
 var _chunks := {}                  # chunk key -> Array of entries
 var _debris: Array[Node3D] = []
-var _audio: Node
+## The game's sound (AudioDirector), set by GameSession; a crash is silent without it.
+var audio: Node
 
 
 static func table() -> Dictionary:
@@ -83,7 +84,6 @@ static func push_out(car_at: Vector2, fwd: Vector2, hl: float, hw: float, at: Ve
 
 func _ready() -> void:
 	name = "Scenery"
-	_audio = get_tree().root.find_child("AudioDirector", true, false)
 
 
 ## Chunk builder output for a built piece: [{prop, idx, at, xf}] (the item is MultiMesh instance `idx` of Props_<prop>).
@@ -119,6 +119,7 @@ func _cell(p: Vector2) -> Vector2i:
 
 
 func _hide(e: Dictionary) -> void:
+	e["hidden"] = true   # (the renderer cannot be read back in a headless run, so the item remembers)
 	var mmi: MultiMeshInstance3D = e.mmi
 	if is_instance_valid(mmi) and e.idx < mmi.multimesh.instance_count:
 		mmi.multimesh.set_instance_transform(e.idx, Transform3D(Basis.from_scale(Vector3.ZERO), (e.xf as Transform3D).origin))
@@ -210,8 +211,8 @@ func _thud(e: Dictionary, car: DrivableCar, push: Vector2) -> void:
 
 
 func _play(sound: String, at: Vector3, volume: float, pitch: float) -> void:
-	if _audio != null and _audio.has_method("play_at"):
-		_audio.play_at(sound, at, volume, pitch)
+	if audio != null and audio.has_method("play_at"):
+		audio.play_at(sound, at, volume, pitch)
 
 
 ## The knocked-down item: a copy of its mesh that tips over (trees, poles, posts) or tumbles away (small things), then goes.

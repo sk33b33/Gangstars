@@ -443,6 +443,7 @@ func _setup_audio() -> void:
 	audio.clock = district.director.clock
 	audio.weather = district.weather
 	audio.listener_node = player
+	district.real.scenery.audio = audio
 	district.weather.follow = player
 	district.weather.changed.connect(func(k: String):
 		if k == "rain":
@@ -876,6 +877,7 @@ func snapshot() -> Dictionary:
 		"progression": progression.to_dict(),
 		"missions": missions.to_dict(),
 		"vehicles": _vehicles_snapshot(),
+		"scenery": district.real.scenery.destroyed_ids(),
 		"dealing": dealing.state.to_dict(),
 		"turf": turf.state.to_dict(),
 		"survival": survival.to_dict(),
@@ -969,6 +971,8 @@ func apply_snapshot(data: Dictionary) -> String:
 				if more >= 0.3:
 					VehicleLibrary.restore_damage(car.body, more)
 				car.reset_physics_interpolation()
+	if data.get("scenery") is Array:   # the trees and lamp posts cars knocked down stay down
+		district.real.scenery.load_ids(data.scenery)
 	progression.load_dict(data.progression)
 	missions.load_dict(data.missions)
 	if data.get("dealing") is Dictionary:

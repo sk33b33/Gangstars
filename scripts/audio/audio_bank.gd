@@ -39,6 +39,7 @@ static func get_stream(stream_name: String) -> AudioStreamWAV:
 		"mumble3": s = _mumble(3)
 		"bell": s = _bell()
 		"hooter": s = _hooter()
+		"crash": s = _crash()
 		_: push_warning("AudioBank: unknown sound " + stream_name)
 	_cache[stream_name] = s
 	return s
@@ -46,7 +47,7 @@ static func get_stream(stream_name: String) -> AudioStreamWAV:
 
 static func names() -> PackedStringArray:
 	return ["horn", "door", "whistle", "alarm", "jingle", "click", "bird", "engine", "wind", "rain", "crickets", "bark", "gunshot", "siren", "ring",
-		"bell", "hooter", "mumble0", "mumble1", "mumble2", "mumble3"]   # music_* are long: built on first play
+		"bell", "hooter", "crash", "mumble0", "mumble1", "mumble2", "mumble3"]   # music_* are long: built on first play
 
 
 static func _wav(samples: PackedFloat32Array, loop := false) -> AudioStreamWAV:
@@ -145,6 +146,26 @@ static func _horn() -> AudioStreamWAV:
 		var t := float(i) / RATE
 		var v := tanh(sin(TAU * 405.0 * t) * 3.0) + tanh(sin(TAU * 508.0 * t) * 3.0)
 		out[i] = v * 0.22 * _env(t, 0.55, 0.02, 0.06)
+	return _wav(out)
+
+
+## Something breaking: a low thump and a burst of cracking and rattling noise.
+static func _crash() -> AudioStreamWAV:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 23
+	var n := int(RATE * 0.55)
+	var out := PackedFloat32Array()
+	out.resize(n)
+	var phase := 0.0
+	var lp := 0.0
+	for i in n:
+		var t := float(i) / RATE
+		phase += TAU * lerpf(110.0, 45.0, minf(t / 0.2, 1.0)) / RATE
+		var thump := sin(phase) * maxf(0.0, 1.0 - t / 0.22) * 0.7
+		lp += (rng.randf_range(-1, 1) - lp) * 0.45
+		var crack := lp * maxf(0.0, 1.0 - t / 0.5) * 0.6
+		var rattle := rng.randf_range(-1, 1) * (0.5 + 0.5 * sin(TAU * 38.0 * t)) * maxf(0.0, 1.0 - t / 0.4) * 0.22
+		out[i] = (thump + crack + rattle) * _env(t, 0.55, 0.003, 0.12)
 	return _wav(out)
 
 

@@ -5,7 +5,6 @@
     "tree_a":      {"kind": "tree",  "radius": 0.32, "smash_kmh": 30.0, "slow": 0.55, "dent": 1.2},
     "tree_b":      {"kind": "tree",  "radius": 0.34, "smash_kmh": 30.0, "slow": 0.55, "dent": 1.2},
     "tree_c":      {"kind": "tree",  "radius": 0.45, "smash_kmh": 36.0, "slow": 0.5,  "dent": 1.6},
-    "shade_tree":  {"kind": "tree",  "radius": 0.45, "smash_kmh": 36.0, "slow": 0.5,  "dent": 1.6},
     "wild_olive":  {"kind": "tree",  "radius": 0.28, "smash_kmh": 26.0, "slow": 0.6,  "dent": 1.0},
     "rooikrans":   {"kind": "tree",  "radius": 0.26, "smash_kmh": 24.0, "slow": 0.65, "dent": 0.9},
     "gum_tree":    {"kind": "tree",  "radius": 0.4,  "smash_kmh": 34.0, "slow": 0.5,  "dent": 1.5},

@@ -77,6 +77,16 @@ func _make_glow() -> void:
 	add_child(_glow)
 
 
+## A lamp was knocked down: its light and its pool of glow go for good.
+func remove_lamp(at: Vector3) -> void:
+	for i in lamps.size():
+		if lamps[i].is_finite() and Vector2(lamps[i].x, lamps[i].z).distance_to(Vector2(at.x, at.z)) < 0.5:
+			lamps[i] = Vector3.INF   # never "near" anything again; the glow is one MultiMesh instance a lamp: shrink this one to nothing
+			if _glow:
+				_glow.multimesh.set_instance_transform(i, Transform3D(Basis.from_scale(Vector3.ZERO), Vector3(at.x, 0.045, at.z)))
+			return
+
+
 func glow_visible() -> bool:
 	return _glow != null and _glow.visible
 

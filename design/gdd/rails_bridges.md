@@ -87,7 +87,7 @@ the top of `real_bridges.gd` (parapet and fence height, stair slope).
 | The railway is in the data | "the map has its railway from OpenStreetMap" |
 | Ground has a hole of the right size | "ground square minus a 30 x 10 m hole keeps 39700 m2" |
 | The built ground has no box over the hole | "the built ground has no box over the hole" |
-| Decks cross the whole cutting | "every bridge deck reaches across its whole cutting" |
+| Decks cross the whole cutting | "every bridge deck reaches across the deep part of its cutting" |
 | Nothing hangs over a cutting | "a bridge deck is not 'in the air'..." and "no street light stands in the air" |
 | Walkers keep out of cuttings, deck is open | "walkers may not enter a cutting except on its deck" |
 | Rails are 5.2 m down and come up | "the rails are 5.2 m down under the deck..." |

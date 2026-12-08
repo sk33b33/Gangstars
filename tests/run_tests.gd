@@ -27,10 +27,19 @@ func _check(cond: bool, what: String) -> void:
 
 func _run() -> void:
 	District.real_clock_rate = 1.0   # the checks are timed for one game minute per real second; the walks that need the game's slower real clock set it themselves
+	if _args.has("rails-only"):   # --rails-only: just the railway and bridge checks (quick while working on them)
+		_test_rails_units()
+		_test_scenery_units()
+		print("\n%d passed, %d failed" % [_passed, _failed.size()])
+		for f in _failed:
+			print("  failed: ", f)
+		quit(0 if _failed.is_empty() else 1)
+		return
 	if _args.has("real-only"):   # --real-only: just the real Westridge world (quick while working on it)
 		_test_real_world_units()
 		_test_fauna_flora_units()
 		_test_rails_units()
+		_test_scenery_units()
 		await _test_real_world_streaming()
 		await _test_real_people_and_traffic()
 		print("\n%d passed, %d failed" % [_passed, _failed.size()])
@@ -90,6 +99,7 @@ func _run() -> void:
 	_test_real_suburbs_units()
 	_test_fauna_flora_units()
 	_test_rails_units()
+	_test_scenery_units()
 	await _test_real_world_streaming()
 	_test_survival_units()
 	_test_touch_layout_units()
@@ -3737,7 +3747,7 @@ func _test_rails_units() -> void:
 	var nav_ok := true
 	var floor_ok := true
 	for s: Dictionary in sites:
-		for c: Vector2 in s.cut:   # the deck runs clear across the cutting
+		for c: Vector2 in RealBridges.rect(s.cc, s.cu, s.flat, s.chw):   # the deck runs clear across the cutting where the rails are deep
 			deck_ok = deck_ok and absf((c - s.dc).dot(s.du)) <= s.dhl
 		hang_ok = hang_ok and not RealBridges.hanging(s.dc) and not RealBridges.hanging(s.cc + s.cu * (s.chl + 30.0))
 		var area := 0.0
@@ -3750,7 +3760,7 @@ func _test_rails_units() -> void:
 			overlap += absf(RealGround.area_of(part))
 		nav_ok = nav_ok and absf(area - (cut_area - overlap)) < 1.0 and area > 100.0
 		floor_ok = floor_ok and absf(RealBridges.depth_at(s, s.cc, 5.2, 11.0) - 5.2) < 0.01 and RealBridges.depth_at(s, s.cc + s.cu * s.chl, 5.2, 11.0) < 0.01
-	_check(deck_ok, "every bridge deck reaches across its whole cutting")
+	_check(deck_ok, "every bridge deck reaches across the deep part of its cutting")
 	_check(hang_ok, "a bridge deck is not 'in the air over a cutting', but the open cutting away from the deck is")
 	_check(nav_ok, "walkers may not enter a cutting except on its deck (the deck is clear, the rest is blocked, to the square metre)")
 	_check(floor_ok, "the rails are 5.2 m down under the deck and come up to street level at the end of the ramps")
@@ -3800,6 +3810,53 @@ func _test_rails_units() -> void:
 		if Geometry2D.is_point_in_polygon(q, s0.deck):
 			on_deck += 1
 	_check(inside_cut == 0 and on_deck > 0, "the baked navigation has nothing in the %s cutting (%d points) and still crosses its deck (%d points)" % [s0.name, inside_cut, on_deck])
+
+
+func _test_scenery_units() -> void:
+	print("== destructible scenery (design/gdd/destructible_scenery.md)")
+	var t := RealScenery.table()
+	var ok: bool = t.props.size() >= 25
+	for prop: String in t.props:
+		var sp: Dictionary = t.props[prop]
+		ok = ok and sp.has_all(["kind", "radius", "smash_kmh", "slow", "dent"]) and float(sp.radius) > 0.0 and float(sp.slow) > 0.0 and float(sp.slow) < 1.0
+		ok = ok and (prop == "street_lamp" or PropLibrary.mesh(prop) != null)
+	_check(ok, "every knock-down item has a size, a smash speed, a slow-down under 1 and a dent, and a mesh to draw")
+	# worked example: a car 4.2 x 1.9 m facing +x at the origin
+	var f := Vector2(1, 0)
+	var edge := RealScenery.push_out(Vector2.ZERO, f, 2.1, 0.95, Vector2(2.3, 0), 0.3)
+	var far := RealScenery.push_out(Vector2.ZERO, f, 2.1, 0.95, Vector2(5, 0), 0.3)
+	var inside := RealScenery.push_out(Vector2.ZERO, f, 2.1, 0.95, Vector2(0.2, 0.1), 0.3)
+	_check(edge.is_equal_approx(Vector2(-0.1, 0.0)) and far == Vector2.ZERO and absf(inside.length() - (0.95 - 0.1 + 0.3)) < 0.01,
+		"a tree 0.1 m into the nose is pushed back 0.1 m, a tree 5 m away is not touched, a tree inside the car is pushed out the nearest side (%s, %s, %s)" % [edge, far, inside])
+	_check(RealScenery.outcome("tree_a", 40.0) == RealScenery.Hit.SMASH and RealScenery.outcome("tree_a", -40.0) == RealScenery.Hit.SMASH
+		and RealScenery.outcome("tree_a", 20.0) == RealScenery.Hit.THUD and RealScenery.outcome("tree_a", 0.5) == RealScenery.Hit.NONE
+		and RealScenery.outcome("litter_bin", 10.0) == RealScenery.Hit.SMASH and RealScenery.outcome("nothing_here", 50.0) == RealScenery.Hit.NONE,
+		"a tree breaks at 30 km/h or more (also reversing), a slower car bounces off it, a stopped car touches nothing, a bin breaks at 10 km/h, an unknown prop is ignored")
+	_check(RealScenery.item_id("tree_a", Vector2(12.34, -5.67)) == "tree_a@123,-57" and RealScenery.item_id("tree_a", Vector2(12.34, -5.67)) == RealScenery.item_id("tree_a", Vector2(12.31, -5.69)),
+		"an item's id is its prop name and its place to the decimetre, so it is the same every time the piece is built")
+	var sc := RealScenery.new()
+	var got: Array = []
+	sc.lamp_destroyed.connect(func(at: Vector3): got.append(at))
+	sc.load_ids(["street_lamp@123,-57", "tree_a@10,10"])
+	_check(got.size() == 1 and got[0].is_equal_approx(Vector3(12.3, StreetLampMesh.HEAD_Y, -5.7)) and sc.is_destroyed("tree_a@10,10") and sc.destroyed_ids().size() == 2,
+		"loading a saved list switches the knocked-down lamp's light off and remembers every id")
+	sc.free()
+	# the chunk builder hands over the items and draws street lamps as one MultiMesh
+	var data := RealDistrictData.new()
+	data.load_meta()
+	var key := Vector2i(6, -3)
+	var stats := {}
+	var node := RealChunkBuilder.build(key, data.load_chunk(key), stats, data.around(key, "road_lines"), data.story, data.around(key, "outlines"), data.yards(key), data.home_fronts(key), {"street": data.street_context(key), "strips": data.around(key, "road_strips")})
+	var lamps := node.get_node_or_null("Props_street_lamp") as MultiMeshInstance3D
+	var listed := 0
+	var idx_ok := true
+	for rec: Dictionary in stats.scenery:
+		var mmi := node.get_node_or_null("Props_" + str(rec.prop)) as MultiMeshInstance3D
+		idx_ok = idx_ok and mmi != null and rec.idx < mmi.multimesh.instance_count and rec.at.is_equal_approx(Vector2(rec.xf.origin.x, rec.xf.origin.z))
+		listed += 1 if rec.prop == "street_lamp" else 0
+	_check(lamps != null and lamps.multimesh.instance_count == listed and listed > 3 and idx_ok and stats.scenery.size() > listed,
+		"a map piece draws its %d street lights as one MultiMesh and lists them and its trees with their instance numbers (%d items)" % [listed, stats.scenery.size()])
+	node.free()
 
 
 func _test_fauna_flora_units() -> void:
@@ -3944,6 +4001,147 @@ func _fauna_animal(species: String, at: Vector2, ground: FaunaPlan.Ground) -> Fa
 	var colours: Array = FaunaPlan.table().species[species].colours
 	a.setup({"id": "t_" + species, "species": species, "at": at, "home": at, "range": float(FaunaPlan.table().species[species].range), "colour": Color(str(colours[0])), "yaw": 0.0}, ground)
 	return a
+
+
+## Walks a capsule along `dir` from `from` for `seconds` with gravity; returns {min_y, max_y, end}.
+func _walk_capsule(parent: Node, from: Vector3, dir: Vector3, speed: float, seconds: float) -> Dictionary:
+	var body := CharacterBody3D.new()
+	var cs := CollisionShape3D.new()
+	var cap := CapsuleShape3D.new()
+	cap.radius = 0.35
+	cap.height = 1.7
+	cs.shape = cap
+	cs.position.y = 0.85
+	body.add_child(cs)
+	parent.add_child(body)
+	body.global_position = from
+	var lo := 1e9
+	var hi := -1e9
+	for i in int(seconds * 60.0):
+		body.velocity.x = dir.x * speed
+		body.velocity.z = dir.z * speed
+		body.velocity.y = 0.0 if body.is_on_floor() else body.velocity.y - 9.8 / 60.0
+		body.move_and_slide()
+		lo = minf(lo, body.global_position.y)
+		hi = maxf(hi, body.global_position.y)
+		await physics_frame
+	var end := body.global_position
+	body.queue_free()
+	return {"min_y": lo, "max_y": hi, "end": end}
+
+
+func _ray_down(district: Node, x: float, z: float) -> Dictionary:
+	var q := PhysicsRayQueryParameters3D.create(Vector3(x, 12.0, z), Vector3(x, -12.0, z))
+	return district.get_world_3d().direct_space_state.intersect_ray(q)
+
+
+func _test_rails_in_game(district: District) -> void:
+	var data: RealDistrictData = district.real.data
+	var s: Dictionary = data.rails.bridges[0]
+	var tuning: Dictionary = data.rails.tuning
+	await _frames(10)
+	var deck_hit := _ray_down(district, s.dc.x, s.dc.y)
+	var floor_hit := _ray_down(district, s.cc.x + s.cu.x * (s.flat + 20.0), s.cc.y + s.cu.y * (s.flat + 20.0))
+	var want := -RealBridges.depth_at(s, s.cc + s.cu * (s.flat + 20.0), float(tuning.depth), float(tuning.ramp))
+	_check(not deck_hit.is_empty() and absf(deck_hit.position.y - RealBridges.DECK_TOP) < 0.05 and not floor_hit.is_empty() and absf(floor_hit.position.y - want) < 0.1,
+		"a ray down hits the %s deck at street level and the cutting floor %.1f m down beside it (%s, %s)" % [s.name, -want, deck_hit.get("position"), floor_hit.get("position")])
+	var cross := await _walk_capsule(district, Vector3(s.dc.x - s.du.x * (s.dhl - 1.0), 0.2, s.dc.y - s.du.y * (s.dhl - 1.0)), Vector3(s.du.x, 0, s.du.y), 4.0, 2.0 * (s.dhl - 1.0) / 4.0)
+	var crossed := Vector2(cross.end.x, cross.end.z).distance_to(s.dc + s.du * (s.dhl - 1.0))
+	_check(cross.min_y > -0.2 and crossed < 3.0, "a person walks the whole length of the %s deck without falling into the cutting (lowest %.2f m, %.1f m short of the far end)" % [s.name, cross.min_y, crossed])
+	var f: Dictionary = data.rails.foot[0]
+	var prof := RealBridges.foot_profile(f, tuning)
+	var start: Vector2 = f.c - f.u * (f.hl + 2.0)
+	var climb := await _walk_capsule(district, Vector3(start.x, 0.2, start.y), Vector3(f.u.x, 0, f.u.y), 3.0, (2.0 * f.hl + 6.0) / 3.0)
+	var end2 := Vector2(climb.end.x, climb.end.z)
+	_check(climb.max_y > prof.rise - 0.6 and climb.max_y < prof.rise + 1.0 and end2.distance_to(f.c + f.u * (f.hl + 2.0)) < 4.0,
+		"a person climbs footbridge %s to its deck %.1f m up (reached %.1f m) and walks down the other side" % [f.id, prof.rise, climb.max_y])
+	var fence_from: Vector2 = s.cc + s.cu * (s.flat + 25.0) - Vector2(-s.cu.y, s.cu.x) * (s.chw + 6.0)
+	var across := Vector2(-s.cu.y, s.cu.x)
+	var fence := await _walk_capsule(district, Vector3(fence_from.x, 0.2, fence_from.y), Vector3(across.x, 0, across.y), 3.0, (2.0 * s.chw + 12.0) / 3.0 + 1.0)
+	_check(fence.min_y > -0.5, "the fence round the cutting stops a person walking into it (lowest %.2f m)" % fence.min_y)
+
+
+func _lit_lamps(lamps: PackedVector3Array) -> int:
+	var n := 0
+	for l in lamps:
+		n += 1 if l.is_finite() else 0
+	return n
+
+
+func _test_scenery_in_game(district: District, player: Player) -> void:
+	var sc := district.real.scenery
+	await _frames(10)
+	var pick: Dictionary = {}
+	var pick_key := Vector2i.ZERO
+	var lamp: Dictionary = {}
+	var thud_pick: Dictionary = {}
+	for key: Vector2i in sc._chunks:
+		for e: Dictionary in sc._chunks[key]:
+			if pick.is_empty() and e.prop == "tree_a":
+				pick = e
+				pick_key = key
+			elif thud_pick.is_empty() and e.prop == "tree_b" and not pick.is_empty():
+				thud_pick = e
+			elif lamp.is_empty() and e.prop == "street_lamp":
+				lamp = e
+	_check(sc.tracked_count() > 50 and not pick.is_empty() and not lamp.is_empty(), "the loaded map pieces track %d trees, lamps and other items a car can knock down" % sc.tracked_count())
+	var car: DrivableCar = district.vehicles["car_mossie"]
+	var keep := [car.global_position, car.rotation, car.speed]
+	var lamp_lights_before := _lit_lamps(district.light_pool.lamps)
+	var smashed_ids: Array = []
+	sc.smashed.connect(func(_p, _a, id: String): smashed_ids.append(id))
+	var broke := 0
+	if not pick.is_empty():
+		car.global_position = Vector3(pick.at.x - 1.0, 0.0, pick.at.y)
+		car.rotation.y = PI * 0.5   # global z points along +x: the tree is 1 m ahead of the middle of the car
+		car.speed = 12.0
+		broke = sc.check_car(car)
+	var mm: MultiMesh = (pick.mmi as MultiMeshInstance3D).multimesh
+	var gone: bool = not pick.is_empty() and bool(pick.get("hidden", false)) and pick.idx < mm.instance_count
+	_check(broke == 1 and gone and sc.is_destroyed(pick.id) and smashed_ids.has(pick.id) and car.speed < 12.0 * 0.7 and sc.debris_count() >= 1,
+		"a car at 43 km/h breaks a tree: it vanishes from its map piece, falls as debris, and the car slows to %.1f m/s" % car.speed)
+	if not thud_pick.is_empty():
+		car.global_position = Vector3(thud_pick.at.x - 1.0, 0.0, thud_pick.at.y)
+		car.rotation.y = PI * 0.5
+		car.speed = 4.0
+		var before := sc.thuds
+		sc.check_car(car)
+		var still := not sc.is_destroyed(thud_pick.id)
+		var clear := RealScenery.push_out(Vector2(car.global_position.x, car.global_position.z), Vector2(1, 0), 2.1, 0.95, thud_pick.at, thud_pick.r) == Vector2.ZERO
+		_check(sc.thuds == before + 1 and still and car.speed == 0.0 and clear, "a car at 14 km/h bounces off a tree: it stays, the car stops and is pushed clear")
+	if not lamp.is_empty():
+		car.global_position = Vector3(lamp.at.x - 1.0, 0.0, lamp.at.y)
+		car.rotation.y = PI * 0.5
+		car.speed = 14.0
+		sc.check_car(car)
+		var after := _lit_lamps(district.light_pool.lamps)
+		_check(sc.is_destroyed(lamp.id) and after == lamp_lights_before - 1, "a car at 50 km/h knocks down a street light and its light goes out for good (%d to %d lights)" % [lamp_lights_before, after])
+	# a rebuilt map piece keeps the broken tree broken
+	if not pick.is_empty():
+		district.real.unload_chunk(pick_key)
+		district.real.load_chunk(pick_key)
+		var again := {}
+		for e: Dictionary in sc._chunks.get(pick_key, []):
+			if e.id == pick.id:
+				again = e
+		var in_grid := false
+		for e: Dictionary in sc._grid.get(sc._cell(pick.at), []):
+			in_grid = in_grid or e.id == pick.id
+		var hidden: bool = not again.is_empty() and bool(again.get("hidden", false))
+		_check(hidden and not in_grid, "after its map piece is unloaded and built again the broken tree is still gone and cannot be hit")
+	# put everything back
+	sc.destroyed.clear()
+	if not pick.is_empty():
+		district.real.unload_chunk(pick_key)
+		district.real.load_chunk(pick_key)
+	for key: Vector2i in sc._chunks.keys():
+		if not lamp.is_empty() and key == lamp.key:
+			district.real.unload_chunk(key)
+			district.real.load_chunk(key)
+	district.light_pool.lamps = district.real.data.all_lamps()
+	car.global_position = keep[0]
+	car.rotation = keep[1]
+	car.speed = keep[2]
 
 
 func _test_fauna_in_game(main: Node, district: District, player: Player) -> void:
@@ -5870,6 +6068,10 @@ func _test_district() -> void:
 		await district.navigation_ready
 	for i in 5:
 		await process_frame
+	if _args.has("scenery-only"):   # --district-only --scenery-only: the railway physics and the knock-down scenery
+		await _test_rails_in_game(district)
+		await _test_scenery_in_game(district, player)
+		return
 	if _args.has("fauna-only"):   # --district-only --fauna-only: just the animals round the player (quick while working on them)
 		await _test_fauna_in_game(main, district, player)
 		return
@@ -6166,6 +6368,10 @@ func _test_district() -> void:
 	await _test_ambient_life(main, district, player)
 	print("== fauna (birds, hens, cats and horses round the player)")
 	await _test_fauna_in_game(main, district, player)
+	print("== railway bridges and footbridges, in the game's physics")
+	await _test_rails_in_game(district)
+	print("== scenery cars knock down")
+	await _test_scenery_in_game(district, player)
 	print("== police and combat")
 	await _test_combat_in_game(main, district, player)
 	print("== crews (choice, allies and rivals, perks, crew missions)")

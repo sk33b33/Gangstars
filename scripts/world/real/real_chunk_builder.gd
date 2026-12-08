@@ -86,13 +86,8 @@ static func build(key: Vector2i, chunk: Dictionary, stats: Dictionary = {}, near
 	if ctx.has("street"):
 		RealStreetDecor.build(chunk.get("roads", []), ctx.street, surfaces, materials, props, humps, root)
 	stats["humps"] = humps
-	for at in lamp_points(chunk.get("roads", [])):
-		var steel := _tool("steel", surfaces, materials, PixelMaterials.flat(Color("#7d828c")))
-		var lamp := _tool("lamp", surfaces, materials, PixelMaterials.lamp())
-		var pole := Vector3(at.x, 0.0, at.z)
-		_box(steel, pole + Vector3(0, 2.5, 0), Vector3(0.14, 5.0, 0.14))
-		_box(steel, pole + Vector3(0, 4.95, 0), Vector3(0.9, 0.1, 0.1))
-		_box(lamp, at, Vector3(0.4, 0.12, 0.3))
+	for at in lamp_points(chunk.get("roads", [])):   # each light is a MultiMesh instance, so a car can knock it down (RealScenery)
+		RealStreetDecor.add_prop(props, "street_lamp", Vector2(at.x, at.z), 0.0)
 	var collision := PackedVector3Array()
 	var n := 0
 	var houses: Array = []
@@ -132,7 +127,7 @@ static func build(key: Vector2i, chunk: Dictionary, stats: Dictionary = {}, near
 			mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		root.add_child(mesh_instance)
 	for prop: String in props:
-		var m := PropLibrary.mesh(prop)
+		var m := StreetLampMesh.mesh() if prop == "street_lamp" else PropLibrary.mesh(prop)
 		if m == null:
 			continue
 		props[prop] = (props[prop] as Array).filter(func(t: Transform3D): return not RealBridges.hanging(Vector2(t.origin.x, t.origin.z)))
@@ -147,6 +142,15 @@ static func build(key: Vector2i, chunk: Dictionary, stats: Dictionary = {}, near
 		mmi.name = "Props_" + prop
 		mmi.multimesh = mm
 		root.add_child(mmi)
+	var scenery: Array = []   # the items a car can knock down: {prop, idx (MultiMesh instance), at, xf}
+	for prop: String in props:
+		if RealScenery.spec(prop).is_empty():
+			continue
+		var items: Array = props[prop]
+		for i in items.size():
+			var xf: Transform3D = items[i]
+			scenery.append({"prop": prop, "idx": i, "at": Vector2(xf.origin.x, xf.origin.z), "xf": xf})
+	stats["scenery"] = scenery
 	stats["props"] = props.keys().map(func(k): return [k, (props[k] as Array).size()])
 	stats["people"] = _people
 	var blobs := ContactShadows.build(props)

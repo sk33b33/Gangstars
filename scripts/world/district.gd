@@ -70,6 +70,8 @@ var player: Node3D:
 			real_traffic.player = v
 		if fauna:
 			fauna.focus = v
+		if real and real.scenery:
+			real.scenery.player = v as Player
 
 
 ## Real-world mode (design/gdd/real_world.md): the districts are parts of the real Westridge. The
@@ -125,6 +127,8 @@ func _ready() -> void:
 	light_pool.name = "LightPool"
 	add_child(light_pool)
 	light_pool.setup(day_night, real.data.all_lamps())
+	real.scenery.lamp_destroyed.connect(light_pool.remove_lamp)
+	real.scenery.player = player as Player
 	_await_real_navigation()
 
 

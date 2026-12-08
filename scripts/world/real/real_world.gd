@@ -38,6 +38,8 @@ var bake_all := false
 ## map gets navigation near the focus, as on a phone.
 var bake_regions: PackedStringArray = []
 ## Things the game built on top of the real map (landmark props): outlines the navigation must go round.
+## Trees, street lights and the rest that a car can knock down (set up in _ready; RealScenery).
+var scenery: RealScenery
 var extra_obstacles: Array = []   # PackedVector2Array
 var graph := RealRoadGraph.new()
 var houses := {}            # chunk key -> [{id, door, area}]
@@ -74,6 +76,9 @@ func _register_landmarks() -> void:
 
 func _enter_tree() -> void:
 	places.navigation_map = get_world_3d().navigation_map
+	if scenery == null:
+		scenery = RealScenery.new()
+		add_child(scenery)
 
 
 ## One flat ground under everything (collision layer 1, like the old districts' ground), with a hole over each
@@ -259,6 +264,7 @@ func load_chunk(key: Vector2i) -> void:
 		"schools": data.school_fences(key), "stalls": data.stalls(key), "car_parks": data.car_parks(key), "strips": data.around(key, "road_strips"),
 		"rails": data.rail_pieces(key), "platforms": data.rail_platforms(key)})
 	houses[key] = stats.get("houses", [])
+	scenery.register_chunk(key, node, stats.get("scenery", []))
 	humps[key] = stats.get("humps", [])
 	for h in houses[key]:
 		places.register(str(h.id) + ":door", h.door, 0.3, "home", "a house")
@@ -289,6 +295,7 @@ func unload_chunk(key: Vector2i) -> void:
 	for h in houses.get(key, []):
 		places.remove(str(h.id) + ":door")
 	houses.erase(key)
+	scenery.unregister_chunk(key)
 	humps.erase(key)
 	graph.remove_chunk(key)
 	loaded.erase(key)
