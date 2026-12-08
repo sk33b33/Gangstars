@@ -694,7 +694,7 @@
   },
   {
    "id": "lent_h20",
-   "number": 4,
+   "number": 73,
    "street": "Lavender Street",
    "district_id": "district_lentegeur",
    "display_name": "Arendse family",
@@ -730,7 +730,7 @@
   },
   {
    "id": "lent_h21",
-   "number": 1,
+   "number": 72,
    "street": "Lavender Street",
    "district_id": "district_lentegeur",
    "display_name": "Solomons family",

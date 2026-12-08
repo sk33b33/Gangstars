@@ -44,7 +44,7 @@ DISTRICTS = {
         "fixed": {"taxi_rank": (1580.0, -381.0), "market": (1673.0, -240.0)},
         "drop": ["mall"],                   # the real shopping centre stands there already (RealLandmarks "mall")
         "mall_poi": ("tc_mall", "Melody Walk Shopping Centre", "Melody Walk"),
-        "home_reach": 230.0, "home_span": 290.0, "home_area": (40, 2500), "home_gap": 9.0, "home_roads": ("street", "collector", "main", "lane"),   # few homes stand in the Town Centre: flats count, closer together
+        "home_reach": 230.0, "home_span": 330.0, "home_area": (40, 2500), "home_gap": 9.0, "home_roads": ("street", "collector", "main", "lane"),   # few homes stand in the Town Centre: flats count, closer together
     },
 }
 
@@ -176,7 +176,7 @@ def main(which, skip=()):
     cand = []
     for b in w.buildings:
         rid = "h_%d_%d_%d" % (b["key"][0], b["key"][1], b["idx"])
-        if b["n"] or b["k"] or not (cfg.get("home_area", (50, 260))[0] <= b["a"] <= cfg.get("home_area", (50, 260))[1]) or rid in taken or rid in skip or not inside_any(b["c"], polys):
+        if b["n"] or b["k"] or not b.get("no") or not (cfg.get("home_area", (50, 260))[0] <= b["a"] <= cfg.get("home_area", (50, 260))[1]) or rid in taken or rid in skip or not inside_any(b["c"], polys):
             continue
         dd, r, _q = w.nearest_road(b["c"], cfg.get("home_roads", ("street", "collector")))
         if r is None or not (4.0 <= dd <= 26.0) or not r["n"]:

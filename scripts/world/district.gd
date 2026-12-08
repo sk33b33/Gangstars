@@ -139,8 +139,11 @@ func _build_real_world() -> void:
 	var phone := is_phone()
 	real.bake_all = not phone
 	real.bake_regions = PackedStringArray(["westridge", "link", "lentegeur"])   # the rest of Lentegeur (no game places) gets navigation as you walk in
+	real.load_radius = DESKTOP_LOAD_RADIUS
+	real.unload_margin = DESKTOP_UNLOAD_MARGIN
 	if phone:
 		real.load_radius = PHONE_LOAD_RADIUS
+		real.unload_margin = 120.0
 		real.builds_per_frame = 1
 		real.frame_budget_ms = PHONE_FRAME_MS
 		real.sim_radius = PHONE_SIM_RADIUS
@@ -266,6 +269,10 @@ func _nav_component(data: RealDistrictData, start: Vector2i) -> Dictionary:
 ## carries fewer people and cars, and builds in shorter slices. phone_override: -1 decides by the device,
 ## 0 never, 1 always (tests). Design: design/gdd/real_world.md ("Phone profile").
 const PHONE_LOAD_RADIUS := 320.0
+## A desktop builds this far round the player (the whole of Mitchells Plain is ~880 pieces, too many to
+## keep built at once) and frees pieces DESKTOP_UNLOAD_MARGIN beyond it.
+const DESKTOP_LOAD_RADIUS := 1500.0
+const DESKTOP_UNLOAD_MARGIN := 300.0
 const PHONE_SIM_RADIUS := 220.0
 const PHONE_SIM_MARGIN := 100.0
 const PHONE_KEEP_RADIUS := 450.0        # navigation kept for good this far round the safehouse

@@ -152,14 +152,14 @@
   },
   {
    "id": "tc_h05",
-   "number": 14,
-   "street": "7th Avenue",
+   "number": 67,
+   "street": "4th Avenue",
    "district_id": "district_town_centre",
    "display_name": "Fortuin block",
    "kit": "flats",
    "position": [
-    1543.6,
-    -274.02
+    1702.53,
+    -78.28
    ],
    "facing": "north",
    "plot_size": [
@@ -185,7 +185,7 @@
     "tree": false,
     "gate": false
    },
-   "real_id": "h_7_-2_15"
+   "real_id": "h_8_-1_4"
   },
   {
    "id": "tc_h06",
@@ -263,14 +263,14 @@
   },
   {
    "id": "tc_h08",
-   "number": 8,
-   "street": "3rd Avenue",
+   "number": 14,
+   "street": "7th Avenue",
    "district_id": "district_town_centre",
    "display_name": "Lakay block",
    "kit": "flats",
    "position": [
-    1539.25,
-    -301.15
+    1543.6,
+    -274.02
    ],
    "facing": "south",
    "plot_size": [
@@ -296,18 +296,18 @@
     "tree": false,
     "gate": true
    },
-   "real_id": "h_7_-2_20"
+   "real_id": "h_7_-2_15"
   },
   {
    "id": "tc_h09",
-   "number": 17,
-   "street": "Wespoort Drive",
+   "number": 8,
+   "street": "3rd Avenue",
    "district_id": "district_town_centre",
    "display_name": "Carelse block",
    "kit": "flats",
    "position": [
-    1770.53,
-    -379.27
+    1539.25,
+    -301.15
    ],
    "facing": "south",
    "plot_size": [
@@ -333,7 +333,7 @@
     "tree": false,
     "gate": true
    },
-   "real_id": "h_8_-2_6"
+   "real_id": "h_7_-2_20"
   },
   {
    "id": "tc_h10",

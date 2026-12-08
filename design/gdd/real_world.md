@@ -147,7 +147,10 @@ Wespoort Drive, cut through Westridge Gardens. Someone who lives there recognise
 
 ### Real suburbs (Rocklands, the Town Centre, Tafelsig)
 - The map's regions: Westridge, the link, Lentegeur (two parts), Rocklands, the Wespoort Drive link, the Town Centre, the Spine Road
-  link and Tafelsig. A region's
+  link and Tafelsig, then the rest of the KnoxMap outline (`FILL`): each suburb point's nearest land, so Eastridge, Portlands,
+  Westgate, Woodlands, New Woodlands, Colorado Park, Montclair and Mandalay have streets, houses, people and cars too.
+- Desktop builds 1.5 km round the player (`DESKTOP_LOAD_RADIUS`), a phone 320 m. Whole-map passes (lamps, the turf map)
+  read pieces without keeping them (`RealDistrictData.peek_chunk`). Far residents update every third frame, staggered. A region's
   name is its suburb (`RealDistrictData.suburb_at`); `District.area_at` picks the nearest part's heart among the parts whose heart is
   in the same suburb, so a street just north of Spine Road stays Westridge though Rocklands' heart is closer.
 - Districts first set inside Westridge are moved onto their suburb by `tools/osm/relocate_district.py`: same ids, people, missions;

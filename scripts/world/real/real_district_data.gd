@@ -28,7 +28,7 @@ var _clear_ready := false
 var story := {}
 var _has := {}
 var _outlines := {}
-var _chunks := {}
+var _chunks := {}   # chunk key -> its data, kept once something near the player needed it
 var _road_lines := {}
 var _strips := {}
 var _fronts := {}
@@ -94,11 +94,25 @@ func load_chunk(key: Vector2i) -> Dictionary:
 	return _chunks[key]
 
 
+## How many chunks' data are held in memory.
+func cached_count() -> int:
+	return _chunks.size()
+
+
+## A chunk's data for a pass over the whole map: read without keeping it (the map has hundreds of
+## pieces; only those near the player stay in memory).
+func peek_chunk(key: Vector2i) -> Dictionary:
+	if _chunks.has(key) or not has_chunk(key):
+		return load_chunk(key)
+	var d: Variant = DataFiles.load_json("%sc_%d_%d.json" % [DIR, key.x, key.y])
+	return d if d is Dictionary else {}
+
+
 ## Every street light in the suburb (from the data; the builder puts a pole at each).
 func all_lamps() -> PackedVector3Array:
 	var out := PackedVector3Array()
 	for key in chunk_keys:
-		out.append_array(RealChunkBuilder.lamp_points(load_chunk(key).get("roads", [])))
+		out.append_array(RealChunkBuilder.lamp_points(peek_chunk(key).get("roads", [])))
 	return out
 
 
@@ -116,7 +130,7 @@ func outlines(key: Vector2i) -> Array:
 func road_lines(key: Vector2i) -> Array:
 	if not _road_lines.has(key):
 		var lines: Array = []
-		for r in load_chunk(key).get("roads", []):
+		for r in peek_chunk(key).get("roads", []):
 			if str(r.c) != "path":
 				lines.append(RealChunkBuilder._line(r.p))
 		_road_lines[key] = lines

@@ -3529,7 +3529,9 @@ func _test_real_world_units() -> void:
 	fresh_d.school_fences(next_key)
 	fresh_d.stalls(next_key)
 	var next_ms := (Time.get_ticks_usec() - td) / 1000.0
-	_check(next_ms < 200.0, "planning the next piece over while you walk is quick (budget 200 ms, took %.0f)" % next_ms)
+	# (300 ms: since the whole of Mitchells Plain is on the map this piece's neighbours to the east are dense Portlands
+	# housing, not empty land; yards cost ~1 ms a home. Planning off the main thread is a follow-up, see ROADMAP.)
+	_check(next_ms < 300.0, "planning the next piece over while you walk is quick (budget 300 ms, took %.0f)" % next_ms)
 	td = Time.get_ticks_usec()
 	var dstats := {}
 	var dnode := RealChunkBuilder.build(dkey, fresh_d.load_chunk(dkey), dstats, fresh_d.around(dkey, "road_lines"), {}, fresh_d.around(dkey, "outlines"), fresh_d.yards(dkey), fresh_d.home_fronts(dkey), dctx)
@@ -3637,8 +3639,8 @@ func _test_real_world_units() -> void:
 			tally.stalls += 1
 			if s.kind == "snoek":
 				tally.snoek += 1
-	_check(tally.crossings >= 10 and tally.drives > 300 and tally.cars > 50 and tally.wendy > 200 and tally.spaza > 30 and tally.school_pieces > 50 and tally.stalls >= 5 and tally.snoek == 1,
-		"Westridge has zebra crossings, driveways with parked cars, wendy houses, spaza shops, fenced schools, fruit stalls and one snoek bakkie (%s)" % [tally])
+	_check(tally.crossings >= 10 and tally.drives > 300 and tally.cars > 50 and tally.wendy > 200 and tally.spaza > 30 and tally.school_pieces > 50 and tally.stalls >= 5 and tally.snoek >= 1 and tally.snoek <= 3,
+		"the map has zebra crossings, driveways with parked cars, wendy houses, spaza shops, fenced schools, fruit stalls and a snoek bakkie by each shopping-centre crossing (%s)" % [tally])
 	var stop_found := false
 	for ck: Vector2i in [dkey, dkey + Vector2i(1, 0), dkey + Vector2i(0, 1), dkey + Vector2i(1, 1)]:
 		var surfaces := {}
@@ -5523,6 +5525,8 @@ func _test_phone_game() -> void:
 		"a phone has %d of the suburb's %d pieces built" % [real.loaded.size(), all_chunks])
 	_check(real.nav_regions.size() >= 4 and real.nav_regions.size() < all_chunks / 2 and real.keep_nav_ready(),
 		"a phone keeps navigation only round the player's patch (%d of %d pieces)" % [real.nav_regions.size(), all_chunks])
+	_check(real.data.cached_count() < all_chunks / 2,
+		"a phone holds only the pieces round the player and the game's homes in memory, not the whole map (%d of %d)" % [real.data.cached_count(), all_chunks])
 	var home := district.registry.get_house(GameSession.SAFEHOUSE_ID)
 	var far_kept := real.keep_nav.keys().filter(func(k: Vector2i): return real.data.chunk_centre(k).distance_to(Vector3(home.position.x, 0, home.position.y)) > District.PHONE_KEEP_RADIUS)
 	_check(far_kept.is_empty(), "no navigation is kept for good beyond %.0f m of the safehouse (%d such pieces)" % [District.PHONE_KEEP_RADIUS, far_kept.size()])

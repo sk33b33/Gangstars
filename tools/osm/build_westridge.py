@@ -54,6 +54,28 @@ SPINE_LINK = [(900, 1084), (1169, 963), (1456, 848), (1569, 815), (1858, 688), (
 REGIONS = [("westridge", "Westridge", BOUNDARY), ("link", "Link", LINK), ("lentegeur", "Lentegeur", LENTEGEUR),
            ("lentegeur_east", "Lentegeur", LENTEGEUR_EAST), ("rocklands", "Rocklands", ROCKLANDS), ("town_link", "Link", TOWN_LINK),
            ("town_centre", "Town Centre", TOWN_CENTRE), ("spine_link", "Link", SPINE_LINK), ("tafelsig", "Tafelsig", TAFELSIG)]
+# The rest of Mitchells Plain inside the KnoxMap outline: each suburb point's Voronoi cell (data/world/mitchells_plain_real.json),
+# clipped to the outline, less the regions above, split where a cell wrapped round one of them (no holes), slivers under 4 ha
+# dropped. Streets, houses, people and traffic only: no game places there yet.
+FILL = [
+    ("colorado_park", "Colorado Park", [(-595, -2271), (-906, -3487), (-2690, -3090), (-2127, -1787), (-1268, -1794)]),
+    ("eastridge", "Eastridge", [(1724, -770), (1814, -624), (1963, -497), (2148, -280), (2080, 80), (1752, 39), (1777, 723), (1858, 688), (2119, 596), (2260, 525), (2411, 474), (2436, 538), (2559, 442), (2890, 123), (3322, 205), (4292, -327), (3512, -1965), (2416, -1830), (1709, -1243)]),
+    ("eastridge_2", "Eastridge", [(1890, 988), (2289, 771), (2288, 670), (2171, 726), (1910, 818), (1797, 868)]),
+    ("lentegeur_rest", "Lentegeur", [(-84, -2238), (196, -1884), (199, -1884), (199, -2553)]),
+    ("mandalay", "Mandalay", [(1347, -3988), (888, -3884), (929, -3782), (2675, -3745), (2550, -5355)]),
+    ("montclair", "Montclair", [(969, -3422), (2416, -1831), (3511, -1966), (2677, -3720), (2675, -3744), (929, -3782)]),
+    ("new_woodlands", "New Woodlands", [(-86, -2237), (200, -2557), (200, -2600), (239, -2601), (969, -3421), (928, -3782), (887, -3885), (-904, -3487), (-594, -2273)]),
+    ("portlands", "Portlands", [(472, -91), (733, 591), (1594, 803), (1775, 724), (1751, 38), (1254, -28), (1111, -376), (468, -123)]),
+    ("portlands_2", "Portlands", [(1527, -1235), (1519, -1189), (1582, -1031), (1645, -929), (1683, -806), (1723, -772), (1708, -1242)]),
+    ("rocklands_rest", "Rocklands", [(920, 2137), (187, 1807), (-24, 1679), (-105, 1610), (-607, 1058), (-854, 1163), (-347, 2339), (2021, 2310), (1891, 990), (1795, 869), (1621, 945), (1504, 980), (1223, 1091), (958, 1212), (949, 1199), (983, 1294), (1160, 1602), (1367, 1892), (1444, 2117), (1128, 2107)]),
+    ("rocklands_rest_2", "Rocklands", [(736, 592), (906, 1081), (1169, 963), (1456, 848), (1591, 805)]),
+    ("tafelsig_rest", "Tafelsig", [(2022, 2308), (2218, 2307), (5178, 1536), (4293, -326), (3326, 204), (3467, 233), (3482, 451), (3554, 591), (3720, 782), (3700, 1450), (2300, 1450), (2289, 773), (1892, 989)]),
+    ("westgate", "Westgate", [(-1267, -1793), (-2127, -1785), (-1143, 491), (-826, -102), (-925, -500), (-862, -962), (-807, -976)]),
+    ("westridge_rest", "Westridge", [(-856, 1161), (-609, 1056), (-1135, 479), (-1143, 495)]),
+    ("westridge_rest_2", "Westridge", [(-1129, 467), (-639, 226), (-775, 100), (-825, -98)]),
+    ("woodlands", "Woodlands", [(-807, -976), (150, -1188), (200, -1500), (200, -1879), (-85, -2236), (-594, -2272), (-1267, -1794)]),
+]
+REGIONS += FILL
 if os.environ.get("WORLD_REGIONS"):   # e.g. WORLD_REGIONS=westridge: only those (the old build, to check it is reproduced)
     REGIONS = [r for r in REGIONS if r[0] in os.environ["WORLD_REGIONS"].split(",")]
 ROAD = {  # class -> [width, pavement each side]

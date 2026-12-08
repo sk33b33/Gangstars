@@ -213,4 +213,5 @@ The "rebuild the other suburbs" items above are dropped: only Westridge is built
 - [x] Lentegeur: the map extended (Westridge, a link, Lentegeur) and Lentegeur built as the sixth, locked part (places, 24 families, people, 3 missions, 3 corners, police post). To check on a phone.
 - [x] Rocklands and the Town Centre moved onto the real suburbs (2026-12-08). To check on a phone: the walk or drive over Spine Road and along Wespoort Drive, the car parks, Melody Walk.
 - [x] Tafelsig moved onto the real Tafelsig (2026-12-08). To check on a phone: the walk along Spine Road to Tafelsig.
-- [ ] Next: parked-car density per lot to tune on a phone; Eastridge, Beacon Valley and Strandfontein are on no map yet.
+- [x] The whole of Mitchells Plain inside the outline on the map (2026-12-08): 881 pieces, eight more suburbs with streets, houses, people and cars. To check on a phone: walking or driving out of the game's districts.
+- [ ] Next: parked-car density per lot to tune on a phone; plan a piece's yards and decor off the main thread (dense pieces take up to ~0.3 s); game places (shops, missions) in the new suburbs.
