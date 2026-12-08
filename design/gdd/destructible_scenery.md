@@ -21,8 +21,9 @@ when you come back.
 
 ## 3. Detailed rules
 
-- The car the player drives is checked fully (smash or thud). Street traffic cars are checked too (`check_traffic`): they break whatever they
-  touch, at any speed (they crawl, so there is no thud) and lose a little speed. Parked cars do not move, so they break nothing.
+- The car the player drives is checked fully (smash or thud). Street traffic cars are checked too (`check_traffic`): they break the trees, shrubs, bins
+  and benches they touch, at any speed (they crawl, so there is no thud) and lose a little speed. They spare lamps, poles and posts
+  (`traffic_spares` in `scenery.json`): AI cars clip the kerb now and then and would otherwise put the streets' lights out. Parked cars do not move, so they break nothing.
 - Items are MultiMesh instances in each map piece, not physics bodies: no extra collision cost. The check runs in
   the physics step, only while the player drives, against items in the 3 x 3 grid cells (8 m) round the car.
 - An item touches the car when its circle (the item's radius at its position) overlaps the car's rectangle

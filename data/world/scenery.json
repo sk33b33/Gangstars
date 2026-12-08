@@ -1,5 +1,6 @@
 {
   "car": {"half_length": 2.1, "half_width": 0.95},
+  "traffic_spares": ["pole", "post"],
   "debris": {"seconds": 10.0, "max": 24, "fall_seconds": 0.75},
   "props": {
     "tree_a":      {"kind": "tree",  "radius": 0.32, "smash_kmh": 30.0, "slow": 0.55, "dent": 1.2},

@@ -3982,13 +3982,13 @@ func _test_scenery_units() -> void:
 	get_root().add_child(ts)
 	var tnode := Node3D.new()
 	var tmm := MultiMeshInstance3D.new()
-	tmm.name = "Props_bollard"
+	tmm.name = "Props_litter_bin"
 	tmm.multimesh = MultiMesh.new()
 	tmm.multimesh.transform_format = MultiMesh.TRANSFORM_3D
 	tmm.multimesh.instance_count = 1
 	tnode.add_child(tmm)
 	var bxf := Transform3D(Basis(), Vector3(100.0, 0.0, 100.0))
-	ts.register_chunk(Vector2i(9, 9), tnode, [{"prop": "bollard", "idx": 0, "at": Vector2(100.0, 100.0), "xf": bxf}])
+	ts.register_chunk(Vector2i(9, 9), tnode, [{"prop": "litter_bin", "idx": 0, "at": Vector2(100.0, 100.0), "xf": bxf}])
 	var tcar := RealCar.new()
 	tcar.body = Node3D.new()
 	tcar.add_child(tcar.body)
@@ -3999,8 +3999,22 @@ func _test_scenery_units() -> void:
 	var idle := ts.check_traffic(tcar)
 	tcar.speed = 3.0
 	var hit := ts.check_traffic(tcar)
-	_check(idle == 0 and hit == 1 and ts.is_destroyed("bollard@1000,1000") and ts.smashes == 1 and tcar.speed < 3.0,
-		"a traffic car that is stopped touches nothing; a moving one breaks a bollard in its way and slows (%d, %d)" % [idle, hit])
+	_check(idle == 0 and hit == 1 and ts.is_destroyed("litter_bin@1000,1000") and ts.smashes == 1 and tcar.speed < 3.0,
+		"a traffic car that is stopped touches nothing; a moving one breaks a bin in its way and slows (%d, %d)" % [idle, hit])
+	var tmm2 := MultiMeshInstance3D.new()
+	tmm2.name = "Props_street_lamp"
+	tmm2.multimesh = MultiMesh.new()
+	tmm2.multimesh.transform_format = MultiMesh.TRANSFORM_3D
+	tmm2.multimesh.instance_count = 1
+	tnode.add_child(tmm2)
+	ts.register_chunk(Vector2i(9, 10), tnode, [{"prop": "street_lamp", "idx": 0, "at": Vector2(100.0, 99.0), "xf": Transform3D(Basis(), Vector3(100.0, 0.0, 99.0))}])
+	tcar.queue_free()
+	tcar = RealCar.new()   # (a car's place is set before it joins the tree)
+	tcar.position = Vector3(100.0, 0.0, 97.5)   # nose 0.6 m into the lamp's footprint
+	get_root().add_child(tcar)
+	tcar.speed = 3.0
+	var near_lamp := RealScenery.push_out(Vector2(100.0, 97.5), Vector2(0, 1), 2.1, 0.95, Vector2(100.0, 99.0), 0.14) != Vector2.ZERO
+	_check(near_lamp and tcar.global_position.is_equal_approx(Vector3(100.0, 0.0, 97.5)) and ts.check_traffic(tcar) == 0 and not ts.is_destroyed("street_lamp@1000,990"), "a traffic car drives past a street light without knocking it down (the AI cars spare lamps, poles and posts)")
 	tcar.queue_free()
 	ts.queue_free()
 	tnode.free()

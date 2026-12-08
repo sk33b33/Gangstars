@@ -2,7 +2,7 @@
 
 ## Trains, power poles, traffic hits and more footbridges
 - **Trains** run on the real lines: a train of 4-7 silver carriages comes along the nearest track, dips through the cuttings, slows through stations, blows its horn as it nears you and chimes at each station, with a rumble of wheels (`design/gdd/trains.md`).
-- **Traffic cars** now break trees, lamps, bins and the rest when they run into them.
+- **Traffic cars** now break trees, shrubs, bins and benches when they run into them (they spare street lights, poles and posts so they cannot darken the streets).
 - **Power poles** are knock-down: a pole goes down at speed (45 km/h or more) and takes its wires and any hanging sneaker with it.
 - **Footbridges**: the search now also tries straight across the rails and slides up to 60 m, so Mandalay has its footbridge (6 now). The three road bridges outside the map outline (Mew Way, Stock Road, New Eisleben Road) are not built: their roads are not in the game.
 

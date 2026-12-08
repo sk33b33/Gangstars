@@ -202,6 +202,7 @@ func check_traffic(car: RealCar) -> int:
 	if absf(car.speed) < MIN_SPEED:
 		return 0
 	var c: Dictionary = table().car
+	var spares: Array = table().get("traffic_spares", [])   # lamps, poles and posts the AI cars never knock down (they would darken the streets)
 	var pos := Vector2(car.global_position.x, car.global_position.z)
 	var fwd := Vector2(sin(car.rotation.y), cos(car.rotation.y))
 	var cell := _cell(pos)
@@ -211,7 +212,7 @@ func check_traffic(car: RealCar) -> int:
 			var list: Array = _grid.get(cell + Vector2i(dx, dz), [])
 			for i in range(list.size() - 1, -1, -1):
 				var e: Dictionary = list[i]
-				if push_out(pos, fwd, float(c.half_length), float(c.half_width), e.at, e.r) == Vector2.ZERO:
+				if spares.has(str(spec(e.prop).get("kind", ""))) or push_out(pos, fwd, float(c.half_length), float(c.half_width), e.at, e.r) == Vector2.ZERO:
 					continue
 				_smash(e, car, fwd)
 				list.remove_at(i)
