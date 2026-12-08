@@ -145,13 +145,16 @@ Wespoort Drive, cut through Westridge Gardens. Someone who lives there recognise
   stock: `fruit_stall` (apple, naartjie, banana, water) or `snoek_bakkie` (snoek piece, snoek roll, cooldrink, water),
   both in `data/survival/items.json` > `shop_stock`.
 
-### Real suburbs (Rocklands, the Town Centre)
-- The map's regions: Westridge, the link, Lentegeur (two parts), Rocklands, the Wespoort Drive link and the Town Centre. A region's
+### Real suburbs (Rocklands, the Town Centre, Tafelsig)
+- The map's regions: Westridge, the link, Lentegeur (two parts), Rocklands, the Wespoort Drive link, the Town Centre, the Spine Road
+  link and Tafelsig. A region's
   name is its suburb (`RealDistrictData.suburb_at`); `District.area_at` picks the nearest part's heart among the parts whose heart is
   in the same suburb, so a street just north of Spine Road stays Westridge though Rocklands' heart is closer.
 - Districts first set inside Westridge are moved onto their suburb by `tools/osm/relocate_district.py`: same ids, people, missions;
   places offset then cleared (off buildings, roads, car parks, fields, parks), real counterparts used where they exist (rank, market,
-  Melody Walk), families on the nearest free real houses with a front door and that house's address.
+  Melody Walk), families on the nearest free real houses with a front door and that house's address, close to the district's
+  places (within 120 m of one; the Town Centre, with few homes, counts flats and homes on main roads, all within 290 m of every place)
+  so they finish trips. The links are baked for navigation ahead, so you can walk from one suburb to the next.
 
 ### Car parks (`RealCarParkDecor`)
 - A lot (`parking`) or rank (`rank`): its smallest rectangle, rows of bays (2.6 x 5 m; 3 x 6.2 m at a rank) back to back with a 6.5 m

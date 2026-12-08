@@ -1,7 +1,7 @@
 """Moves a game district's places and families onto its real suburb on the map in data/world/westridge/ (run build_westridge.py
-first). Rocklands and the Town Centre were first set inside Westridge; this puts them where they really are, keeping every id,
+first). Rocklands, the Town Centre and Tafelsig were first set inside Westridge; this puts them where they really are, keeping every id,
 name, person and mission:
-  python3 tools/osm/relocate_district.py rocklands|town_centre [--validate-fronts]
+  python3 tools/osm/relocate_district.py rocklands|town_centre|tafelsig [--validate-fronts]
 (--validate-fronts: asks the game which chosen houses have no front door (tools/godot/check_fronts.gd, needs godot on PATH) and
 picks again without them, until every family has a door. Run it from the original files: it moves things by their old positions.)
 Writes data/districts/<file>.json (landmarks, points of interest, kickabouts, patrol routes, bounds, anchor) and
@@ -20,13 +20,19 @@ from build_lentegeur_district import World, in_ring, ring_dist, centroid, area  
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 # landmark type -> clear radius (m) it needs round its middle
-CLEAR = {"church_hall": 9.0, "container_shop": 4.0, "quarry_face": 22.0, "lookout": 4.0, "courtyard": 6.0, "bus_stop": 3.0,
+CLEAR = {"court": 10.0, "church_hall": 9.0, "container_shop": 4.0, "quarry_face": 22.0, "lookout": 4.0, "courtyard": 6.0, "bus_stop": 3.0,
          "kickabout": 7.0, "police_post": 8.0, "market": 9.0, "taxi_rank": 12.0, "mosque": 9.0, "mall": 30.0}
 
 DISTRICTS = {
     "rocklands": {
         "id": "district_west", "file": "kalkbos", "regions": ["rocklands"],
         "anchor": (780.0, 1450.0),          # between the Town Hall, the library and the Rocklands Centre
+        "fixed": {},
+    },
+    "tafelsig": {
+        "id": "district_tafelsig", "file": "tafelsig", "regions": ["tafelsig"],
+        "anchor": (3180.0, 1000.0),         # between Tafelsig Primary and the suburb point, off Kilimanjaro Street
+        "display_name": "Tafelsig", "street_name": "Tafelsig",
         "fixed": {},
     },
     "town_centre": {
@@ -38,6 +44,7 @@ DISTRICTS = {
         "fixed": {"taxi_rank": (1580.0, -381.0), "market": (1673.0, -240.0)},
         "drop": ["mall"],                   # the real shopping centre stands there already (RealLandmarks "mall")
         "mall_poi": ("tc_mall", "Melody Walk Shopping Centre", "Melody Walk"),
+        "home_reach": 230.0, "home_span": 290.0, "home_area": (40, 2500), "home_gap": 9.0, "home_roads": ("street", "collector", "main", "lane"),   # few homes stand in the Town Centre: flats count, closer together
     },
 }
 
@@ -61,6 +68,7 @@ def used_real_ids(skip_file):
     return ids
 
 
+HOME_REACH = 120.0   # every family lives within this of one of the district's places (as in Lentegeur: long walks never finish)
 KEEP_OFF = ("parking", "rank", "market", "school", "pitch", "retail", "park", "playground")   # not in a car park, on a field or in a park (trees)
 
 
@@ -168,18 +176,22 @@ def main(which, skip=()):
     cand = []
     for b in w.buildings:
         rid = "h_%d_%d_%d" % (b["key"][0], b["key"][1], b["idx"])
-        if b["n"] or b["k"] or not (50 <= b["a"] <= 260) or rid in taken or rid in skip or not inside_any(b["c"], polys):
+        if b["n"] or b["k"] or not (cfg.get("home_area", (50, 260))[0] <= b["a"] <= cfg.get("home_area", (50, 260))[1]) or rid in taken or rid in skip or not inside_any(b["c"], polys):
             continue
-        dd, r, _q = w.nearest_road(b["c"], ("street", "collector"))
+        dd, r, _q = w.nearest_road(b["c"], cfg.get("home_roads", ("street", "collector")))
         if r is None or not (4.0 <= dd <= 26.0) or not r["n"]:
             continue
         if any(math.hypot(b["c"][0] - q[0], b["c"][1] - q[1]) < r2 + 6.0 for q, r2 in placed):
             continue
+        if min(math.hypot(b["c"][0] - q[0], b["c"][1] - q[1]) for q in poi_new.values()) > cfg.get("home_reach", HOME_REACH):
+            continue   # a short walk to the district's places: people make several trips a day
+        if max(math.hypot(b["c"][0] - q[0], b["c"][1] - q[1]) for q in poi_new.values()) > cfg.get("home_span", 1e9):
+            continue   # ...and not too far from any of them (a spread-out centre)
         cand.append((b, rid))
     chosen = []
     for h in hd["houses"]:
         want = (h["position"][0] + off[0], h["position"][1] + off[1])
-        free = [t for t in cand if all(math.hypot(t[0]["c"][0] - c["c"][0], t[0]["c"][1] - c["c"][1]) > 14.0 for c in chosen)]
+        free = [t for t in cand if all(math.hypot(t[0]["c"][0] - c["c"][0], t[0]["c"][1] - c["c"][1]) > cfg.get("home_gap", 14.0) for c in chosen)]
         b, rid = min(free, key=lambda t: math.hypot(t[0]["c"][0] - want[0], t[0]["c"][1] - want[1]))
         chosen.append(b)
         h["position"] = [round(b["c"][0], 2), round(b["c"][1], 2)]

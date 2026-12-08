@@ -1,4 +1,4 @@
-"""Builds data/world/westridge/ : the real Westridge, Lentegeur, Rocklands and the Town Centre, Mitchells Plain, in 200 m chunks.
+"""Builds data/world/westridge/ : the real Westridge, Lentegeur, Rocklands, the Town Centre and Tafelsig, Mitchells Plain, in 200 m chunks.
 (The folder keeps its first name. It holds one continuous map: Westridge, a link of the streets between, and Lentegeur.)
 
   python3 tools/osm/fetch_osm.py <raw_osm_dir>
@@ -44,9 +44,16 @@ ROCKLANDS = [(-150, 1560), (575, 1312), (925, 1137), (983, 1294), (1082, 1471), 
 TOWN_CENTRE = [(900, -532), (1150, -700), (1150, -1217), (1525, -1234), (1519, -1189), (1582, -1031), (1645, -929), (1683, -806),
                (1733, -762), (1814, -624), (1963, -497), (2148, -280), (2080, 80), (1254, -28), (1111, -377), (1068, -480)]
 TOWN_LINK = [(425, -212), (900, -532), (1068, -480), (1111, -377), (800, -250), (460, -120)]
+# Tafelsig: the mountain-named streets (Kilimanjaro, Drakensberg, Pyrenees, Mont Blanc) round Tafelsig Primary and the suburb point,
+# south-east of Spine Road between Paulsberg Street and Tafelberg Street, down to the Searidge parks; SPINE_LINK is a 140 m strip
+# along Spine Road from Westridge's and Rocklands' corner to it, so the map has no gap.
+TAFELSIG = [(2287, 590), (2434, 540), (2559, 442), (2737, 271), (2890, 123), (3467, 233), (3482, 451), (3554, 591), (3720, 782),
+            (3700, 1450), (2300, 1450)]
+SPINE_LINK = [(900, 1084), (1169, 963), (1456, 848), (1569, 815), (1858, 688), (2119, 596), (2260, 525), (2411, 474), (2457, 606),
+              (2314, 655), (2171, 726), (1910, 818), (1621, 945), (1504, 980), (1223, 1091), (958, 1212)]
 REGIONS = [("westridge", "Westridge", BOUNDARY), ("link", "Link", LINK), ("lentegeur", "Lentegeur", LENTEGEUR),
            ("lentegeur_east", "Lentegeur", LENTEGEUR_EAST), ("rocklands", "Rocklands", ROCKLANDS), ("town_link", "Link", TOWN_LINK),
-           ("town_centre", "Town Centre", TOWN_CENTRE)]
+           ("town_centre", "Town Centre", TOWN_CENTRE), ("spine_link", "Link", SPINE_LINK), ("tafelsig", "Tafelsig", TAFELSIG)]
 if os.environ.get("WORLD_REGIONS"):   # e.g. WORLD_REGIONS=westridge: only those (the old build, to check it is reproduced)
     REGIONS = [r for r in REGIONS if r[0] in os.environ["WORLD_REGIONS"].split(",")]
 ROAD = {  # class -> [width, pavement each side]

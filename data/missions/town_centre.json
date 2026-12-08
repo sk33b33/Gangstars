@@ -2,7 +2,7 @@
   "missions": [
     {
       "id": "the_promenade",
-      "title": "The Promenade",
+      "title": "The Town Centre",
       "giver": "npc_tc_faried",
       "prerequisites": {
         "missions": [

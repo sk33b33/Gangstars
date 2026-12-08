@@ -173,7 +173,7 @@
     },
     {
       "id": "market_day",
-      "name": "Market day at the Promenade",
+      "name": "Market day at the Town Centre",
       "every_days": 7,
       "offset": 6,
       "hours": [
@@ -185,7 +185,7 @@
       "activity": "at the market",
       "join_chance": 0.55,
       "duration": 40,
-      "start_text": "Market day at the Promenade: the stalls are full and the callers are warming up.",
+      "start_text": "Market day at the Town Centre: the stalls are full and the callers are warming up.",
       "end_text": ""
     },
     {

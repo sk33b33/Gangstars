@@ -61,9 +61,9 @@
   },
   {
    "id": "district_tafelsig",
-   "display_name": "Duneside",
+   "display_name": "Tafelsig",
    "is_initially_unlocked": false,
-   "description": "Courts, flats and sand by the dunes, east towards Eisleben Road.",
+   "description": "Courts, flats and blown sand on the real Tafelsig, at the far end of Spine Road.",
    "unlock_requirements": {
     "missions": [
      "market_day"
@@ -78,8 +78,8 @@
    "data": "res://data/districts/tafelsig.json",
    "missions": "res://data/missions/tafelsig.json",
    "anchor": [
-    430,
-    160
+    3180.0,
+    1000.0
    ]
   },
   {

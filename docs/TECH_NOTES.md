@@ -562,10 +562,10 @@ in the repository). Output: `data/world/westridge/meta.json` and `c_<x>_<z>.json
 Run: `godot --path . res://scenes/real/real_westridge.tscn` (or the pause-menu button).
 Screenshots: `-- --shot=res://tests/output/x.png --cam=x,y,z,tx,ty,tz --at=x,z --radius=300 --touch --top-down`.
 Winding: `RealChunkBuilder._facing` picks the triangle order from the direction the face must look, so data ring order never matters.
-Moving a district onto its real suburb: `python3 tools/osm/relocate_district.py rocklands|town_centre --validate-fronts` (from the
+Moving a district onto its real suburb: `python3 tools/osm/relocate_district.py rocklands|town_centre|tafelsig --validate-fronts` (from the
 pre-move files: it moves places by their old positions; needs `godot` on PATH for the front-door check). Regions: `REGIONS` in
-`build_westridge.py` (westridge, link, lentegeur, lentegeur_east, rocklands, town_link, town_centre; new ones only at the end, so ids
-stay stable); `RealDistrictData.suburb_at` gives the region's name. Car parks: `RealCarParkDecor` (planned in `RealDistrictData.car_parks`).
+`build_westridge.py` (westridge, link, lentegeur, lentegeur_east, rocklands, town_link, town_centre, spine_link, tafelsig; new ones only at the end, so ids
+stay stable); `RealDistrictData.suburb_at` gives the region's name. Where homes are few (the Town Centre), a district's config can widen `home_reach`, cap `home_span` (farthest place from a home), allow flats (`home_area`), main roads (`home_roads`) and a closer `home_gap`. Navigation is baked ahead in `bake_regions` (Westridge, the links, Lentegeur's centre) plus every chunk round a game place. Car parks: `RealCarParkDecor` (planned in `RealDistrictData.car_parks`).
 Real-world tests alone: `tests/run.sh --real-only`. The navigation map takes new regions in on a background thread
 (real time, not frames): wait for `RealWorld.nav_synced(pos)` before querying or spawning (`map_get_closest_point` answers
 with the origin until then). Screenshots with people: `--wait=100 --cam-resident`.

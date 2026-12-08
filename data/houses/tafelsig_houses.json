@@ -3,14 +3,14 @@
  "houses": [
   {
    "id": "taf_h01",
-   "number": 6,
-   "street": "Dexter Close",
+   "number": 15,
+   "street": "Everest Crescent",
    "district_id": "district_tafelsig",
    "display_name": "Damons block",
    "kit": "flats",
    "position": [
-    398.93,
-    81.73
+    3146.55,
+    912.3
    ],
    "facing": "north",
    "plot_size": [
@@ -36,18 +36,18 @@
     "tree": false,
     "gate": true
    },
-   "real_id": "h_1_0_33"
+   "real_id": "h_15_4_53"
   },
   {
    "id": "taf_h02",
-   "number": 4,
-   "street": "Dexter Close",
+   "number": 17,
+   "street": "Everest Crescent",
    "district_id": "district_tafelsig",
    "display_name": "Ockhuis block",
    "kit": "flats",
    "position": [
-    404.95,
-    72.92
+    3158.05,
+    927.3
    ],
    "facing": "north",
    "plot_size": [
@@ -73,18 +73,18 @@
     "tree": false,
     "gate": false
    },
-   "real_id": "h_2_0_33"
+   "real_id": "h_15_4_76"
   },
   {
    "id": "taf_h03",
-   "number": 8,
-   "street": "Ayrshire Close",
+   "number": 3,
+   "street": "Himalaya Crescent",
    "district_id": "district_tafelsig",
    "display_name": "Maans family",
    "kit": "row_house",
    "position": [
-    375.43,
-    127.28
+    3116.8,
+    969.7
    ],
    "facing": "north",
    "plot_size": [
@@ -109,18 +109,18 @@
     "tree": false,
     "gate": false
    },
-   "real_id": "h_1_0_0"
+   "real_id": "h_15_4_7"
   },
   {
    "id": "taf_h04",
-   "number": 8,
-   "street": "Dexter Close",
+   "number": 92,
+   "street": "A.Z. Berman Drive",
    "district_id": "district_tafelsig",
    "display_name": "Hartnick family",
    "kit": "row_house",
    "position": [
-    416.7,
-    94.78
+    3172.72,
+    940.19
    ],
    "facing": "north",
    "plot_size": [
@@ -145,18 +145,18 @@
     "tree": false,
     "gate": true
    },
-   "real_id": "h_2_0_8"
+   "real_id": "h_15_4_66"
   },
   {
    "id": "taf_h05",
-   "number": 3,
-   "street": "Angus Road",
+   "number": 94,
+   "street": "A.Z. Berman Drive",
    "district_id": "district_tafelsig",
    "display_name": "Van Wyk family",
    "kit": "row_house",
    "position": [
-    443.27,
-    91.45
+    3191.57,
+    957.17
    ],
    "facing": "north",
    "plot_size": [
@@ -181,18 +181,18 @@
     "tree": false,
     "gate": false
    },
-   "real_id": "h_2_0_23"
+   "real_id": "h_15_4_74"
   },
   {
    "id": "taf_h06",
-   "number": 7,
-   "street": "Dexter Close",
+   "number": 12,
+   "street": "Everest Crescent",
    "district_id": "district_tafelsig",
    "display_name": "Empty house",
    "kit": "row_house",
    "position": [
-    433.99,
-    85.3
+    3146.7,
+    951.52
    ],
    "facing": "north",
    "plot_size": [
@@ -215,18 +215,18 @@
     "tree": true,
     "gate": true
    },
-   "real_id": "h_2_0_30"
+   "real_id": "h_15_4_34"
   },
   {
    "id": "taf_h07",
-   "number": 5,
-   "street": "Angus Road",
+   "number": 1,
+   "street": "Wemmershoek Street",
    "district_id": "district_tafelsig",
    "display_name": "Hartnick family",
    "kit": "row_house",
    "position": [
-    455.32,
-    78.04
+    3228.17,
+    910.13
    ],
    "facing": "north",
    "plot_size": [
@@ -251,18 +251,18 @@
     "tree": true,
     "gate": false
    },
-   "real_id": "h_2_0_16"
+   "real_id": "h_16_4_50"
   },
   {
    "id": "taf_h08",
-   "number": 9,
-   "street": "Angus Road",
+   "number": 7,
+   "street": "Wemmershoek Street",
    "district_id": "district_tafelsig",
    "display_name": "Maans family",
    "kit": "row_house",
    "position": [
-    445.55,
-    59.56
+    3250.85,
+    896.52
    ],
    "facing": "north",
    "plot_size": [
@@ -287,18 +287,18 @@
     "tree": false,
     "gate": false
    },
-   "real_id": "h_2_0_13"
+   "real_id": "h_16_4_85"
   },
   {
    "id": "taf_h09",
-   "number": 7,
-   "street": "Angus Road",
+   "number": 2,
+   "street": "Wemmershoek Street",
    "district_id": "district_tafelsig",
    "display_name": "Rhode family",
    "kit": "row_house",
    "position": [
-    462.93,
-    74.05
+    3247.1,
+    932.9
    ],
    "facing": "north",
    "plot_size": [
@@ -323,18 +323,18 @@
     "tree": false,
     "gate": true
    },
-   "real_id": "h_2_0_22"
+   "real_id": "h_16_4_99"
   },
   {
    "id": "taf_h10",
-   "number": 5,
-   "street": "Ayrshire Close",
+   "number": 10,
+   "street": "Everest Crescent",
    "district_id": "district_tafelsig",
    "display_name": "Isaacs family",
    "kit": "row_house",
    "position": [
-    379.23,
-    76.98
+    3123.73,
+    922.78
    ],
    "facing": "north",
    "plot_size": [
@@ -359,18 +359,18 @@
     "tree": true,
     "gate": true
    },
-   "real_id": "h_1_0_54"
+   "real_id": "h_15_4_8"
   },
   {
    "id": "taf_h11",
-   "number": 6,
-   "street": "Ayrshire Close",
+   "number": 1,
+   "street": "Himalaya Crescent",
    "district_id": "district_tafelsig",
    "display_name": "Lottering block",
    "kit": "flats",
    "position": [
-    363.38,
-    123.86
+    3129.12,
+    958.6
    ],
    "facing": "south",
    "plot_size": [
@@ -396,18 +396,18 @@
     "tree": false,
     "gate": true
    },
-   "real_id": "h_1_0_31"
+   "real_id": "h_15_4_12"
   },
   {
    "id": "taf_h12",
    "number": 4,
-   "street": "Angus Road",
+   "street": "Wemmershoek Street",
    "district_id": "district_tafelsig",
    "display_name": "Ockhuis block",
    "kit": "flats",
    "position": [
-    491.62,
-    78.47
+    3271.65,
+    911.45
    ],
    "facing": "south",
    "plot_size": [
@@ -433,18 +433,18 @@
     "tree": false,
     "gate": true
    },
-   "real_id": "h_2_0_1"
+   "real_id": "h_16_4_68"
   },
   {
    "id": "taf_h13",
-   "number": 21,
-   "street": "Jersey Street",
+   "number": 6,
+   "street": "Everest Crescent",
    "district_id": "district_tafelsig",
    "display_name": "Van Wyk block",
    "kit": "flats",
    "position": [
-    338.26,
-    102.39
+    3089.75,
+    935.9
    ],
    "facing": "south",
    "plot_size": [
@@ -470,18 +470,18 @@
     "tree": false,
     "gate": false
    },
-   "real_id": "h_1_0_58"
+   "real_id": "h_15_4_22"
   },
   {
    "id": "taf_h14",
-   "number": 1,
-   "street": "Dexter Close",
+   "number": 13,
+   "street": "Everest Crescent",
    "district_id": "district_tafelsig",
    "display_name": "Lottering block",
    "kit": "flats",
    "position": [
-    418.25,
-    51.02
+    3139.07,
+    893.73
    ],
    "facing": "south",
    "plot_size": [
@@ -508,18 +508,18 @@
     "tree": false,
     "gate": true
    },
-   "real_id": "h_2_0_26"
+   "real_id": "h_15_4_73"
   },
   {
    "id": "taf_h15",
-   "number": 5,
-   "street": "Dexter Close",
+   "number": 8,
+   "street": "Everest Crescent",
    "district_id": "district_tafelsig",
    "display_name": "Rhode family",
    "kit": "row_house",
    "position": [
-    421.77,
-    59.98
+    3107.98,
+    929.37
    ],
    "facing": "west",
    "plot_size": [
@@ -544,18 +544,18 @@
     "tree": false,
     "gate": true
    },
-   "real_id": "h_2_0_18"
+   "real_id": "h_15_4_61"
   },
   {
    "id": "taf_h16",
-   "number": 3,
-   "street": "Ayrshire Close",
+   "number": 9,
+   "street": "Everest Crescent",
    "district_id": "district_tafelsig",
    "display_name": "Hartnick family",
    "kit": "row_house",
    "position": [
-    379.38,
-    67.4
+    3097.0,
+    898.57
    ],
    "facing": "west",
    "plot_size": [
@@ -580,18 +580,18 @@
     "tree": false,
     "gate": true
    },
-   "real_id": "h_1_0_1"
+   "real_id": "h_15_4_52"
   },
   {
    "id": "taf_h17",
-   "number": 2,
-   "street": "Ayrshire Close",
+   "number": 31,
+   "street": "Ararat Crescent",
    "district_id": "district_tafelsig",
    "display_name": "Empty house",
    "kit": "row_house",
    "position": [
-    354.75,
-    83.3
+    3088.55,
+    886.67
    ],
    "facing": "west",
    "plot_size": [
@@ -614,18 +614,18 @@
     "tree": false,
     "gate": true
    },
-   "real_id": "h_1_0_7"
+   "real_id": "h_15_4_57"
   },
   {
    "id": "taf_h18",
-   "number": 38,
-   "street": "Jersey Street",
+   "number": 7,
+   "street": "Himalaya Crescent",
    "district_id": "district_tafelsig",
    "display_name": "Booysen family",
    "kit": "row_house",
    "position": [
-    320.5,
-    149.15
+    3085.3,
+    987.15
    ],
    "facing": "west",
    "plot_size": [
@@ -650,18 +650,18 @@
     "tree": false,
     "gate": true
    },
-   "real_id": "h_1_0_51"
+   "real_id": "h_15_4_15"
   },
   {
    "id": "taf_h19",
-   "number": 2,
-   "street": "Dorper Way",
+   "number": 33,
+   "street": "Everest Crescent",
    "district_id": "district_tafelsig",
    "display_name": "Rhode family",
    "kit": "row_house",
    "position": [
-    366.83,
-    255.8
+    3088.08,
+    1083.47
    ],
    "facing": "east",
    "plot_size": [
@@ -686,18 +686,18 @@
     "tree": false,
     "gate": true
    },
-   "real_id": "h_1_1_40"
+   "real_id": "h_15_5_47"
   },
   {
    "id": "taf_h20",
-   "number": 13,
-   "street": "Angus Road",
+   "number": 11,
+   "street": "Wemmershoek Street",
    "district_id": "district_tafelsig",
    "display_name": "Ockhuis family",
    "kit": "row_house",
    "position": [
-    444.8,
-    43.35
+    3269.12,
+    896.2
    ],
    "facing": "east",
    "plot_size": [
@@ -722,7 +722,7 @@
     "tree": false,
     "gate": true
    },
-   "real_id": "h_2_0_31"
+   "real_id": "h_16_4_54"
   }
  ]
 }

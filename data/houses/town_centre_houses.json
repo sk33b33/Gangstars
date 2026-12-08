@@ -3,14 +3,14 @@
  "houses": [
   {
    "id": "tc_h01",
-   "number": 4,
-   "street": "7th Avenue",
+   "number": 9,
+   "street": "Calypso Square",
    "district_id": "district_town_centre",
    "display_name": "Carelse block",
    "kit": "flats",
    "position": [
-    1590.78,
-    -167.72
+    1664.78,
+    -322.32
    ],
    "facing": "north",
    "plot_size": [
@@ -36,18 +36,18 @@
     "tree": false,
     "gate": false
    },
-   "real_id": "h_7_-1_29"
+   "real_id": "h_8_-2_15"
   },
   {
    "id": "tc_h02",
-   "number": 14,
-   "street": "7th Avenue",
+   "number": 1,
+   "street": "Calypso Square",
    "district_id": "district_town_centre",
    "display_name": "Lakay block",
    "kit": "flats",
    "position": [
-    1543.6,
-    -274.02
+    1656.3,
+    -343.0
    ],
    "facing": "north",
    "plot_size": [
@@ -73,18 +73,18 @@
     "tree": false,
     "gate": false
    },
-   "real_id": "h_7_-2_15"
+   "real_id": "h_8_-2_32"
   },
   {
    "id": "tc_h03",
-   "number": 3,
-   "street": "4th Avenue",
+   "number": 4,
+   "street": "7th Avenue",
    "district_id": "district_town_centre",
    "display_name": "Gamieldien block",
    "kit": "flats",
    "position": [
-    1702.53,
-    -78.28
+    1590.78,
+    -167.72
    ],
    "facing": "north",
    "plot_size": [
@@ -111,18 +111,18 @@
     "tree": false,
     "gate": true
    },
-   "real_id": "h_8_-1_4"
+   "real_id": "h_7_-1_29"
   },
   {
    "id": "tc_h04",
-   "number": 19,
-   "street": "Etosha Way",
+   "number": 12,
+   "street": "7th Avenue",
    "district_id": "district_town_centre",
    "display_name": "Fortuin block",
    "kit": "flats",
    "position": [
-    1419.55,
-    -132.55
+    1550.15,
+    -266.43
    ],
    "facing": "north",
    "plot_size": [
@@ -148,18 +148,18 @@
     "tree": false,
     "gate": false
    },
-   "real_id": "h_7_-1_32"
+   "real_id": "h_7_-2_19"
   },
   {
    "id": "tc_h05",
-   "number": 7,
-   "street": "4th Avenue",
+   "number": 14,
+   "street": "7th Avenue",
    "district_id": "district_town_centre",
    "display_name": "Fortuin block",
    "kit": "flats",
    "position": [
-    1731.78,
-    -86.38
+    1543.6,
+    -274.02
    ],
    "facing": "north",
    "plot_size": [
@@ -185,18 +185,18 @@
     "tree": false,
     "gate": false
    },
-   "real_id": "h_8_-1_18"
+   "real_id": "h_7_-2_15"
   },
   {
    "id": "tc_h06",
-   "number": 28,
-   "street": "Golden Gate Way",
+   "number": 10,
+   "street": "3rd Avenue",
    "district_id": "district_town_centre",
    "display_name": "Jacobs block",
    "kit": "flats",
    "position": [
-    1369.15,
-    -338.75
+    1572.33,
+    -315.68
    ],
    "facing": "south",
    "plot_size": [
@@ -222,18 +222,18 @@
     "tree": false,
     "gate": true
    },
-   "real_id": "h_6_-2_79"
+   "real_id": "h_7_-2_22"
   },
   {
    "id": "tc_h07",
-   "number": 11,
-   "street": "1st Avenue",
+   "number": 3,
+   "street": "Calypso Square",
    "district_id": "district_town_centre",
    "display_name": "Kamaldien block",
    "kit": "flats",
    "position": [
-    1914.5,
-    -414.92
+    1745.82,
+    -371.12
    ],
    "facing": "south",
    "plot_size": [
@@ -259,18 +259,18 @@
     "tree": true,
     "gate": true
    },
-   "real_id": "h_9_-3_9"
+   "real_id": "h_8_-2_23"
   },
   {
    "id": "tc_h08",
-   "number": 1,
-   "street": "Pall Mall Way",
+   "number": 8,
+   "street": "3rd Avenue",
    "district_id": "district_town_centre",
    "display_name": "Lakay block",
    "kit": "flats",
    "position": [
-    1485.05,
-    -29.49
+    1539.25,
+    -301.15
    ],
    "facing": "south",
    "plot_size": [
@@ -296,18 +296,18 @@
     "tree": false,
     "gate": true
    },
-   "real_id": "h_7_-1_15"
+   "real_id": "h_7_-2_20"
   },
   {
    "id": "tc_h09",
-   "number": 44,
-   "street": "Golden Gate Way",
+   "number": 17,
+   "street": "Wespoort Drive",
    "district_id": "district_town_centre",
    "display_name": "Carelse block",
    "kit": "flats",
    "position": [
-    1359.47,
-    -375.18
+    1770.53,
+    -379.27
    ],
    "facing": "south",
    "plot_size": [
@@ -333,18 +333,18 @@
     "tree": false,
     "gate": true
    },
-   "real_id": "h_6_-2_53"
+   "real_id": "h_8_-2_6"
   },
   {
    "id": "tc_h10",
-   "number": 22,
+   "number": 20,
    "street": "7th Avenue",
    "district_id": "district_town_centre",
    "display_name": "Ndlovu block",
    "kit": "flats",
    "position": [
-    1619.45,
-    13.95
+    1506.25,
+    -333.82
    ],
    "facing": "south",
    "plot_size": [
@@ -370,7 +370,7 @@
     "tree": false,
     "gate": false
    },
-   "real_id": "h_8_0_1"
+   "real_id": "h_7_-2_16"
   }
  ]
 }

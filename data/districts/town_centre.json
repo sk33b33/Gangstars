@@ -3,10 +3,10 @@
  "display_name": "Town Centre",
  "street_name": "the Town Centre",
  "bounds": [
-  1329,
-  -445,
-  1945,
-  44
+  1476,
+  -412,
+  1801,
+  -137
  ],
  "houses_file": "res://data/houses/town_centre_houses.json",
  "residents_file": "res://data/npcs/town_centre_residents.json",
@@ -86,7 +86,7 @@
   },
   {
    "id": "tc_spaza",
-   "name": "Promenade Spaza",
+   "name": "Centre Spaza",
    "kind": "shop",
    "position": [
     1639.69,
@@ -97,7 +97,7 @@
   },
   {
    "id": "tc_square",
-   "name": "the Promenade square",
+   "name": "the Town Centre square",
    "kind": "square",
    "position": [
     1634.55,

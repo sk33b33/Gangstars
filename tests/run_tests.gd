@@ -761,8 +761,8 @@ func _test_phase5_units() -> void:
 	# Mitchells Plain: three built suburbs, the rest listed as future turf that can't be unlocked yet.
 	var future := dm.planned()
 	_check(dm.display_name("starter") == "Westridge" and dm.display_name("district_east") == "Harvester" and dm.display_name("district_west") == "Rocklands"
-		and dm.display_name("district_town_centre") == "Town Centre" and dm.display_name("district_tafelsig") == "Duneside",
-		"the game's parts are Westridge, Harvester, Rocklands, the Town Centre and Duneside")
+		and dm.display_name("district_town_centre") == "Town Centre" and dm.display_name("district_tafelsig") == "Tafelsig",
+		"the game's parts are Westridge, Harvester, Rocklands, the Town Centre and Tafelsig")
 	_check(future.is_empty(), "nothing outside Westridge is planned")
 	_check(dm.neighbours().size() >= 2, "at least two neighbouring districts (%d)" % dm.neighbours().size())
 	_check(dm.is_unlocked("starter") and not dm.is_unlocked("district_east") and not dm.is_unlocked("district_west"),
@@ -2122,13 +2122,13 @@ func _test_hustle_in_game(main: Node, district: District, player: Player) -> voi
 func _test_town_centre_in_game(main: Node, district: District, player: Player) -> void:
 	var session: GameSession = main.session
 	var dm := session.districts
-	_check(not district.area_by_id("district_town_centre").is_empty(), "Town Centre is built (east past Harvester)")
+	_check(not district.area_by_id("district_town_centre").is_empty(), "the Town Centre is built (on the real Town Centre, east along Wespoort Drive)")
 	var tc_houses := Array(district.registry.order).filter(func(id): return id.begins_with("tc_h"))
 	var tc_people := district.residents.values().filter(func(r): return r.data.id.begins_with("npc_tc_"))
 	_check(tc_houses.size() == 10 and tc_people.size() >= 20, "Town Centre: 10 blocks of flats, %d residents" % tc_people.size())
 	_check(district.area_by_id("district_town_centre").get("landmarks", []).any(func(l): return l.type == "mosque"), "Town Centre has a mosque (the suburb's mosques are real landmarks of the place)")
 	_check(district.destinations.has("tc_mall") and district.destinations.has("tc_market") and district.destinations.has("tc_taxi"),
-		"the Promenade mall, the market and the big taxi rank")
+		"the Melody Walk mall, the market and the big taxi rank")
 	_check(dm.state("district_town_centre") in ["locked", "unlockable"] and not dm.get_unlock_requirements("district_town_centre").is_empty(),
 		"Town Centre starts locked, with requirements")
 	_check(session.missions.get_mission("the_promenade") != null and session.missions.get_mission("market_day") != null, "Town Centre missions load")
@@ -2154,7 +2154,7 @@ func _test_town_centre_in_game(main: Node, district: District, player: Player) -
 func _test_tafelsig_in_game(main: Node, district: District, player: Player) -> void:
 	var session: GameSession = main.session
 	var dm := session.districts
-	_check(not district.area_by_id("district_tafelsig").is_empty(), "Tafelsig is built (east past Town Centre)")
+	_check(not district.area_by_id("district_tafelsig").is_empty(), "Tafelsig is built (on the real Tafelsig, along Spine Road from Westridge)")
 	var houses := Array(district.registry.order).filter(func(id): return id.begins_with("taf_h"))
 	var people := district.residents.values().filter(func(r): return r.data.id.begins_with("npc_taf_"))
 	_check(houses.size() == 20 and people.size() >= 20, "Tafelsig: 20 houses (flats and court row houses), %d residents" % people.size())
@@ -2775,13 +2775,14 @@ func _test_lentegeur_units() -> void:
 ## Rocklands and the Town Centre on their real ground (design/gdd/real_world.md "Real suburbs"): the map's new regions, the
 ## districts moved onto them, the car parks, the malls and the street name blocks on bent streets.
 func _test_real_suburbs_units() -> void:
-	print("== Rocklands and the Town Centre")
+	print("== Rocklands, the Town Centre and Tafelsig")
 	var data := RealDistrictData.new()
 	_check(data.load_meta(), "the map loads")
 	var ids: Array = data.regions.map(func(r): return r.id)
-	_check(ids.has("rocklands") and ids.has("town_centre") and ids.has("town_link"), "the map has Rocklands, the Town Centre and the strip that joins it to Westridge (%s)" % [ids])
+	_check(ids.has("rocklands") and ids.has("town_centre") and ids.has("town_link") and ids.has("tafelsig") and ids.has("spine_link"),
+		"the map has Rocklands, the Town Centre, Tafelsig and the strips that join them to Westridge (%s)" % [ids])
 	_check(data.suburb_at(Vector3(780, 0, 1450)) == "Rocklands" and data.suburb_at(Vector3(1600, 0, -300)) == "Town Centre" and data.suburb_at(Vector3(0, 0, 0)) == "Westridge"
-		and data.suburb_at(Vector3(800, 0, -330)) == "Link" and data.suburb_at(Vector3(1500, 0, -2100)) == "Lentegeur" and data.suburb_at(Vector3(5000, 0, 0)) == "",
+		and data.suburb_at(Vector3(800, 0, -330)) == "Link" and data.suburb_at(Vector3(3200, 0, 1000)) == "Tafelsig" and data.suburb_at(Vector3(1700, 0, 830)) == "Link" and data.suburb_at(Vector3(1500, 0, -2100)) == "Lentegeur" and data.suburb_at(Vector3(5000, 0, 0)) == "",
 		"a position says which suburb it is in (the two parts of Lentegeur are one suburb)")
 	var mall := data.landmark("Melody Walk Shopping Centre")
 	var promenade := data.landmark("Liberty Promenade Shopping Centre")
@@ -2833,7 +2834,7 @@ func _test_real_suburbs_units() -> void:
 	_check(corners > 1500 and placed >= 1640, "street name blocks follow bent streets: %d of %d junction corners have one, none on a road" % [placed, corners])
 	# The districts on their real ground.
 	var catalog: Dictionary = DataFiles.load_json("res://data/districts/districts.json")
-	for spec: Array in [["district_west", "Rocklands", 22], ["district_town_centre", "Town Centre", 10]]:
+	for spec: Array in [["district_west", "Rocklands", 22], ["district_town_centre", "Town Centre", 10], ["district_tafelsig", "Tafelsig", 20]]:
 		var entry := {}
 		for d in catalog.districts:
 			if str(d.id) == spec[0]:

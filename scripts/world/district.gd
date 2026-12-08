@@ -138,7 +138,7 @@ func _build_real_world() -> void:
 	add_child(real)
 	var phone := is_phone()
 	real.bake_all = not phone
-	real.bake_regions = PackedStringArray(["westridge", "link", "lentegeur"])   # the rest of Lentegeur (no game places) gets navigation as you walk in
+	real.bake_regions = PackedStringArray(["westridge", "link", "lentegeur", "town_link", "spine_link"])   # the rest of Lentegeur (no game places) gets navigation as you walk in
 	if phone:
 		real.load_radius = PHONE_LOAD_RADIUS
 		real.builds_per_frame = 1
