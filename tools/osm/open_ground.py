@@ -24,6 +24,25 @@ MIN_CELLS = 2             # a rectangle at least 8 m by 8 m
 SOLID_AREAS = ("park", "playground", "pitch", "school", "parking", "retail", "pool", "sports", "rank", "market")
 
 
+def rail_ground(world):
+    """The railway's ground (tracks, platforms, cuttings, footbridges) from rails.json: no scrub or animals there."""
+    path = os.path.join(world, "rails.json")
+    if not os.path.exists(path):
+        return []
+    r = json.load(open(path))
+    out = [LineString(t).buffer(7.0) for t in r.get("tracks", [])]
+    out += [Polygon(p).buffer(3.0) for p in r.get("platforms", []) if len(p) >= 3]
+    for b in r.get("bridges", []):
+        c, u = b["cut"]["c"], b["cut"]["u"]
+        v = (-u[1], u[0])
+        out.append(Polygon([(c[0] + u[0] * a + v[0] * w, c[1] + u[1] * a + v[1] * w) for a, w in
+                            ((-b["cut"]["hl"], -b["cut"]["hw"]), (b["cut"]["hl"], -b["cut"]["hw"]), (b["cut"]["hl"], b["cut"]["hw"]), (-b["cut"]["hl"], b["cut"]["hw"]))]).buffer(4.0))
+    for f in r.get("foot", []):
+        c, u = f["c"], f["u"]
+        out.append(LineString([(c[0] - u[0] * f["hl"], c[1] - u[1] * f["hl"]), (c[0] + u[0] * f["hl"], c[1] + u[1] * f["hl"])]).buffer(3.0))
+    return out
+
+
 def main(world):
     meta = json.load(open(os.path.join(world, "meta.json")))
     size = float(meta["chunk"])
@@ -33,6 +52,7 @@ def main(world):
         k = os.path.basename(f)[2:-5].split("_")
         chunks[(int(k[0]), int(k[1]))] = (f, json.load(open(f)))
     boundary = unary_union([Polygon(r["boundary"]).buffer(0) for r in meta["regions"]])
+    rail_solids = rail_ground(world)
     shapely.prepare(boundary)
     total = 0
     for (cx, cz), (path, data) in sorted(chunks.items()):
@@ -54,6 +74,7 @@ def main(world):
                 for a in other[1].get("areas", []):
                     if a["k"] in SOLID_AREAS and len(a["p"]) >= 3:
                         solids.append(Polygon(a["p"]).buffer(1.0))
+        solids += [s for s in rail_solids if s.intersects(pad)]
         solids = [s for s in solids if s.intersects(pad)]
         occ = unary_union(solids) if solids else Polygon()
         shapely.prepare(occ)

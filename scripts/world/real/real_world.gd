@@ -76,25 +76,13 @@ func _enter_tree() -> void:
 	places.navigation_map = get_world_3d().navigation_map
 
 
-## One flat slab under everything (collision layer 1, like the old districts' ground).
+## One flat ground under everything (collision layer 1, like the old districts' ground), with a hole over each
+## railway cutting, and the bridges that span them (RealGround, RealBridges).
 func _build_ground() -> void:
-	var r := data.bounds.grow(400.0)
-	var body := StaticBody3D.new()
-	body.name = "Ground"
-	var shape := BoxShape3D.new()
-	shape.size = Vector3(r.size.x, 1.0, r.size.y)
-	var cs := CollisionShape3D.new()
-	cs.shape = shape
-	body.add_child(cs)
-	var mesh := MeshInstance3D.new()
-	var box := BoxMesh.new()
-	box.size = shape.size
-	mesh.mesh = box
-	mesh.material_override = PixelMaterials.surface("yard_sand", Vector2(2, 2), Color(0.86, 0.8, 0.7))
-	mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-	body.add_child(mesh)
-	body.position = Vector3(r.get_center().x, -0.5, r.get_center().y)
-	add_child(body)
+	var material := PixelMaterials.surface("yard_sand", Vector2(2, 2), Color(0.86, 0.8, 0.7))
+	add_child(RealGround.build(data.bounds.grow(400.0), data.bridge_holes(), data.chunk_size, material))
+	if not data.rails.bridges.is_empty() or not data.rails.foot.is_empty():
+		add_child(RealBridges.build(data.rails))
 
 
 func _process(delta: float) -> void:
@@ -268,7 +256,8 @@ func load_chunk(key: Vector2i) -> void:
 	var stats := {}
 	var chunk := data.load_chunk(key)
 	var node := RealChunkBuilder.build(key, chunk, stats, data.around(key, "road_lines"), data.story, data.around(key, "outlines"), data.yards(key), data.home_fronts(key), {"street": data.street_context(key), "decor": data.home_decor(key),
-		"schools": data.school_fences(key), "stalls": data.stalls(key), "car_parks": data.car_parks(key), "strips": data.around(key, "road_strips")})
+		"schools": data.school_fences(key), "stalls": data.stalls(key), "car_parks": data.car_parks(key), "strips": data.around(key, "road_strips"),
+		"rails": data.rail_pieces(key), "platforms": data.rail_platforms(key)})
 	houses[key] = stats.get("houses", [])
 	humps[key] = stats.get("humps", [])
 	for h in houses[key]:

@@ -76,6 +76,7 @@ static func build(key: Vector2i, chunk: Dictionary, stats: Dictionary = {}, near
 	var materials := {}
 	for a in chunk.get("areas", []):
 		_area(a, surfaces, materials)
+	RealRails.draw_chunk(ctx.get("rails", []), ctx.get("platforms", []), surfaces, materials)
 	for r in chunk.get("roads", []):
 		_road(r, surfaces, materials, root)
 	var props := {}   # prop name -> Array[Transform3D], built as one MultiMesh each
@@ -134,6 +135,7 @@ static func build(key: Vector2i, chunk: Dictionary, stats: Dictionary = {}, near
 		var m := PropLibrary.mesh(prop)
 		if m == null:
 			continue
+		props[prop] = (props[prop] as Array).filter(func(t: Transform3D): return not RealBridges.hanging(Vector2(t.origin.x, t.origin.z)))
 		var mm := MultiMesh.new()
 		mm.transform_format = MultiMesh.TRANSFORM_3D
 		mm.mesh = m
@@ -224,7 +226,8 @@ static func lamp_points(roads: Array) -> PackedVector3Array:
 			var dir := seg / length
 			while next <= walked + length:
 				var p := line[i] + dir * (next - walked) + Vector2(-dir.y, dir.x) * offset * side
-				out.append(Vector3(p.x, LAMP_HEIGHT, p.y))
+				if not RealBridges.hanging(p):   # not in the air over a railway cutting
+					out.append(Vector3(p.x, LAMP_HEIGHT, p.y))
 				next += LAMP_SPACING
 				side = -side
 			walked += length

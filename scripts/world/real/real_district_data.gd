@@ -38,6 +38,10 @@ var _decor := {}
 var _schools := {}
 var _stalls := {}
 var _car_parks := {}
+## The railway (rails.json, tools/osm/rails.py): {tuning, bridges: [site], foot: [site]} from RealBridges.parse.
+var rails := {"tuning": {}, "bridges": [], "foot": []}
+var _rail_pieces := {}      # chunk key -> Array of PackedVector2Array: the track on the ground there
+var _rail_platforms := {}   # chunk key -> Array of PackedVector2Array
 
 
 func load_meta() -> bool:
@@ -69,7 +73,89 @@ func load_meta() -> bool:
 	for r in regions:
 		for p in r.boundary:
 			bounds = bounds.expand(p)
+	_load_rails()
 	return true
+
+
+## Reads rails.json (an older map has none): the track is cut into pieces by chunk, platforms go to the chunk they are in.
+func _load_rails() -> void:
+	var raw: Variant = DataFiles.load_json(DIR + "rails.json")
+	if not raw is Dictionary:
+		RealBridges.set_zones([])
+		return
+	rails = RealBridges.parse(raw)
+	RealBridges.set_zones(rails.bridges)
+	for t in raw.get("tracks", []):
+		var line := PackedVector2Array()
+		for p in t:
+			line.append(Vector2(float(p[0]), float(p[1])))
+		_bucket_track(RealRails.resample(line, RAIL_PIECE))
+	for ring in raw.get("platforms", []):
+		var poly := PackedVector2Array()
+		for p in ring:
+			poly.append(Vector2(float(p[0]), float(p[1])))
+		var mid := Vector2.ZERO
+		for p in poly:
+			mid += p / poly.size()
+		var key := Vector2i(floori(mid.x / chunk_size), floori(mid.y / chunk_size))
+		if not _rail_platforms.has(key):
+			_rail_platforms[key] = []
+		_rail_platforms[key].append(poly)
+
+
+const RAIL_PIECE := 20.0
+
+
+func _bucket_track(pts: PackedVector2Array) -> void:
+	var run := PackedVector2Array()
+	var run_key := Vector2i(1 << 30, 0)
+	for i in range(1, pts.size()):
+		var mid := (pts[i - 1] + pts[i]) * 0.5
+		var key := Vector2i(floori(mid.x / chunk_size), floori(mid.y / chunk_size))
+		if key != run_key:
+			if run.size() >= 2:
+				_add_rail_piece(run_key, run)
+			run = PackedVector2Array([pts[i - 1]])
+			run_key = key
+		run.append(pts[i])
+	if run.size() >= 2:
+		_add_rail_piece(run_key, run)
+
+
+func _add_rail_piece(key: Vector2i, run: PackedVector2Array) -> void:
+	if not _rail_pieces.has(key):
+		_rail_pieces[key] = []
+	_rail_pieces[key].append(run)
+
+
+## Track lying on the ground in a chunk (pieces of PackedVector2Array).
+func rail_pieces(key: Vector2i) -> Array:
+	return _rail_pieces.get(key, [])
+
+
+func rail_platforms(key: Vector2i) -> Array:
+	return _rail_platforms.get(key, [])
+
+
+## The ground holes over the cuttings under the road bridges.
+func bridge_holes() -> Array:
+	return RealBridges.holes(rails.bridges)
+
+
+## Where walkers may not go for the bridges whose middle is in this chunk: the cutting (but not the deck on it) and the foot of each footbridge stair.
+func bridge_obstacles(key: Vector2i) -> Array:
+	var out: Array = []
+	for s: Dictionary in rails.bridges:
+		if chunk_of(s.cc) == key:
+			out.append_array(RealBridges.nav_rings(s))
+	for f: Dictionary in rails.foot:
+		if chunk_of(f.c) == key:
+			out.append_array(RealBridges.foot_rings(f, rails.tuning))
+	return out
+
+
+func chunk_of(p: Vector2) -> Vector2i:
+	return Vector2i(floori(p.x / chunk_size), floori(p.y / chunk_size))
 
 
 func has_chunk(key: Vector2i) -> bool:
@@ -354,6 +440,7 @@ func obstacles(key: Vector2i) -> Array:
 			out.append(RealYards.obstacle_box(drive.car.at, drive.car.dir, Vector2(RealYards.CAR_LENGTH * 0.5, RealYards.CAR_WIDTH * 0.5)))
 	for d: Dictionary in home_decor(key).values():
 		out.append_array(d.obstacles)
+	out.append_array(bridge_obstacles(key))
 	return out
 
 

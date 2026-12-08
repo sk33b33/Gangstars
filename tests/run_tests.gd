@@ -30,6 +30,7 @@ func _run() -> void:
 	if _args.has("real-only"):   # --real-only: just the real Westridge world (quick while working on it)
 		_test_real_world_units()
 		_test_fauna_flora_units()
+		_test_rails_units()
 		await _test_real_world_streaming()
 		await _test_real_people_and_traffic()
 		print("\n%d passed, %d failed" % [_passed, _failed.size()])
@@ -88,6 +89,7 @@ func _run() -> void:
 	_test_lentegeur_units()
 	_test_real_suburbs_units()
 	_test_fauna_flora_units()
+	_test_rails_units()
 	await _test_real_world_streaming()
 	_test_survival_units()
 	_test_touch_layout_units()
@@ -3693,6 +3695,111 @@ func _test_real_world_units() -> void:
 	var side := RealChunkBuilder.offset_line(bend, 2.0)
 	_check(side[0].is_equal_approx(Vector2(0, 2)) and side[1].is_equal_approx(Vector2(18, 2)),
 		"an edge line runs beside the road line and turns its corners inside (%s)" % [side])
+
+
+func _test_rails_units() -> void:
+	print("== railways and bridges (design/gdd/rails_bridges.md)")
+	var data := RealDistrictData.new()
+	data.load_meta()
+	var sites: Array = data.rails.bridges
+	var foot: Array = data.rails.foot
+	var tuning: Dictionary = data.rails.tuning
+	var pieces := 0
+	for key: Vector2i in data.chunk_keys:
+		pieces += data.rail_pieces(key).size()
+	var platforms := 0
+	for key: Vector2i in data.chunk_keys:
+		platforms += data.rail_platforms(key).size()
+	_check(sites.size() >= 7 and foot.size() >= 9 and pieces > 100 and platforms >= 4, "the map has its railway from OpenStreetMap: %d road bridges, %d footbridges, %d pieces of track, %d platforms" % [sites.size(), foot.size(), pieces, platforms])
+	# the ground: a 200 m square with a 30 x 10 m hole turned 30 degrees, worked example: area 40000 - 300 = 39700
+	var square := PackedVector2Array([Vector2(0, 0), Vector2(200, 0), Vector2(200, 200), Vector2(0, 200)])
+	var u := Vector2.from_angle(deg_to_rad(30))
+	var hole := RealBridges.rect(Vector2(100, 100), u, 15.0, 5.0)
+	var rest := RealGround.minus([square], hole)
+	var rest_area := 0.0
+	for part: PackedVector2Array in rest:
+		rest_area += absf(RealGround.area_of(part))
+	var in_hole := false
+	for part: PackedVector2Array in rest:
+		in_hole = in_hole or Geometry2D.is_point_in_polygon(Vector2(100, 100), part) or Geometry2D.is_point_in_polygon(Vector2(100, 100) + u * 12.0, part)
+	_check(absf(rest_area - 39700.0) < 1.0 and not in_hole, "ground square minus a 30 x 10 m hole keeps 39700 m2 and nothing of it lies in the hole (%.1f)" % rest_area)
+	var ground := RealGround.build(Rect2(0, 0, 600, 400), [hole], 200.0, PixelMaterials.flat(Color.WHITE))
+	var body := ground.get_node("GroundBody") as StaticBody3D
+	var covering := 0
+	for cs: CollisionShape3D in body.get_children():
+		if cs.shape is BoxShape3D:
+			var b := Rect2(cs.position.x - cs.shape.size.x * 0.5, cs.position.z - cs.shape.size.z * 0.5, cs.shape.size.x, cs.shape.size.z)
+			covering += 1 if b.has_point(Vector2(100, 100)) else 0
+	_check(covering == 0 and body.get_child_count() > 5, "the built ground has no box over the hole and has pieces round it (%d shapes)" % body.get_child_count())
+	ground.free()
+	var deck_ok := true
+	var hang_ok := true
+	var nav_ok := true
+	var floor_ok := true
+	for s: Dictionary in sites:
+		for c: Vector2 in s.cut:   # the deck runs clear across the cutting
+			deck_ok = deck_ok and absf((c - s.dc).dot(s.du)) <= s.dhl
+		hang_ok = hang_ok and not RealBridges.hanging(s.dc) and not RealBridges.hanging(s.cc + s.cu * (s.chl + 30.0))
+		var area := 0.0
+		for ring: PackedVector2Array in RealBridges.nav_rings(s):
+			area += absf(RealGround.area_of(ring))
+			nav_ok = nav_ok and not Geometry2D.is_point_in_polygon(s.dc, ring)
+		var cut_area := absf(RealGround.area_of(s.cut))
+		var overlap := 0.0
+		for part: PackedVector2Array in Geometry2D.intersect_polygons(s.cut, s.deck):
+			overlap += absf(RealGround.area_of(part))
+		nav_ok = nav_ok and absf(area - (cut_area - overlap)) < 1.0 and area > 100.0
+		floor_ok = floor_ok and absf(RealBridges.depth_at(s, s.cc, 5.2, 11.0) - 5.2) < 0.01 and RealBridges.depth_at(s, s.cc + s.cu * s.chl, 5.2, 11.0) < 0.01
+	_check(deck_ok, "every bridge deck reaches across its whole cutting")
+	_check(hang_ok, "a bridge deck is not 'in the air over a cutting', but the open cutting away from the deck is")
+	_check(nav_ok, "walkers may not enter a cutting except on its deck (the deck is clear, the rest is blocked, to the square metre)")
+	_check(floor_ok, "the rails are 5.2 m down under the deck and come up to street level at the end of the ramps")
+	var lamps_ok := true
+	for p3: Vector3 in data.all_lamps():
+		lamps_ok = lamps_ok and not RealBridges.hanging(Vector2(p3.x, p3.z))
+	_check(lamps_ok, "no street light stands in the air over a railway cutting")
+	var tracks_ok := true
+	for key: Vector2i in data.chunk_keys:
+		for line: PackedVector2Array in data.rail_pieces(key):
+			for p in line:
+				for s: Dictionary in sites:
+					var inner := Geometry2D.offset_polygon(s.cut, -1.0)
+					if not inner.is_empty() and Geometry2D.is_point_in_polygon(p, inner[0]):
+						tracks_ok = false
+	_check(tracks_ok, "ground track is never drawn inside a cutting (the cutting has its own track on its floor)")
+	var foot_ok := true
+	for f: Dictionary in foot:
+		var prof := RealBridges.foot_profile(f, tuning)
+		foot_ok = foot_ok and prof.rise <= float(tuning.foot_height) + 0.001 and prof.rise >= 2.0
+		foot_ok = foot_ok and absf(RealBridges.foot_height_at(f, f.c, tuning) - prof.rise) < 0.001 and RealBridges.foot_height_at(f, f.c + f.u * f.hl, tuning) < 0.001
+		foot_ok = foot_ok and absf(prof.run / prof.rise - RealBridges.STAIR_RUN_PER_RISE) < 0.01
+		foot_ok = foot_ok and RealBridges.foot_rings(f, tuning).size() == 2
+	_check(foot_ok, "each footbridge climbs at a walkable slope (%.2f m of stair run per metre) to a deck 2 to 5 m up, and has two stairs walkers go round" % RealBridges.STAIR_RUN_PER_RISE)
+	var node := RealBridges.build(data.rails)
+	var shapes := 0
+	var meshes := 0
+	for n in node.get_children():
+		meshes += 1 if n is MeshInstance3D else 0
+		if n is StaticBody3D:
+			shapes += n.get_child_count()
+	_check(meshes >= 6 and shapes >= sites.size() * 3 + foot.size() * 2, "the bridges are built: %d meshes, %d solid shapes (decks, parapets, floors, fences, stairs)" % [meshes, shapes])
+	node.free()
+	# the navigation bake leaves the cutting out and keeps the deck
+	var s0: Dictionary = sites[0]
+	var key0 := data.chunk_of(s0.cc)
+	var rings := data.around(key0, "outlines")
+	rings.append_array(data.around(key0, "obstacles"))
+	var nm := RealNav.bake(key0, data.chunk_size, rings)
+	var inner0 := Geometry2D.offset_polygon(s0.cut, -1.5)
+	var inside_cut := 0
+	var on_deck := 0
+	for v: Vector3 in nm.vertices:
+		var q := Vector2(v.x, v.z)
+		if not inner0.is_empty() and Geometry2D.is_point_in_polygon(q, inner0[0]) and not Geometry2D.is_point_in_polygon(q, RealBridges.rect(s0.dc, s0.du, s0.dhl + 1.0, s0.dhw + 1.0)):
+			inside_cut += 1
+		if Geometry2D.is_point_in_polygon(q, s0.deck):
+			on_deck += 1
+	_check(inside_cut == 0 and on_deck > 0, "the baked navigation has nothing in the %s cutting (%d points) and still crosses its deck (%d points)" % [s0.name, inside_cut, on_deck])
 
 
 func _test_fauna_flora_units() -> void:
