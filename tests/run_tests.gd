@@ -4230,8 +4230,16 @@ func _test_scenery_in_game(district: District, player: Player) -> void:
 	var pick_key := Vector2i.ZERO
 	var lamp: Dictionary = {}
 	var thud_pick: Dictionary = {}
+	var alone := func(item: Dictionary) -> bool:   # nothing else a car could hit within 6 m (a pole or a bin beside the tree would break too)
+		for k2: Vector2i in sc._chunks:
+			for o: Dictionary in sc._chunks[k2]:
+				if o != item and not o.get("passive", false) and (o.at as Vector2).distance_to(item.at) < 6.0:
+					return false
+		return true
 	for key: Vector2i in sc._chunks:
 		for e: Dictionary in sc._chunks[key]:
+			if (e.prop == "tree_a" or e.prop == "tree_b") and not alone.call(e):
+				continue
 			if pick.is_empty() and e.prop == "tree_a":
 				pick = e
 				pick_key = key
