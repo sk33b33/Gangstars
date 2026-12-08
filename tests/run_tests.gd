@@ -4017,17 +4017,22 @@ func _walk_capsule(parent: Node, from: Vector3, dir: Vector3, speed: float, seco
 	body.global_position = from
 	var lo := 1e9
 	var hi := -1e9
+	var blocker := ""
 	for i in int(seconds * 60.0):
 		body.velocity.x = dir.x * speed
 		body.velocity.z = dir.z * speed
 		body.velocity.y = 0.0 if body.is_on_floor() else body.velocity.y - 9.8 / 60.0
 		body.move_and_slide()
+		for ci in body.get_slide_collision_count():
+			var col := body.get_slide_collision(ci)
+			if absf(col.get_normal().y) < 0.5:
+				blocker = "%s at %s" % [col.get_collider(), body.global_position]
 		lo = minf(lo, body.global_position.y)
 		hi = maxf(hi, body.global_position.y)
 		await physics_frame
 	var end := body.global_position
 	body.queue_free()
-	return {"min_y": lo, "max_y": hi, "end": end}
+	return {"min_y": lo, "max_y": hi, "end": end, "blocker": blocker}
 
 
 func _ray_down(district: Node, x: float, z: float) -> Dictionary:
@@ -4049,12 +4054,15 @@ func _test_rails_in_game(district: District) -> void:
 	var crossed := Vector2(cross.end.x, cross.end.z).distance_to(s.dc + s.du * (s.dhl - 1.0))
 	_check(cross.min_y > -0.2 and crossed < 3.0, "a person walks the whole length of the %s deck without falling into the cutting (lowest %.2f m, %.1f m short of the far end)" % [s.name, cross.min_y, crossed])
 	var f: Dictionary = data.rails.foot[0]
+	for key: Vector2i in data.chunks_near(Vector3(f.c.x, 0.0, f.c.y), 150.0):   # whatever stands round the bridge is part of the test
+		district.real.load_chunk(key)
+	await _frames(5)
 	var prof := RealBridges.foot_profile(f, tuning)
 	var start: Vector2 = f.c - f.u * (f.hl + 2.0)
 	var climb := await _walk_capsule(district, Vector3(start.x, 0.2, start.y), Vector3(f.u.x, 0, f.u.y), 3.0, (2.0 * f.hl + 6.0) / 3.0)
 	var end2 := Vector2(climb.end.x, climb.end.z)
 	_check(climb.max_y > prof.rise - 0.6 and climb.max_y < prof.rise + 1.0 and end2.distance_to(f.c + f.u * (f.hl + 2.0)) < 4.0,
-		"a person climbs footbridge %s to its deck %.1f m up (reached %.1f m) and walks down the other side" % [f.id, prof.rise, climb.max_y])
+		"a person climbs footbridge %s to its deck %.1f m up (reached %.1f m) and walks down the other side (stopped by: %s)" % [f.id, prof.rise, climb.max_y, climb.blocker])
 	var fence_from: Vector2 = s.cc + s.cu * (s.flat + 25.0) - Vector2(-s.cu.y, s.cu.x) * (s.chw + 6.0)
 	var across := Vector2(-s.cu.y, s.cu.x)
 	var fence := await _walk_capsule(district, Vector3(fence_from.x, 0.2, fence_from.y), Vector3(across.x, 0, across.y), 3.0, (2.0 * s.chw + 12.0) / 3.0 + 1.0)
