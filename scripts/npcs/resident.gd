@@ -103,6 +103,7 @@ var _marker: Label3D
 var _move_vel := Vector3.ZERO
 var _ghost_timer := 0.0
 var _far_anim_accum := 0.0
+var far_anim_step := FAR_ANIM_STEP   # set by SimulationDirector: slower for people a long way off
 var spots: SpotRegistry
 ## Set by a KickAbout while this kid is playing: where to run (null = not playing).
 var play_target: Variant = null
@@ -454,7 +455,7 @@ func _far_step(dt: float) -> void:
 	_far_anim_accum += dt
 	if not _travelling:
 		_move_vel = Vector3.ZERO
-		if _far_anim_accum >= FAR_ANIM_STEP:
+		if _far_anim_accum >= far_anim_step:
 			model.animate(_far_anim_accum, 0.0)
 			_far_anim_accum = 0.0
 		return
@@ -469,7 +470,7 @@ func _far_step(dt: float) -> void:
 		global_position += to_next / dist * step
 		rotation.y = lerp_angle(rotation.y, atan2(to_next.x, to_next.z), clampf(dt * 6.0, 0.0, 1.0))
 		_move_vel = to_next / dist * data.walk_speed * _speed_mult
-		if _far_anim_accum >= FAR_ANIM_STEP:
+		if _far_anim_accum >= far_anim_step:
 			model.animate(_far_anim_accum, _move_vel.length())
 			_far_anim_accum = 0.0
 	_last_pos = global_position

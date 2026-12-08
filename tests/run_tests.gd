@@ -5756,6 +5756,9 @@ func _test_district() -> void:
 	for st in ["TRAVELLING", "AT_DESTINATION", "SOCIALIZING", "GUARDING", "AT_HOME"]:
 		_check(seen.has(st), "daytime soak shows %s" % st)
 	_check(tiers.get("far", 0) > 0 and tiers.get("near", 0) > 0, "soak exercises near and far tiers")
+	var distant := district.residents.values().filter(func(r): return not r.dormant and r.global_position.distance_to(player.global_position) > director.distant_distance + 10.0)
+	_check(not distant.is_empty() and distant.all(func(r): return r.far_anim_step == director.distant_anim_step),
+		"people far beyond the player (%d) animate only every %.1f s" % [distant.size(), director.distant_anim_step])
 	_check(seen.get("_walking_gait", 0) > 50, "walking NPCs swing their limbs (%d samples)" % seen.get("_walking_gait", 0))
 	_check(doors_used[0] > 20 and seen.get("_door_open", 0) > 0, "front doors swing when residents come and go (%d uses)" % doors_used[0])
 	var settled := 0

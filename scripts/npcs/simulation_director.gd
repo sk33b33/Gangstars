@@ -9,6 +9,9 @@ extends Node
 
 @export var near_distance := 30.0
 @export var mid_distance := 60.0
+## Beyond this, far people animate only every `distant_anim_step` s (a walker there is a few pixels tall).
+@export var distant_distance := 120.0
+@export var distant_anim_step := 0.5
 @export var ambient_incidents := true
 @export var ambient_interval := Vector2(90.0, 180.0)  # seconds between ambient incidents
 
@@ -85,6 +88,7 @@ func update_tiers() -> void:
 			continue
 		var tier := "near" if d < near_distance else ("mid" if d < mid_distance else "far")
 		r.set_tier(tier)
+		r.far_anim_step = distant_anim_step if d > distant_distance else Resident.FAR_ANIM_STEP
 		tier_counts[tier] += 1
 
 
