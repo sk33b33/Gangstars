@@ -4238,7 +4238,7 @@ func _test_scenery_in_game(district: District, player: Player) -> void:
 		return true
 	for key: Vector2i in sc._chunks:
 		for e: Dictionary in sc._chunks[key]:
-			if (e.prop == "tree_a" or e.prop == "tree_b") and not alone.call(e):
+			if (e.prop == "tree_a" or e.prop == "tree_b" or e.prop == "street_lamp") and not alone.call(e):
 				continue
 			if pick.is_empty() and e.prop == "tree_a":
 				pick = e
