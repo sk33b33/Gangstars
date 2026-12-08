@@ -28,6 +28,12 @@ const VERANDA_DEPTH := 2.6
 const VERANDA_HEIGHT := 3.0
 const CANOPY_HEIGHT := 5.2       # fuel forecourt canopy
 const MINARET_HEIGHT := 17.0
+const MALL_WALL := 8.0           # a shopping centre (OpenStreetMap shop=mall): two storeys of shops
+const BIG_SHOP_WALL := 6.5       # a big unnamed shop block (a supermarket, a department store)
+const BIG_SHOP_AREA := 1500.0
+const MALL_BAND := 1.4
+const GLASS := "#3f5874"
+const MALL_DOOR_WIDTH := 10.0
 
 
 ## The style of a public building: "church", "mosque", "civic", "clinic", "school", "shop", "fuel",
@@ -44,7 +50,9 @@ static func style_of(b: Dictionary) -> String:
 			return "clinic"
 		"school", "school_block":
 			return "school"
-		"mall", "convenience", "alcohol", "fast_food", "shop_block", "retail":
+		"mall":
+			return "mall"
+		"convenience", "alcohol", "fast_food", "shop_block", "retail":
 			return "shop"
 		"fuel", "garage":
 			return "fuel"
@@ -57,8 +65,10 @@ static func style_of(b: Dictionary) -> String:
 	return "small"
 
 
-static func build(b: Dictionary, ring: PackedVector2Array, centre: Vector2, area: float, rect: Dictionary, seed_value: int, near_roads: Array, surfaces: Dictionary, materials: Dictionary, collision: PackedVector3Array) -> void:
+static func build(b: Dictionary, ring: PackedVector2Array, centre: Vector2, area: float, rect: Dictionary, seed_value: int, near_roads: Array, surfaces: Dictionary, materials: Dictionary, collision: PackedVector3Array, root: Node3D = null) -> void:
 	var style := style_of(b)
+	if style == "shop" and area >= BIG_SHOP_AREA:
+		style = "mall"
 	var front := RealChunkBuilder.home_front(ring, near_roads, [])
 	var coping := _mat("coping", RealChunkBuilder.COPING_COLOR, surfaces, materials)
 	var fits := area / maxf(float(rect.area), 0.01) >= RealChunkBuilder.ROOF_FILL
@@ -124,6 +134,22 @@ static func build(b: Dictionary, ring: PackedVector2Array, centre: Vector2, area
 				if seed_value % 5 < 3 and front_len >= 8.0:   # a car guard at the end of the shopfront
 					RealChunkBuilder._people.append(people_spot("guard", front, front_len, seed_value))
 			_mural(ring, centre, front, seed_value, 0.4, 3.4, surfaces, materials)
+		"mall":
+			var h := MALL_WALL if str(b.get("k", "")) == "mall" else BIG_SHOP_WALL
+			var walls := _plaster(CREAM if seed_value % 2 == 0 else WHITE, surfaces, materials)
+			var band: String = SIGN_BANDS[seed_value % SIGN_BANDS.size()]
+			RealChunkBuilder.wall_ring(ring, centre, h, walls, null, collision, 0.0)
+			_sign_band(ring, centre, h, MALL_BAND, _mat("band_" + band, band, surfaces, materials))
+			RealChunkBuilder.flat_roof(ring, h, MALL_BAND, _mat("flat_roof", "#7c7f85", surfaces, materials), coping)
+			if not front.is_empty():
+				var m_len: float = ring[front.index].distance_to(ring[(int(front.index) + 1) % ring.size()])
+				_glazing(ring, front, minf(3.4, h - 1.5), surfaces, materials)
+				_entrance_canopy(front, minf(MALL_DOOR_WIDTH, m_len - 2.0), 4.0, 4.2, surfaces, materials)
+				if root != null and not str(b.get("n", "")).is_empty():
+					_name_sign(root, str(b.n), front, h - 2.2)
+				RealChunkBuilder._people.append(people_spot("guard", front, m_len, seed_value))
+			if h >= MALL_WALL:   # the upper floor's windows
+				_window_rows(ring, centre, 1, surfaces, materials, "window_bars", Vector2(1.8, 1.4), 4.6)
 		"fuel":
 			var walls := _plaster(WHITE, surfaces, materials)
 			RealChunkBuilder.wall_ring(ring, centre, 3.4, walls, null, collision, RealChunkBuilder.PARAPET)
@@ -326,6 +352,43 @@ static func _shopfront(ring: PackedVector2Array, front: Dictionary, surfaces: Di
 	for k in posts:
 		var at := p0 + t * (0.3 + (length - 0.6) * k / (posts - 1)) + n * (VERANDA_DEPTH - 0.2)
 		_obox(steel, at, t, Vector2(0.06, 0.06), 0.0, VERANDA_HEIGHT)
+
+
+## A shopping centre's front: glass shopfronts between steel mullions along the whole front wall, a door gap in the middle.
+static func _glazing(ring: PackedVector2Array, front: Dictionary, top: float, surfaces: Dictionary, materials: Dictionary) -> void:
+	var i: int = front.index
+	var p0 := ring[i]
+	var p1 := ring[(i + 1) % ring.size()]
+	var length := p0.distance_to(p1)
+	var t := (p1 - p0) / maxf(length, 0.01)
+	var n: Vector2 = front.normal
+	var glass := _mat("glass_shop", GLASS, surfaces, materials)
+	var steel := _mat("steel", STEEL, surfaces, materials)
+	var count := maxi(1, int(length / 5.0))
+	var piece := length / count
+	for k in count:
+		var mid := p0 + t * piece * (k + 0.5)
+		RealChunkBuilder._panel(glass, mid, t, n, piece - 0.25, 0.3, top)
+		_obox(steel, p0 + t * piece * k + n * 0.06, t, Vector2(0.08, 0.06), 0.0, top + 0.1)
+
+
+## The centre's name in big letters on the wall above the entrance, facing out (shown from 220 m: you see it across the car park).
+static func _name_sign(root: Node3D, text: String, front: Dictionary, y: float) -> void:
+	var label := Label3D.new()
+	label.text = text.to_upper().replace(" SHOPPING CENTRE", "")
+	label.font_size = 96
+	label.pixel_size = 0.024
+	label.modulate = Color("#c8392f")
+	label.outline_modulate = Color("#f1eee8")
+	label.outline_size = 18
+	label.double_sided = false
+	var n: Vector2 = front.normal
+	var at: Vector2 = front.mid + n * 0.12
+	var normal3 := Vector3(n.x, 0.0, n.y)
+	label.transform = Transform3D(Basis.looking_at(-normal3, Vector3.UP), Vector3(at.x, y, at.y))
+	label.visibility_range_end = 220.0
+	label.set_meta("mall_sign", text)
+	root.add_child(label)
 
 
 ## A forecourt canopy between the kiosk and the road, on four columns, over two pump islands. Left

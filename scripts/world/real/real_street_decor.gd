@@ -295,7 +295,38 @@ static func block_frame(node: Vector2, own: Array, other: Array, roads: Array = 
 			var at := back_at + along * slide - toward * extra
 			if block_clear(at, toward, u, roads):
 				return {"toward": toward, "u": u, "back_at": at, "clear": true}
+	# A street that bends right at the corner: follow its own centre line instead of the straight line from the junction, turning the
+	# block with the street so it lies along the kerb of the curve.
+	var own_line := _line_from(node, own, roads)
+	if own_line.size() >= 2:
+		var flip := 1.0 if toward.dot(left_of(along)) > 0.0 else -1.0
+		for slide: float in [0.0, 1.5, 3.0, 5.0]:
+			var here := at_distance(own_line, clear + slide)
+			var d: Vector2 = here[1]
+			var t2 := left_of(d) * flip
+			var u2 := left_of(t2)
+			for extra: float in BLOCK_BACKOFF:
+				var at2: Vector2 = here[0] - t2 * (front_gap + BLOCK_DEPTH + extra)
+				if block_clear(at2, t2, u2, roads):
+					return {"toward": t2, "u": u2, "back_at": at2, "clear": true}
 	return {"toward": toward, "u": u, "back_at": back_at, "clear": roads.is_empty()}
+
+
+## The centre line of street `own` ([rank, width, name, direction away from the junction]) starting at the junction `node`, or [].
+static func _line_from(node: Vector2, own: Array, roads: Array) -> PackedVector2Array:
+	for r: Dictionary in roads:
+		if str(r.get("n", "")) != str(own[2]):
+			continue
+		var line := RealChunkBuilder._line(r.p)
+		if line.size() < 2:
+			continue
+		if line[0].distance_to(node) < 0.5 and (line[1] - line[0]).normalized().dot(own[3]) > 0.9:
+			return line
+		var last := line.size() - 1
+		if line[last].distance_to(node) < 0.5 and (line[last - 1] - line[last]).normalized().dot(own[3]) > 0.9:
+			line.reverse()
+			return line
+	return PackedVector2Array()
 
 
 ## True when the block's four footprint corners are all off the carriageways and kerbs of `roads`.

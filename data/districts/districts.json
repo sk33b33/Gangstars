@@ -41,7 +41,7 @@
    "display_name": "Rocklands",
    "side": "south",
    "is_initially_unlocked": false,
-   "description": "Stone cottages, the church hall and the dunes, south towards Spine Road.",
+   "description": "Stone cottages, the church hall and the quarry lookout round the Town Hall and the Rocklands Centre, over Spine Road south of Westridge.",
    "unlock_requirements": {
     "missions": [
      "beyond_the_block"
@@ -55,8 +55,8 @@
    "data": "res://data/districts/kalkbos.json",
    "missions": "res://data/missions/kalkbos.json",
    "anchor": [
-    180,
-    980
+    780.0,
+    1450.0
    ]
   },
   {
@@ -84,9 +84,9 @@
   },
   {
    "id": "district_town_centre",
-   "display_name": "Westridge Centre",
+   "display_name": "Town Centre",
    "is_initially_unlocked": false,
-   "description": "The shopping centre, the taxi rank and the market on Wespoort Drive.",
+   "description": "Mitchells Plain's Town Centre: the station, the big taxi rank, the market and Melody Walk, east of Westridge along Wespoort Drive.",
    "unlock_requirements": {
     "missions": [
      "dune_truce"
@@ -97,12 +97,12 @@
      "district_east": 60
     }
    },
-   "side": "south",
+   "side": "east",
    "data": "res://data/districts/town_centre.json",
    "missions": "res://data/missions/town_centre.json",
    "anchor": [
-    -60,
-    60
+    1620.0,
+    -300.0
    ]
   },
   {

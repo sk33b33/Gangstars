@@ -3,14 +3,14 @@
  "houses": [
   {
    "id": "tc_h01",
-   "number": 31,
-   "street": "Silverhurst Street",
+   "number": 4,
+   "street": "7th Avenue",
    "district_id": "district_town_centre",
    "display_name": "Carelse block",
    "kit": "flats",
    "position": [
-    -21.4,
-    118.66
+    1590.78,
+    -167.72
    ],
    "facing": "north",
    "plot_size": [
@@ -36,18 +36,18 @@
     "tree": false,
     "gate": false
    },
-   "real_id": "h_-1_0_6"
+   "real_id": "h_7_-1_29"
   },
   {
    "id": "tc_h02",
-   "number": 33,
-   "street": "Silverhurst Street",
+   "number": 14,
+   "street": "7th Avenue",
    "district_id": "district_town_centre",
    "display_name": "Lakay block",
    "kit": "flats",
    "position": [
-    -1.09,
-    110.6
+    1543.6,
+    -274.02
    ],
    "facing": "north",
    "plot_size": [
@@ -73,18 +73,18 @@
     "tree": false,
     "gate": false
    },
-   "real_id": "h_-1_0_51"
+   "real_id": "h_7_-2_15"
   },
   {
    "id": "tc_h03",
-   "number": 19,
-   "street": "Silverhurst Street",
+   "number": 3,
+   "street": "4th Avenue",
    "district_id": "district_town_centre",
    "display_name": "Gamieldien block",
    "kit": "flats",
    "position": [
-    -79.28,
-    144.22
+    1702.53,
+    -78.28
    ],
    "facing": "north",
    "plot_size": [
@@ -111,18 +111,18 @@
     "tree": false,
     "gate": true
    },
-   "real_id": "h_-1_0_7"
+   "real_id": "h_8_-1_4"
   },
   {
    "id": "tc_h04",
-   "number": 17,
-   "street": "Silverhurst Street",
+   "number": 19,
+   "street": "Etosha Way",
    "district_id": "district_town_centre",
    "display_name": "Fortuin block",
    "kit": "flats",
    "position": [
-    -90.1,
-    148.35
+    1419.55,
+    -132.55
    ],
    "facing": "north",
    "plot_size": [
@@ -148,18 +148,18 @@
     "tree": false,
     "gate": false
    },
-   "real_id": "h_-1_0_38"
+   "real_id": "h_7_-1_32"
   },
   {
    "id": "tc_h05",
-   "number": 2,
-   "street": "Eureka Close",
+   "number": 7,
+   "street": "4th Avenue",
    "district_id": "district_town_centre",
    "display_name": "Fortuin block",
    "kit": "flats",
    "position": [
-    -19.72,
-    154.02
+    1731.78,
+    -86.38
    ],
    "facing": "north",
    "plot_size": [
@@ -185,18 +185,18 @@
     "tree": false,
     "gate": false
    },
-   "real_id": "h_-1_0_49"
+   "real_id": "h_8_-1_18"
   },
   {
    "id": "tc_h06",
-   "number": 15,
-   "street": "Wespoort Drive",
+   "number": 28,
+   "street": "Golden Gate Way",
    "district_id": "district_town_centre",
    "display_name": "Jacobs block",
    "kit": "flats",
    "position": [
-    -51.73,
-    -53.3
+    1369.15,
+    -338.75
    ],
    "facing": "south",
    "plot_size": [
@@ -222,18 +222,18 @@
     "tree": false,
     "gate": true
    },
-   "real_id": "h_-1_-1_17"
+   "real_id": "h_6_-2_79"
   },
   {
    "id": "tc_h07",
-   "number": 1,
-   "street": "Simonsig Avenue",
+   "number": 11,
+   "street": "1st Avenue",
    "district_id": "district_town_centre",
    "display_name": "Kamaldien block",
    "kit": "flats",
    "position": [
-    53.8,
-    27.17
+    1914.5,
+    -414.92
    ],
    "facing": "south",
    "plot_size": [
@@ -259,18 +259,18 @@
     "tree": true,
     "gate": true
    },
-   "real_id": "h_0_0_30"
+   "real_id": "h_9_-3_9"
   },
   {
    "id": "tc_h08",
-   "number": 4,
-   "street": "Silverhurst Street",
+   "number": 1,
+   "street": "Pall Mall Way",
    "district_id": "district_town_centre",
    "display_name": "Lakay block",
    "kit": "flats",
    "position": [
-    -83.9,
-    178.45
+    1485.05,
+    -29.49
    ],
    "facing": "south",
    "plot_size": [
@@ -296,18 +296,18 @@
     "tree": false,
     "gate": true
    },
-   "real_id": "h_-1_0_34"
+   "real_id": "h_7_-1_15"
   },
   {
    "id": "tc_h09",
-   "number": 17,
-   "street": "Wespoort Drive",
+   "number": 44,
+   "street": "Golden Gate Way",
    "district_id": "district_town_centre",
    "display_name": "Carelse block",
    "kit": "flats",
    "position": [
-    -29.17,
-    -63.3
+    1359.47,
+    -375.18
    ],
    "facing": "south",
    "plot_size": [
@@ -333,18 +333,18 @@
     "tree": false,
     "gate": true
    },
-   "real_id": "h_-1_-1_12"
+   "real_id": "h_6_-2_53"
   },
   {
    "id": "tc_h10",
-   "number": 4,
-   "street": "Buukbay Close",
+   "number": 22,
+   "street": "7th Avenue",
    "district_id": "district_town_centre",
    "display_name": "Ndlovu block",
    "kit": "flats",
    "position": [
-    -62.6,
-    195.67
+    1619.45,
+    13.95
    ],
    "facing": "south",
    "plot_size": [
@@ -370,7 +370,7 @@
     "tree": false,
     "gate": false
    },
-   "real_id": "h_-1_0_14"
+   "real_id": "h_8_0_1"
   }
  ]
 }

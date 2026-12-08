@@ -326,19 +326,32 @@ func grid_bearing() -> float:
 	return 0.0
 
 
-## Which part of Westridge a world position is in: the one whose heart is nearest ("" outside the suburb).
+## Which part of the map a world position is in: the one whose heart is nearest, among the parts whose heart is in the
+## same suburb (so south Westridge stays Westridge though Rocklands' heart is just over Spine Road); "" off the map.
 func area_at(pos: Vector3) -> String:
-	if not real.data.is_inside(pos):
+	var suburb := real.data.suburb_at(pos)
+	if suburb.is_empty():
 		return ""
 	var best := ""
 	var best_d := INF
-	for area in areas:
-		var a := DataFiles.to_vec2(area.get("anchor"))
-		var d := Vector2(pos.x, pos.z).distance_to(a)
-		if d < best_d:
-			best_d = d
-			best = str(area.id)
+	for pass_same in [true, false]:   # the link strips hold no part's heart: there, simply the nearest
+		for area in areas:
+			if pass_same and _area_suburb(area) != suburb:
+				continue
+			var d := Vector2(pos.x, pos.z).distance_to(DataFiles.to_vec2(area.get("anchor")))
+			if d < best_d:
+				best_d = d
+				best = str(area.id)
+		if not best.is_empty():
+			return best
 	return best
+
+
+func _area_suburb(area: Dictionary) -> String:
+	if not area.has("_suburb"):
+		var a := DataFiles.to_vec2(area.get("anchor"))
+		area["_suburb"] = real.data.suburb_at(Vector3(a.x, 0.0, a.y))
+	return str(area["_suburb"])
 
 
 func area_by_id(id: String) -> Dictionary:

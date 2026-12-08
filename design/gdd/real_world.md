@@ -145,6 +145,24 @@ Wespoort Drive, cut through Westridge Gardens. Someone who lives there recognise
   stock: `fruit_stall` (apple, naartjie, banana, water) or `snoek_bakkie` (snoek piece, snoek roll, cooldrink, water),
   both in `data/survival/items.json` > `shop_stock`.
 
+### Real suburbs (Rocklands, the Town Centre)
+- The map's regions: Westridge, the link, Lentegeur (two parts), Rocklands, the Wespoort Drive link and the Town Centre. A region's
+  name is its suburb (`RealDistrictData.suburb_at`); `District.area_at` picks the nearest part's heart among the parts whose heart is
+  in the same suburb, so a street just north of Spine Road stays Westridge though Rocklands' heart is closer.
+- Districts first set inside Westridge are moved onto their suburb by `tools/osm/relocate_district.py`: same ids, people, missions;
+  places offset then cleared (off buildings, roads, car parks, fields, parks), real counterparts used where they exist (rank, market,
+  Melody Walk), families on the nearest free real houses with a front door and that house's address.
+
+### Car parks (`RealCarParkDecor`)
+- A lot (`parking`) or rank (`rank`): its smallest rectangle, rows of bays (2.6 x 5 m; 3 x 6.2 m at a rank) back to back with a 6.5 m
+  aisle, each bay fully inside the lot and clear of buildings, roads and walk-out lanes. About 45% of bays have a car, at most 8 a lot
+  (taxis at a rank); a car on a game place is left out. Lamp posts every 30 m down the aisles. The cars are navigation obstacles and collide.
+
+### Shopping centres (`RealLandmarks` style `mall`)
+- The biggest building in an OpenStreetMap mall's grounds takes its name (`build_westridge.py`). Built 8 m high (big unnamed shop
+  blocks over 1 500 m²: 6.5 m) with a sign band, glass shopfronts between mullions along the front, an entrance canopy, upper windows,
+  a car guard, and the name over the entrance (Label3D, seen from 220 m).
+
 ### Phone profile (`District.is_phone`)
 - A touchscreen (or `-- --touch`) cannot hold the whole suburb. The district then: builds only `PHONE_LOAD_RADIUS`
   (320 m) round the player and frees pieces beyond `unload_margin`; works in slices of `PHONE_FRAME_MS` (12 ms)

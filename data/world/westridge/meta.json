@@ -191,6 +191,176 @@
      -1217
     ]
    ]
+  },
+  {
+   "id": "rocklands",
+   "name": "Rocklands",
+   "boundary": [
+    [
+     -150,
+     1560
+    ],
+    [
+     575,
+     1312
+    ],
+    [
+     925,
+     1137
+    ],
+    [
+     983,
+     1294
+    ],
+    [
+     1082,
+     1471
+    ],
+    [
+     1160,
+     1602
+    ],
+    [
+     1294,
+     1784
+    ],
+    [
+     1367,
+     1892
+    ],
+    [
+     1409,
+     2009
+    ],
+    [
+     1444,
+     2117
+    ],
+    [
+     1128,
+     2107
+    ],
+    [
+     920,
+     2137
+    ],
+    [
+     535,
+     1964
+    ],
+    [
+     187,
+     1807
+    ],
+    [
+     -24,
+     1679
+    ],
+    [
+     -105,
+     1610
+    ]
+   ]
+  },
+  {
+   "id": "town_link",
+   "name": "Link",
+   "boundary": [
+    [
+     425,
+     -212
+    ],
+    [
+     900,
+     -532
+    ],
+    [
+     1068,
+     -480
+    ],
+    [
+     1111,
+     -377
+    ],
+    [
+     800,
+     -250
+    ],
+    [
+     460,
+     -120
+    ]
+   ]
+  },
+  {
+   "id": "town_centre",
+   "name": "Town Centre",
+   "boundary": [
+    [
+     900,
+     -532
+    ],
+    [
+     1150,
+     -700
+    ],
+    [
+     1150,
+     -1217
+    ],
+    [
+     1525,
+     -1234
+    ],
+    [
+     1519,
+     -1189
+    ],
+    [
+     1582,
+     -1031
+    ],
+    [
+     1645,
+     -929
+    ],
+    [
+     1683,
+     -806
+    ],
+    [
+     1733,
+     -762
+    ],
+    [
+     1814,
+     -624
+    ],
+    [
+     1963,
+     -497
+    ],
+    [
+     2148,
+     -280
+    ],
+    [
+     2080,
+     80
+    ],
+    [
+     1254,
+     -28
+    ],
+    [
+     1111,
+     -377
+    ],
+    [
+     1068,
+     -480
+    ]
+   ]
   }
  ],
  "chunks": [
@@ -555,6 +725,14 @@
    7
   ],
   [
+   0,
+   8
+  ],
+  [
+   0,
+   9
+  ],
+  [
    1,
    -15
   ],
@@ -647,6 +825,14 @@
    7
   ],
   [
+   1,
+   8
+  ],
+  [
+   1,
+   9
+  ],
+  [
    2,
    -16
   ],
@@ -743,6 +929,14 @@
    7
   ],
   [
+   2,
+   8
+  ],
+  [
+   2,
+   9
+  ],
+  [
    3,
    -16
   ],
@@ -804,6 +998,10 @@
   ],
   [
    3,
+   -1
+  ],
+  [
+   3,
    0
   ],
   [
@@ -831,6 +1029,22 @@
    6
   ],
   [
+   3,
+   7
+  ],
+  [
+   3,
+   8
+  ],
+  [
+   3,
+   9
+  ],
+  [
+   3,
+   10
+  ],
+  [
    4,
    -18
   ],
@@ -893,6 +1107,10 @@
   [
    4,
    -3
+  ],
+  [
+   4,
+   -2
   ],
   [
    4,
@@ -911,6 +1129,22 @@
    6
   ],
   [
+   4,
+   7
+  ],
+  [
+   4,
+   8
+  ],
+  [
+   4,
+   9
+  ],
+  [
+   4,
+   10
+  ],
+  [
    5,
    -18
   ],
@@ -975,6 +1209,34 @@
    -3
   ],
   [
+   5,
+   -2
+  ],
+  [
+   5,
+   -1
+  ],
+  [
+   5,
+   6
+  ],
+  [
+   5,
+   7
+  ],
+  [
+   5,
+   8
+  ],
+  [
+   5,
+   9
+  ],
+  [
+   5,
+   10
+  ],
+  [
    6,
    -17
   ],
@@ -1024,7 +1286,39 @@
   ],
   [
    6,
+   -5
+  ],
+  [
+   6,
    -4
+  ],
+  [
+   6,
+   -3
+  ],
+  [
+   6,
+   -2
+  ],
+  [
+   6,
+   -1
+  ],
+  [
+   6,
+   0
+  ],
+  [
+   6,
+   8
+  ],
+  [
+   6,
+   9
+  ],
+  [
+   6,
+   10
   ],
   [
    7,
@@ -1067,6 +1361,38 @@
    -6
   ],
   [
+   7,
+   -5
+  ],
+  [
+   7,
+   -4
+  ],
+  [
+   7,
+   -3
+  ],
+  [
+   7,
+   -2
+  ],
+  [
+   7,
+   -1
+  ],
+  [
+   7,
+   0
+  ],
+  [
+   7,
+   9
+  ],
+  [
+   7,
+   10
+  ],
+  [
    8,
    -14
   ],
@@ -1103,6 +1429,30 @@
    -6
   ],
   [
+   8,
+   -5
+  ],
+  [
+   8,
+   -4
+  ],
+  [
+   8,
+   -3
+  ],
+  [
+   8,
+   -2
+  ],
+  [
+   8,
+   -1
+  ],
+  [
+   8,
+   0
+  ],
+  [
    9,
    -13
   ],
@@ -1131,6 +1481,26 @@
    -7
   ],
   [
+   9,
+   -4
+  ],
+  [
+   9,
+   -3
+  ],
+  [
+   9,
+   -2
+  ],
+  [
+   9,
+   -1
+  ],
+  [
+   9,
+   0
+  ],
+  [
    10,
    -12
   ],
@@ -1151,6 +1521,22 @@
    -8
   ],
   [
+   10,
+   -3
+  ],
+  [
+   10,
+   -2
+  ],
+  [
+   10,
+   -1
+  ],
+  [
+   10,
+   0
+  ],
+  [
    11,
    -11
   ],
@@ -1165,6 +1551,10 @@
   [
    11,
    -8
+  ],
+  [
+   11,
+   -2
   ],
   [
    12,
@@ -1176,24 +1566,34 @@
   ]
  ],
  "counts": {
-  "road_path": 1271,
-  "road_lane": 816,
-  "road_main": 264,
-  "road_street": 1543,
-  "road_collector": 152,
-  "area_park": 26,
-  "area_pitch": 34,
+  "road_path": 1743,
+  "road_lane": 1311,
+  "road_main": 379,
+  "road_street": 1825,
+  "road_collector": 314,
+  "area_park": 29,
+  "area_pitch": 39,
   "area_dunes": 3,
   "area_sports": 2,
   "area_pool": 2,
-  "area_parking": 49,
-  "area_school": 26,
+  "area_parking": 64,
+  "area_school": 31,
   "area_playground": 4,
+  "area_rank": 2,
   "area_retail": 2,
-  "buildings": 12657
+  "area_market": 2,
+  "buildings": 15127
  },
  "streets": [
+  "10th Avenue",
   "11th Avenue",
+  "1st Avenue",
+  "2nd Avenue",
+  "3rd Avenue",
+  "4th Avenue",
+  "5th Avenue",
+  "6th Avenue",
+  "7th Avenue",
   "A.Z. Berman Drive",
   "Aalwyn Road",
   "Aandblom Road",
@@ -1203,8 +1603,11 @@
   "Afrikaner Close",
   "Agapanthus",
   "Agapanthus Street",
+  "Albacore Street",
   "Albatross",
+  "Allegro Lane",
   "Aloe Street",
+  "Alpha Street",
   "Alphen Close",
   "Alpine Crescent",
   "Alpine Street",
@@ -1216,26 +1619,32 @@
   "Angelier Street",
   "Angora Close",
   "Angus Road",
+  "Anson Close",
   "Apple Street",
   "Apricot Close",
   "Apricot Street",
   "Apricot Way",
   "Aquarius",
+  "Arabella Street",
   "Arabian Crescent",
   "Archer Crescent",
   "Argo Close",
   "Aries Close",
   "Arum Street",
   "Aspidistra Road",
+  "Athens Street",
   "Atletiek Street",
+  "Avenger Road",
   "Avocado Close",
   "Avocado Street",
   "Avocado Way",
   "Avon Road",
   "Avontuur Close",
+  "Avro Avenue",
   "Ayrshire Close",
   "Azalia Street",
   "Baakens Way",
+  "Baden Powell Drive",
   "Badminton Crescent",
   "Baker Close",
   "Balearic",
@@ -1245,6 +1654,8 @@
   "Barents Road",
   "Bashee Close",
   "Bathanda Mdingi Street",
+  "Beaufighter Road",
+  "Beaufort Street",
   "Begonia Street",
   "Bellingham Crescent",
   "Benoni Close",
@@ -1266,6 +1677,7 @@
   "Bluegum Close",
   "Bluegum Grove Way",
   "Boegoe Street",
+  "Boeing Road",
   "Bonfoi Way",
   "Bordeaux Close",
   "Bordeaux Way",
@@ -1274,30 +1686,42 @@
   "Boschendal Way",
   "Boschof Way",
   "Bosduif Road",
+  "Boston Street",
   "Bottlebrush Street",
   "Brakbos Street",
+  "Bravo Street",
   "Breederivier Close",
   "Bridle Way",
   "Bristol Close",
   "Broadlands Close",
+  "Bronze Street",
+  "Buccaneer Way",
+  "Buick Crescent",
+  "Bulawayo Close",
   "Burgundy Crescent",
   "Burgundy Street",
   "Buukbay Close",
   "Buzzard Road",
   "Calendula Close",
+  "Calypso Square",
   "Camellia Street",
   "Canary Street",
   "Candytuft Street",
   "Canna Road",
   "Capricorn Road",
   "Caproni Close",
+  "Caravelle Road",
   "Carnation Street",
+  "Catalina Road",
   "Cavalry Way",
   "Cedar Close",
   "Celebes",
+  "Cessna Crescent",
   "Chad Close",
   "Chalet Court",
+  "Charlie Street",
   "Chat Road",
+  "Cherry Street",
   "Childrens Close",
   "Childrens Way",
   "Cineraria Crescent",
@@ -1306,6 +1730,8 @@
   "Clyde Close",
   "Clydesdale Crescent",
   "Coetzenburg Street",
+  "Concorde Road",
+  "Condor Close",
   "Constantia Street",
   "Coot Crescent",
   "Coral Road",
@@ -1322,6 +1748,7 @@
   "Croquet",
   "Cuckoo Road",
   "Culemborg Close",
+  "Cycad Road",
   "Cyclamen Street",
   "Cypress Way",
   "Cyprus Close",
@@ -1332,6 +1759,7 @@
   "Daltondal Close",
   "Dambord Crescent",
   "Danube Way",
+  "Daphne Crescent",
   "De Duin Avenue",
   "De Gredel Close",
   "De Hoek Close",
@@ -1341,21 +1769,27 @@
   "Delheim Close",
   "Delphinium Street",
   "Denne Close",
+  "Denver Close",
   "Dexter Close",
   "Diemersdal Close",
   "Dolphin Crescent",
   "Dorper Way",
   "Drover Street",
   "Duiker Road",
+  "Eight Avenue",
   "Eikerus Close",
   "Eire Street",
   "Eisleben Road",
   "Elbe Street",
   "Elm Close",
   "Elmarie Crescent",
+  "Emerald Close",
+  "Emery Road",
   "Envoy",
   "Eshowe Close",
+  "Essenhout Street",
   "Esther Crescent",
+  "Etosha Way",
   "Eulalia Street",
   "Eureka Close",
   "Excelsior Close",
@@ -1363,6 +1797,7 @@
   "Falcon",
   "Falkland Close",
   "Farrier Street",
+  "Fiat Close",
   "Finch",
   "Firethorn",
   "Firethorn Road",
@@ -1380,34 +1815,46 @@
   "Gamtoos Close",
   "Gardenia Street",
   "Geelblommetjie Street",
+  "Geneva Close",
   "Geranium Street",
+  "Gladiator Road",
   "Gladiolus Street",
   "Glen Eagle Way",
   "Glenbawn Close",
   "Glenbawn Way",
   "Glider Street",
+  "Golden Gate Way",
   "Golf Circle",
   "Gouritz Close",
   "Gousblom",
+  "Grand Canyon Way",
   "Grange Court",
   "Grape Close",
   "Great Brak Close",
   "Great Fish Close",
+  "Greenleaf Place",
   "Groot Schuur Way",
+  "Grumman Close",
   "Guernsey Close",
   "Gull Road",
   "Gymkhana Street",
   "Haakdoring Street",
   "Haasendal Close",
+  "Hamburg Street",
   "Hammerkop Road",
+  "Hampden Close",
+  "Handley Page",
+  "Harvard Close",
   "Harvester Way",
   "Hawaii Way",
   "Hawk",
   "Hazeldene Avenue",
+  "Heinkel Road",
   "Hengelaar Street",
   "Heron Way",
   "Hibiscus",
   "Hibiscus Street",
+  "Hickory Road",
   "High Street",
   "Highlands Drive",
   "Hockey Crescent",
@@ -1428,6 +1875,10 @@
   "Hyacinth Avenue",
   "Hydrangea Street",
   "Ibis Road",
+  "Impala",
+  "Impala Street",
+  "Imperial Street",
+  "Invader Close",
   "Ionian Crescent",
   "Irene Way",
   "Iris",
@@ -1439,6 +1890,8 @@
   "Jockey Road",
   "Judo Street",
   "Jukskei Crescent",
+  "Juniper Crescent",
+  "Junkers Road",
   "Jupiter",
   "Kaapzicht Close",
   "Kalkoentjie Road",
@@ -1450,6 +1903,7 @@
   "Kapokblom Street",
   "Karakul Crescent",
   "Karate Crescent",
+  "Katdoring Street",
   "Katjiepiering",
   "Katjiepiering Road",
   "Kennetjie Street",
@@ -1459,21 +1913,27 @@
   "Kieskamma Close",
   "Kiewiet Street",
   "Kimberley Way",
+  "Kitty Hawk Road",
   "Klapperbos Street",
   "Klarkia Street",
+  "Klipdoring Street",
   "Kliprug Close",
+  "Knobwood Street",
   "Knysna Close",
   "Koelenhof Close",
+  "Koffiepeer Street",
   "Komati Close",
   "Kongo Way",
   "Koornhoop Road",
   "Korfbal Street",
   "Kowie Close",
+  "Kraaibos Close",
   "Kraanvoel Street",
   "Kransduiwen Close",
   "Kreupelhout Street",
   "Kromriver Close",
   "Kronendal Road",
+  "Kruisbessie Close",
   "Kunene Way",
   "Kweker Way",
   "Kweper Close",
@@ -1481,6 +1941,7 @@
   "Kylemore Close",
   "La Dauphne Close",
   "La Provence Way",
+  "Lancaster Road",
   "Langkloof Close",
   "Lantana Street",
   "Lariat Close",
@@ -1491,20 +1952,26 @@
   "Leeubekkie Street",
   "Lelyfontein Close",
   "Lemoenkloof Close",
+  "Liberator Street",
   "Libra Close",
   "Liesbeek Way",
+  "Lightning Road",
   "Lilac Road",
   "Lime Close",
   "Limpopo Way",
   "Linaria Street",
   "Lobelia",
   "Lobelia Street",
+  "Lockheed Crescent",
   "Loganberry Way",
+  "London Street",
   "Loop Street",
   "Lorraine Close",
   "Ludo Close",
+  "Lukannon Drive",
   "Lydenburg Street",
   "Lynedoch Court",
+  "Lysander Street",
   "Maartblom Street",
   "Madeira Close",
   "Madeliefie",
@@ -1514,26 +1981,34 @@
   "Makou Road",
   "Malgas Street",
   "Malta Close",
+  "Manchester Street",
   "Manitoba Close",
   "Maple Close",
   "Marguerite Road",
   "Marietjie Crescent",
   "Marigold Road",
   "Marilyn Street",
+  "Mariner Close",
   "Mars",
   "Martingale Close",
+  "Maryland Street",
   "Mauritius Way",
+  "Mayfair Close",
   "Meadow Court",
   "Meerlust Close",
+  "Melbourne Close",
   "Melk Road",
   "Melkbos",
   "Melkbos Road",
+  "Melkhout Close",
   "Mercury",
   "Merino Street",
   "Merrydale Avenue",
   "Mersey Close",
+  "Miami Way",
   "Michigan Way",
   "Mimosa Close",
+  "Mirage Road",
   "Mississippi Way",
   "Missouri Crescent",
   "Missouri Street",
@@ -1545,10 +2020,12 @@
   "Montagu Way",
   "Morgenster Road",
   "Morning Glory Road",
+  "Mosquito Road",
   "Motte Close",
   "Muratie Close",
   "Mustang Way",
   "Naartjie Court",
+  "Naboom Street",
   "Nahoon Close",
   "Nantes Close",
   "Narcissus",
@@ -1558,6 +2035,8 @@
   "Neptune Crescent",
   "Nerine Street",
   "Netball Crescent",
+  "New York Close",
+  "Niagara Street",
   "Niger Close",
   "Nile Way",
   "Oak Close",
@@ -1570,14 +2049,17 @@
   "Oranjerivier Close",
   "Orchid Street",
   "Orkney Close",
+  "Orly Close",
   "Ospray",
   "Oude Post Close",
   "Oudebrug Close",
   "Oyster Close",
   "Paddock Crescent",
+  "Pall Mall Way",
   "Palmiet Close",
   "Palomino Way",
   "Pampas Street",
+  "Panama Close",
   "Pansy Street",
   "Papegaai Road",
   "Papierblom Street",
@@ -1589,15 +2071,22 @@
   "Persian Close",
   "Petunia",
   "Petunia Street",
+  "Peugeot Crescent",
+  "Phantom Crescent",
   "Phillipines Road",
+  "Piccadilly Way",
   "Piet My Vrou Road",
   "Pikkewyn Road",
+  "Piper Crescent",
   "Pluto Road",
   "Polaris Street",
   "Polo Close",
+  "Pomegranate Street",
   "Pongola Close",
   "Ponie Close",
+  "Pontiac Street",
   "Poppy Street",
+  "Portobello Close",
   "Prairie Court",
   "Primula Street",
   "Pruim Close",
@@ -1617,6 +2106,7 @@
   "Ribbokskloof Close",
   "Ridge Court",
   "Riethaan Road",
+  "Riviera Way",
   "Robin Court",
   "Rolbal Crescent",
   "Rolbal Street",
@@ -1628,12 +2118,16 @@
   "Rugby Street",
   "Rustenburg Close",
   "Saaier Close",
+  "Sabre Close",
   "Saddle Close",
   "Saint Helena Close",
   "Saint Helena Street",
   "Salem Close",
   "Salie Road",
+  "Salisbury Way",
   "Salvia Road",
+  "San Francisco Close",
+  "San Francisco Street",
   "Saringa Road",
   "Saturn",
   "Sayed Abdul Ghak Road",
@@ -1646,6 +2140,7 @@
   "Scrabble Crescent",
   "Sea Otter",
   "Seine Street",
+  "Shackleton Crescent",
   "Sheigh Abduragmaan Road",
   "Sheigh Hassan Road",
   "Sheigh Nurmubeen Road",
@@ -1663,7 +2158,9 @@
   "Silversands Avenue",
   "Simondium Close",
   "Simonsig Avenue",
+  "Singer Street",
   "Skilpadbessie Close",
+  "Skua Close",
   "Smid Road",
   "Snapdragon Street",
   "Snooker Street",
@@ -1680,34 +2177,43 @@
   "Stallion Way",
   "Starfish Crescent",
   "Statice Close",
+  "Stearman Close",
   "Sterlitzia Street",
+  "Stirling Street",
   "Stirrup Street",
   "Stirrup Terrace",
   "Strandloper Street",
   "Sumatra Close",
   "Summerfield Close",
+  "Sunderland Street",
   "Sunflower Road",
   "Superior Way",
   "Sweet Williams Road",
   "Swordfish Road",
+  "Sycamore Crescent",
+  "Sycamore Place",
   "Taaibos Road",
   "Tahiti Street",
   "Tally Ho Road",
   "Tana Street",
+  "Tango Square",
   "Tarentaal Street",
   "Tennessee Street",
   "Tennessee Terrace",
   "Tennis Crescent",
   "Thames Close",
   "The Cedars Avenue",
+  "Thunderbolt Road",
   "Thyme",
   "Tiber Close",
   "Timor Close",
   "Tobago Close",
   "Tobago Way",
+  "Trampoline Street",
   "Trident",
   "Trinidad Close",
   "Tritonia Road",
+  "Triumph Street",
   "Trovato Close",
   "Tuberose Road",
   "Tugela Way",
@@ -1720,11 +2226,14 @@
   "Vaalrivier Way",
   "Valencia Street",
   "Valley Court",
+  "Vancouver Close",
   "Varing Road",
   "Veerpyl Street",
   "Veld Binnehof Road",
   "Veld Close",
   "Veld Court",
+  "Venice Close",
+  "Ventura Street",
   "Venus",
   "Verbena Road",
   "Vergelegen Close",
@@ -1732,6 +2241,7 @@
   "Victoria Close",
   "Victory Drive",
   "Victory Road",
+  "Vienna Street",
   "Vink Street",
   "Viola Road",
   "Viooljie Street",
@@ -1740,24 +2250,36 @@
   "Voilet",
   "Volga Close",
   "Volstruis Road",
+  "Volvo Street",
   "Voorhoede Close",
+  "Vredendal Street",
   "Waboom Road",
+  "Waikiki Close",
   "Waldheim Close",
+  "Wall Street",
   "Wallflower Street",
   "Walnut Way",
+  "Walrus Close",
+  "Warhawk Close",
+  "Washington Way",
   "Waterblom Street",
   "Waterlilly Street",
   "Watsonia Road",
   "Welbeloond",
   "Welkom Street",
+  "Wellesley Street",
   "Weltevreden Road",
   "Wespoort Drive",
+  "Westminster Close",
+  "Whitehall Close",
   "Wilge Close",
   "Wilgerboom Road",
   "Wilgerevier Close",
   "Winnipeg Close",
   "Winnipeg Street",
   "Wintervogel Close",
+  "Wipiti Close",
+  "Wisteria Street",
   "Wittebomen Close",
   "Woltenburg Close",
   "Wuppertal Close",
@@ -1765,7 +2287,8 @@
   "Zambesi Way",
   "Zandvlei Close",
   "Zinnia Road",
-  "Zoeteinval Close"
+  "Zoeteinval Close",
+  "Zurich Close"
  ],
  "landmarks": [
   {
@@ -1798,6 +2321,14 @@
    "at": [
     424.9,
     -2292.1
+   ]
+  },
+  {
+   "name": "Anglican Church of the King",
+   "kind": "place_of_worship",
+   "at": [
+    570.7,
+    1408.1
    ]
   },
   {
@@ -1849,11 +2380,27 @@
    ]
   },
   {
+   "name": "Beachway Supermarket and Butchery",
+   "kind": "supermarket",
+   "at": [
+    127.2,
+    1742.1
+   ]
+  },
+  {
    "name": "Beacon Skool",
    "kind": "school",
    "at": [
     -461.7,
     23.3
+   ]
+  },
+  {
+   "name": "Beaufighter Greenbelt",
+   "kind": "park",
+   "at": [
+    406.0,
+    1591.8
    ]
   },
   {
@@ -1881,6 +2428,22 @@
    ]
   },
   {
+   "name": "Calypso Square Car Park",
+   "kind": "parking",
+   "at": [
+    1728.5,
+    -341.7
+   ]
+  },
+  {
+   "name": "Caravelle Primary School",
+   "kind": "school",
+   "at": [
+    439.0,
+    1847.8
+   ]
+  },
+  {
    "name": "Cedar High School",
    "kind": "school",
    "at": [
@@ -1894,6 +2457,14 @@
    "at": [
     -309.2,
     -101.4
+   ]
+  },
+  {
+   "name": "Church of England in SA",
+   "kind": "place_of_worship",
+   "at": [
+    149.2,
+    1692.3
    ]
   },
   {
@@ -1929,6 +2500,14 @@
    ]
   },
   {
+   "name": "Doctor S. Adams",
+   "kind": "doctors",
+   "at": [
+    692.8,
+    1501.9
+   ]
+  },
+  {
    "name": "Duneside Primary School",
    "kind": "school",
    "at": [
@@ -1950,6 +2529,14 @@
    "at": [
     656.7,
     1201.6
+   ]
+  },
+  {
+   "name": "Glendale Secondary School",
+   "kind": "school",
+   "at": [
+    640.1,
+    1832.6
    ]
   },
   {
@@ -2025,6 +2612,30 @@
    ]
   },
   {
+   "name": "Labour Centre Mitchells Plain",
+   "kind": "building",
+   "at": [
+    1227.4,
+    -192.8
+   ]
+  },
+  {
+   "name": "Lancaster Park",
+   "kind": "park",
+   "at": [
+    922.3,
+    1323.6
+   ]
+  },
+  {
+   "name": "Lancaster Park",
+   "kind": "park",
+   "at": [
+    753.9,
+    1313.6
+   ]
+  },
+  {
    "name": "Lantana Primary School",
    "kind": "school",
    "at": [
@@ -2057,6 +2668,14 @@
    ]
   },
   {
+   "name": "Liberty Promenade Shopping Centre",
+   "kind": "mall",
+   "at": [
+    1213.4,
+    -1333.7
+   ]
+  },
+  {
    "name": "Liesbeek Primary School",
    "kind": "school",
    "at": [
@@ -2065,11 +2684,35 @@
    ]
   },
   {
+   "name": "Markhams Building",
+   "kind": "building",
+   "at": [
+    1704.8,
+    -234.5
+   ]
+  },
+  {
    "name": "Meadowridge Primary School",
    "kind": "school",
    "at": [
     1452.9,
     -1993.6
+   ]
+  },
+  {
+   "name": "Melody Walk Shopping Centre",
+   "kind": "mall",
+   "at": [
+    1756.9,
+    -147.5
+   ]
+  },
+  {
+   "name": "Melomed Mitchells Plain Private Hospital",
+   "kind": "hospital",
+   "at": [
+    1890.6,
+    -245.2
    ]
   },
   {
@@ -2089,6 +2732,14 @@
    ]
   },
   {
+   "name": "Mitchell's Plain",
+   "kind": "building",
+   "at": [
+    1511.7,
+    -186.0
+   ]
+  },
+  {
    "name": "Mitchell's Plain Primary School",
    "kind": "school",
    "at": [
@@ -2102,6 +2753,14 @@
    "at": [
     -492.7,
     1060.2
+   ]
+  },
+  {
+   "name": "Mitchells Plain Taxi Rank",
+   "kind": "rank",
+   "at": [
+    1580.1,
+    -380.6
    ]
   },
   {
@@ -2153,6 +2812,14 @@
    ]
   },
   {
+   "name": "Orion Church International",
+   "kind": "place_of_worship",
+   "at": [
+    1002.6,
+    1566.1
+   ]
+  },
+  {
    "name": "Park Avenue Methodist Church",
    "kind": "place_of_worship",
    "at": [
@@ -2185,6 +2852,14 @@
    ]
   },
   {
+   "name": "Portland Primary School",
+   "kind": "school",
+   "at": [
+    761.1,
+    -426.7
+   ]
+  },
+  {
    "name": "Portland Secondary School",
    "kind": "school",
    "at": [
@@ -2209,11 +2884,43 @@
    ]
   },
   {
+   "name": "Rocklands Centre",
+   "kind": "mall",
+   "at": [
+    831.6,
+    1517.6
+   ]
+  },
+  {
+   "name": "Rocklands Community Clinic",
+   "kind": "clinic",
+   "at": [
+    742.5,
+    1397.8
+   ]
+  },
+  {
+   "name": "Rocklands Old Apostolic Church",
+   "kind": "place_of_worship",
+   "at": [
+    968.1,
+    1517.9
+   ]
+  },
+  {
    "name": "Rocklands Primary School",
    "kind": "school",
    "at": [
     196.1,
     956.4
+   ]
+  },
+  {
+   "name": "Rocklands Public Library",
+   "kind": "library",
+   "at": [
+    788.9,
+    1416.2
    ]
   },
   {
@@ -2225,11 +2932,35 @@
    ]
   },
   {
+   "name": "Rocklands Town Hall",
+   "kind": "townhall",
+   "at": [
+    748.8,
+    1472.8
+   ]
+  },
+  {
    "name": "Rocklands Urban Abundance Centre",
    "kind": "park",
    "at": [
     136.0,
     961.7
+   ]
+  },
+  {
+   "name": "Seaview Primary School",
+   "kind": "school",
+   "at": [
+    1274.6,
+    1894.6
+   ]
+  },
+  {
+   "name": "Shell",
+   "kind": "fuel",
+   "at": [
+    1782.9,
+    -440.8
    ]
   },
   {
@@ -2326,6 +3057,14 @@
    "at": [
     -687.2,
     909.4
+   ]
+  },
+  {
+   "name": "Wespoort Primary School",
+   "kind": "school",
+   "at": [
+    1178.8,
+    -464.3
    ]
   },
   {

@@ -263,7 +263,7 @@ func load_chunk(key: Vector2i) -> void:
 	var stats := {}
 	var chunk := data.load_chunk(key)
 	var node := RealChunkBuilder.build(key, chunk, stats, data.around(key, "road_lines"), data.story, data.around(key, "outlines"), data.yards(key), data.home_fronts(key), {"street": data.street_context(key), "decor": data.home_decor(key),
-		"schools": data.school_fences(key), "stalls": data.stalls(key), "strips": data.around(key, "road_strips")})
+		"schools": data.school_fences(key), "stalls": data.stalls(key), "car_parks": data.car_parks(key), "strips": data.around(key, "road_strips")})
 	houses[key] = stats.get("houses", [])
 	humps[key] = stats.get("humps", [])
 	for h in houses[key]:

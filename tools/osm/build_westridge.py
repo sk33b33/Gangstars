@@ -1,4 +1,4 @@
-"""Builds data/world/westridge/ : the real Westridge and Lentegeur, Mitchells Plain, in 200 m chunks.
+"""Builds data/world/westridge/ : the real Westridge, Lentegeur, Rocklands and the Town Centre, Mitchells Plain, in 200 m chunks.
 (The folder keeps its first name. It holds one continuous map: Westridge, a link of the streets between, and Lentegeur.)
 
   python3 tools/osm/fetch_osm.py <raw_osm_dir>
@@ -34,8 +34,19 @@ LINK = [(150, -1187), (200, -1500), (1150, -1500), (1150, -700), (425, -212), (3
 # The rest of Lentegeur: the land nearer the Lentegeur suburb point than any other suburb's (a Voronoi cell of the suburb points in
 # data/world/mitchells_plain_real.json, clipped to the KnoxMap outline), less the parts above. OpenStreetMap has no Lentegeur boundary.
 LENTEGEUR_EAST = [(1708, -1243), (2416, -1831), (969, -3421), (238, -2600), (1150, -2600), (1150, -1217)]
+# Rocklands: the triangle south of Spine Road (Westridge's south edge, the same corners), west of Eisleben Road and north of
+# Baden Powell Drive and Weltevreden Road (traced from the OpenStreetMap roads).
+ROCKLANDS = [(-150, 1560), (575, 1312), (925, 1137), (983, 1294), (1082, 1471), (1160, 1602), (1294, 1784), (1367, 1892), (1409, 2009),
+             (1444, 2117), (1128, 2107), (920, 2137), (535, 1964), (187, 1807), (-24, 1679), (-105, 1610)]
+# The Town Centre: the station, the taxi ranks, Melody Walk and the Calypso car park west of A.Z. Berman Drive, from Merrydale
+# Avenue up past Wespoort Drive to the Promenade mall (up to the link and Lentegeur's edges, so there is no gap);
+# TOWN_LINK is the strip along Wespoort Drive that joins it to Westridge.
+TOWN_CENTRE = [(900, -532), (1150, -700), (1150, -1217), (1525, -1234), (1519, -1189), (1582, -1031), (1645, -929), (1683, -806),
+               (1733, -762), (1814, -624), (1963, -497), (2148, -280), (2080, 80), (1254, -28), (1111, -377), (1068, -480)]
+TOWN_LINK = [(425, -212), (900, -532), (1068, -480), (1111, -377), (800, -250), (460, -120)]
 REGIONS = [("westridge", "Westridge", BOUNDARY), ("link", "Link", LINK), ("lentegeur", "Lentegeur", LENTEGEUR),
-           ("lentegeur_east", "Lentegeur", LENTEGEUR_EAST)]
+           ("lentegeur_east", "Lentegeur", LENTEGEUR_EAST), ("rocklands", "Rocklands", ROCKLANDS), ("town_link", "Link", TOWN_LINK),
+           ("town_centre", "Town Centre", TOWN_CENTRE)]
 if os.environ.get("WORLD_REGIONS"):   # e.g. WORLD_REGIONS=westridge: only those (the old build, to check it is reproduced)
     REGIONS = [r for r in REGIONS if r[0] in os.environ["WORLD_REGIONS"].split(",")]
 ROAD = {  # class -> [width, pavement each side]
@@ -47,7 +58,8 @@ ROAD = {  # class -> [width, pavement each side]
 AREA = {("leisure", "park"): "park", ("leisure", "garden"): "park", ("leisure", "playground"): "playground", ("leisure", "pitch"): "pitch",
         ("leisure", "nature_reserve"): "dunes", ("natural", "heath"): "dunes", ("natural", "scrub"): "dunes", ("landuse", "grass"): "park",
         ("amenity", "school"): "school", ("amenity", "parking"): "parking", ("landuse", "retail"): "retail", ("leisure", "swimming_pool"): "pool",
-        ("leisure", "sports_centre"): "sports"}
+        ("leisure", "sports_centre"): "sports", ("amenity", "taxi"): "rank", ("amenity", "bus_station"): "rank",
+        ("amenity", "marketplace"): "market"}
 
 
 def xz(lat, lon):
@@ -160,7 +172,7 @@ def main(raw, ms_file):
                 ways[el.get("id")] = ({t.get("k"): t.get("v") for t in el.findall("tag")}, [n.get("ref") for n in el.findall("nd")])
     chunks = collections.defaultdict(lambda: {"roads": [], "buildings": [], "areas": []})
     counts = collections.Counter()
-    landmarks, street_names, osm_buildings = [], set(), []
+    landmarks, street_names, osm_buildings, malls = [], set(), [], []
     # Junctions: a node used by two road ways (or twice by one). Ways are cut there, so every
     # junction is the end of a road piece and traffic can turn at it.
     uses = collections.Counter()
@@ -227,6 +239,11 @@ def main(raw, ms_file):
             if inside(c):
                 osm_buildings.append((ring(pts, 0.4), tags))
             continue
+        if tags.get("shop") == "mall" and tags.get("name") and inside(c):   # a mall's grounds: its biggest building gets its name
+            r = ring(pts, 1.0)
+            if r:
+                malls.append((r, tags["name"]))
+            continue
         for (k, v), kind in AREA.items():
             if tags.get(k) == v and inside(c):
                 r = ring(pts, 1.0)
@@ -280,6 +297,12 @@ def main(raw, ms_file):
             hit["h"] = 3.0 * float(tags["building:levels"])
         if tags.get("name"):
             landmarks.append({"name": tags["name"], "kind": kind or "building", "at": [round(c[0], 1), round(c[1], 1)]})
+    for r, name in malls:   # the shopping centre itself: the biggest unnamed outline in its grounds
+        inner = [b for b in ms if not b.get("n") and inside(b["c"], r)]
+        if inner:
+            big = max(inner, key=lambda b: b["a"])
+            big["n"] = name; big["k"] = "mall"
+            landmarks.append({"name": name, "kind": "mall", "at": [round(big["c"][0], 1), round(big["c"][1], 1)]})
     ms = [b for _i, b in sorted(enumerate(ms), key=lambda ib: (ib[1]["rank"], ib[0]))]   # stable: Westridge's houses keep their ids
     for b in ms:
         h = b["h"]

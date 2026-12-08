@@ -178,7 +178,7 @@ All roadmap phases (0–7) are validated, and Kalkbos (the second expansion dist
 - [x] Real Mitchells Plain map data from OpenStreetMap (inside the KnoxMap outline) and a city view on the turf map.
 - [x] Westridge rebuilt on its real block (Excelsior Street / Rhone Way / Coetzenburg Street / Constantia Street + two closes).
 - [x] Lentegeur rebuilt on the real Hyacinth Avenue crescent (Firethorn Road, Marguerite Road).
-- [ ] Rebuild the other suburbs on real blocks one at a time (Rocklands, Town Centre, Tafelsig), replacing the link roads with real connections; needs area placement by real position and a builder for bent streets (Rhone Way, Valencia Street).
+- [x] Rocklands and the Town Centre on their real ground (2026-12-08): map regions, the districts moved there (`tools/osm/relocate_district.py`), car parks and taxi ranks with bays and cars, shopping centres, street name blocks on bent streets. Tafelsig (Duneside) is still set inside Westridge.
 - [x] Adopt Claude-Code-Game-Studios rules and design-doc format (`.claude/rules/`, `design/gdd/`).
 - [ ] Run its playtest / balance / cut-and-polish routines on the survival layer once a person has played it.
 - [ ] Survival follow-ups: nicer bin/crate models, searchable cupboards indoors, missions that use items and skills.
@@ -210,3 +210,5 @@ The "rebuild the other suburbs" items above are dropped: only Westridge is built
 - [x] Houses with missing walls, road signs (STOP, slanted humps, street name slabs), HUD rework with mini map and R5 coin, map zoom, SAPS in uniform (men and women), Awe mybru greetings, pistol in the hand (2026-11-17).
 - [ ] Hit, kick and wave clips for Remy and the bodies; Mixamo sit, lean, talk and phone clips; confirm the street name slab look with someone from the Plain.
 - [x] Lentegeur: the map extended (Westridge, a link, Lentegeur) and Lentegeur built as the sixth, locked part (places, 24 families, people, 3 missions, 3 corners, police post). To check on a phone.
+- [x] Rocklands and the Town Centre moved onto the real suburbs (2026-12-08). To check on a phone: the walk or drive over Spine Road and along Wespoort Drive, the car parks, Melody Walk.
+- [ ] Next: Tafelsig (Duneside) onto the real Tafelsig the same way; parked-car density per lot to tune on a phone.

@@ -37,6 +37,7 @@ var _street_ctx := {}
 var _decor := {}
 var _schools := {}
 var _stalls := {}
+var _car_parks := {}
 
 
 func load_meta() -> bool:
@@ -266,7 +267,7 @@ func keeps_clear(ring: PackedVector2Array) -> bool:
 
 ## True when everything the builder needs for the chunk has been worked out (see prepare).
 func is_prepared(key: Vector2i) -> bool:
-	return _decor.has(key) and _schools.has(key) and _stalls.has(key) and _street_ctx.has(key)
+	return _decor.has(key) and _schools.has(key) and _stalls.has(key) and _street_ctx.has(key) and _car_parks.has(key)
 
 
 ## Works out (and caches) the chunk's yards, home details, street details, school fences and stalls.
@@ -275,6 +276,7 @@ func prepare(key: Vector2i) -> void:
 	home_decor(key)
 	school_fences(key)
 	stalls(key)
+	car_parks(key)
 
 
 ## Palisade pieces round the school grounds stored in a chunk (cached).
@@ -302,6 +304,26 @@ func stalls(key: Vector2i) -> Array:
 	return _stalls[key]
 
 
+## The bays, parked cars and lamps of the car parks and taxi ranks stored in a chunk: [RealCarParkDecor.plan] (cached).
+## A lot on a game place (a landmark, a meeting spot) keeps that place clear: its bays there stay empty.
+func car_parks(key: Vector2i) -> Array:
+	if not _car_parks.has(key):
+		var out: Array = []
+		var lots: Array = load_chunk(key).get("areas", []).filter(func(a): return str(a.get("k", "")) in ["parking", "rank"])
+		if not lots.is_empty():
+			var all := around(key, "outlines")
+			var strips := around(key, "road_strips")
+			var lanes := around(key, "door_lanes")
+			for a: Dictionary in lots:
+				var lot := RealCarParkDecor.plan(RealChunkBuilder._line(a.p), str(a.k), all, strips, lanes)
+				for b: Dictionary in lot.bays:
+					if str(b.car) != "" and not keeps_clear(RealCarParkDecor._car_box(b)):
+						b.car = ""
+				out.append(lot)
+		_car_parks[key] = out
+	return _car_parks[key]
+
+
 ## Everything people must walk round besides the buildings: fences, parked cars, wendy houses, tanks,
 ## school fences and street stalls.
 func obstacles(key: Vector2i) -> Array:
@@ -310,6 +332,8 @@ func obstacles(key: Vector2i) -> Array:
 		out.append(RealYards.obstacle(piece[0], piece[1]))
 	for s: Dictionary in stalls(key):
 		out.append(RealParkDecor.stall_box(s))
+	for lot: Dictionary in car_parks(key):
+		out.append_array(RealCarParkDecor.obstacles(lot))
 	for plan: Dictionary in yards(key).values():
 		var drive: Dictionary = plan.get("drive", {})
 		if drive.has("car"):
@@ -409,6 +433,15 @@ func region_at(pos: Vector3) -> String:
 	for r in regions:
 		if RealChunkBuilder.point_in_ring(p, r.boundary):
 			return str(r.id)
+	return ""
+
+
+## The suburb a position is in: its region's name ("Westridge", "Lentegeur", "Rocklands", "Town Centre", "Link" between them).
+func suburb_at(pos: Vector3) -> String:
+	var p := Vector2(pos.x, pos.z)
+	for r in regions:
+		if RealChunkBuilder.point_in_ring(p, r.boundary):
+			return str(r.name)
 	return ""
 
 

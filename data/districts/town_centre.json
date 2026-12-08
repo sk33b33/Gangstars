@@ -1,12 +1,12 @@
 {
  "id": "district_town_centre",
- "display_name": "Westridge Centre",
- "street_name": "Westridge Centre",
+ "display_name": "Town Centre",
+ "street_name": "the Town Centre",
  "bounds": [
-  -130,
-  -103,
-  104,
-  236
+  1329,
+  -445,
+  1945,
+  44
  ],
  "houses_file": "res://data/houses/town_centre_houses.json",
  "residents_file": "res://data/npcs/town_centre_residents.json",
@@ -16,56 +16,48 @@
  },
  "landmarks": [
   {
-   "type": "mall",
-   "position": [
-    -45.83,
-    76.23
-   ],
-   "yaw": 21.91
-  },
-  {
    "type": "market",
    "position": [
-    40.8,
-    78.3
+    1665.5,
+    -235.0
    ],
-   "yaw": 0.0
+   "yaw": -68.1
   },
   {
    "type": "taxi_rank",
    "position": [
-    -3.97,
-    66.3
+    1580.0,
+    -383.5
    ],
-   "yaw": 21.91
+   "yaw": -64.1
   },
   {
    "type": "container_shop",
    "position": [
-    -14.32,
-    90.69
+    1640.68,
+    -259.31
    ],
    "sign": "sign_spaza",
    "color": "#8e44ad",
-   "yaw": -157.8
+   "yaw": -65.9
   },
   {
    "type": "mosque",
    "position": [
-    63.53,
-    64.66
+    1718.53,
+    -310.34
    ],
-   "yaw": -158.2
+   "yaw": 134.5
   }
  ],
  "pois": [
   {
    "id": "tc_mall",
-   "name": "the Promenade",
+   "name": "Melody Walk",
    "kind": "shop",
    "position": [
-    -96.59,
-    106.97
+    1656.34,
+    -201.11
    ],
    "radius": 2.0,
    "map_label": "mall"
@@ -75,8 +67,8 @@
    "name": "the market",
    "kind": "shop",
    "position": [
-    40.8,
-    78.3
+    1665.5,
+    -235.0
    ],
    "radius": 2.0,
    "map_label": "market"
@@ -86,8 +78,8 @@
    "name": "the big taxi rank",
    "kind": "bus_stop",
    "position": [
-    -3.26,
-    68.06
+    1580.71,
+    -381.74
    ],
    "radius": 1.2,
    "map_label": "rank"
@@ -97,8 +89,8 @@
    "name": "Promenade Spaza",
    "kind": "shop",
    "position": [
-    -15.31,
-    88.28
+    1639.69,
+    -261.72
    ],
    "radius": 1.0,
    "map_label": "spaza"
@@ -108,8 +100,8 @@
    "name": "the Promenade square",
    "kind": "square",
    "position": [
-    -40.45,
-    99.62
+    1634.55,
+    -260.38
    ],
    "radius": 2.0,
    "map_label": "square"
@@ -119,8 +111,8 @@
    "name": "the mosque",
    "kind": "gathering",
    "position": [
-    60.93,
-    58.16
+    1715.93,
+    -316.84
    ],
    "radius": 2.5,
    "map_label": "mosque"
@@ -129,20 +121,20 @@
  "patrol_routes": {
   "tc_loop": [
    [
-    -183.7,
-    60.5
+    1511.3,
+    -305.9
    ],
    [
-    -26.9,
-    -1.7
+    1513.0,
+    -301.9
    ],
    [
-    1.2,
-    21.3
+    1525.6,
+    -272.3
    ],
    [
-    33.8,
-    120.3
+    1567.2,
+    -181.7
    ]
   ]
  },
@@ -150,7 +142,7 @@
  "kickabouts": [],
  "streets": [],
  "anchor": [
-  -60,
-  60
+  1620.0,
+  -300.0
  ]
 }

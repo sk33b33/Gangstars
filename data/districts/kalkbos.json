@@ -7,10 +7,10 @@
  "display_name": "Rocklands",
  "street_name": "Rocklands",
  "bounds": [
-  30,
-  916,
-  329,
-  1109
+  611,
+  1356,
+  990,
+  1652
  ],
  "houses_file": "res://data/houses/kalkbos_houses.json",
  "residents_file": "res://data/npcs/kalkbos_residents.json",
@@ -18,77 +18,77 @@
   {
    "type": "container_shop",
    "position": [
-    206.14,
-    1013.6
+    801.14,
+    1483.6
    ],
    "sign": "sign_fish",
    "color": "#3d6e8f",
-   "yaw": 43.42
+   "yaw": -40.2
   },
   {
    "type": "church_hall",
    "position": [
-    192.15,
-    1021.28
+    779.65,
+    1493.78
    ],
-   "yaw": 43.17
+   "yaw": -40.0
   },
   {
    "type": "quarry_face",
    "position": [
-    226.8,
-    956.3
+    716.8,
+    1441.3
    ],
    "size": [
     34,
     28
    ],
-   "yaw": 0.0
+   "yaw": -40.2
   },
   {
    "type": "lookout",
    "position": [
-    151.36,
-    1007.86
+    743.86,
+    1487.86
    ],
-   "yaw": -40.1
+   "yaw": -40.2
   },
   {
    "type": "courtyard",
    "position": [
-    150.0,
-    979.1
+    750.0,
+    1436.6
    ],
-   "yaw": 0.0
+   "yaw": -158.5
   },
   {
    "type": "bus_stop",
    "position": [
-    128.32,
-    988.87
+    728.32,
+    1463.87
    ],
-   "yaw": -40.1
+   "yaw": -40.0
   },
   {
    "type": "kickabout",
    "position": [
-    144.3,
-    961.7
+    744.3,
+    1424.2
    ],
    "size": [
     9,
     9
    ],
-   "yaw": 0.0
+   "yaw": -158.5
   },
   {
    "type": "police_post",
    "id": "saps_kalk",
    "position": [
-    253.2,
-    969.37
+    863.2,
+    1411.87
    ],
-   "yaw": 43.3
+   "yaw": 139.1
   }
  ],
  "pois": [
@@ -97,8 +97,8 @@
    "name": "Vis en Tjips",
    "kind": "shop",
    "position": [
-    207.92,
-    1015.49
+    802.92,
+    1485.49
    ],
    "radius": 1.0,
    "map_label": "fish"
@@ -108,8 +108,8 @@
    "name": "Rocklands Hall",
    "kind": "gathering",
    "position": [
-    196.6,
-    1026.02
+    784.1,
+    1498.52
    ],
    "radius": 1.6,
    "map_label": "hall"
@@ -119,8 +119,8 @@
    "name": "the quarry lookout",
    "kind": "park",
    "position": [
-    150.71,
-    1008.63
+    743.21,
+    1488.63
    ],
    "radius": 2.5,
    "map_label": "lookout"
@@ -130,8 +130,8 @@
    "name": "the Rocklands bus stop",
    "kind": "transit",
    "position": [
-    127.1,
-    990.33
+    727.1,
+    1465.33
    ],
    "radius": 1.0,
    "map_label": "bus"
@@ -141,8 +141,8 @@
    "name": "the village square",
    "kind": "gathering",
    "position": [
-    150.0,
-    979.1
+    750.0,
+    1436.6
    ],
    "radius": 2.5,
    "map_label": "square"
@@ -152,8 +152,8 @@
    "name": "the kick-about lot",
    "kind": "park",
    "position": [
-    144.3,
-    961.7
+    744.3,
+    1424.2
    ],
    "radius": 3.0,
    "map_label": "lot"
@@ -162,54 +162,54 @@
  "patrol_routes": {
   "kalk_loop": [
    [
-    126.2,
-    847.3
+    748.0,
+    1308.6
    ],
    [
-    313.2,
-    955.5
+    904.1,
+    1436.5
    ],
    [
-    232.6,
-    1007.4
+    881.4,
+    1417.9
    ],
    [
-    271.1,
-    1035.5
+    925.9,
+    1483.3
    ],
    [
-    187.6,
-    1049.7
+    769.9,
+    1540.7
    ],
    [
-    150.2,
-    1093.4
+    737.2,
+    1569.2
    ]
   ],
   "saps_kalk_beat": [
    [
-    126.2,
-    847.3
+    748.0,
+    1308.6
    ],
    [
-    313.2,
-    955.5
+    904.1,
+    1436.5
    ],
    [
-    232.6,
-    1007.4
+    881.4,
+    1417.9
    ],
    [
-    271.1,
-    1035.5
+    925.9,
+    1483.3
    ],
    [
-    187.6,
-    1049.7
+    769.9,
+    1540.7
    ],
    [
-    150.2,
-    1093.4
+    737.2,
+    1569.2
    ]
   ]
  },
@@ -218,8 +218,8 @@
   {
    "poi": "kalk_kickabout",
    "center": [
-    144.3,
-    961.7
+    744.3,
+    1424.2
    ],
    "half": [
     4.0,
@@ -229,7 +229,7 @@
  ],
  "streets": [],
  "anchor": [
-  180,
-  980
+  780.0,
+  1450.0
  ]
 }

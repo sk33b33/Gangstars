@@ -3,14 +3,14 @@
  "houses": [
   {
    "id": "kalk_h01",
-   "number": 18,
-   "street": "Bering",
+   "number": 13,
+   "street": "Wellesley Street",
    "district_id": "district_west",
    "display_name": "Willemse family",
    "kit": "cottage",
    "position": [
-    124.33,
-    1019.58
+    711.42,
+    1520.75
    ],
    "facing": "north",
    "plot_size": [
@@ -35,18 +35,18 @@
     "tree": false,
     "gate": false
    },
-   "real_id": "h_0_5_28"
+   "real_id": "h_3_7_47"
   },
   {
    "id": "kalk_h02",
-   "number": 13,
-   "street": "Park Avenue",
+   "number": 19,
+   "street": "Wellesley Street",
    "district_id": "district_west",
    "display_name": "Esau family",
    "kit": "cottage",
    "position": [
-    169.05,
-    1008.58
+    730.3,
+    1535.7
    ],
    "facing": "north",
    "plot_size": [
@@ -71,18 +71,18 @@
     "tree": true,
     "gate": true
    },
-   "real_id": "h_0_5_45"
+   "real_id": "h_3_7_64"
   },
   {
    "id": "kalk_h03",
-   "number": 120,
-   "street": "Park Avenue",
+   "number": 23,
+   "street": "Wellesley Street",
    "district_id": "district_west",
    "display_name": "September family",
    "kit": "cottage",
    "position": [
-    151.72,
-    1050.67
+    747.92,
+    1554.15
    ],
    "facing": "north",
    "plot_size": [
@@ -107,18 +107,18 @@
     "tree": false,
     "gate": false
    },
-   "real_id": "h_0_5_97"
+   "real_id": "h_3_7_52"
   },
   {
    "id": "kalk_h04",
-   "number": 13,
-   "street": "Capricorn Road",
+   "number": 8,
+   "street": "Handley Page",
    "district_id": "district_west",
    "display_name": "Plaatjies family",
    "kit": "cottage",
    "position": [
-    235.25,
-    981.85
+    880.65,
+    1398.4
    ],
    "facing": "north",
    "plot_size": [
@@ -143,18 +143,18 @@
     "tree": true,
     "gate": false
    },
-   "real_id": "h_1_4_26"
+   "real_id": "h_4_6_43"
   },
   {
    "id": "kalk_h05",
-   "number": 4,
-   "street": "Capricorn Road",
+   "number": 25,
+   "street": "Wellesley Street",
    "district_id": "district_west",
    "display_name": "Bailey family",
    "kit": "cottage",
    "position": [
-    223.45,
-    1027.65
+    760.14,
+    1572.03
    ],
    "facing": "north",
    "plot_size": [
@@ -179,18 +179,18 @@
     "tree": false,
     "gate": false
    },
-   "real_id": "h_1_5_11"
+   "real_id": "h_3_7_45"
   },
   {
    "id": "kalk_h06",
-   "number": 8,
-   "street": "Capricorn Road",
+   "number": 6,
+   "street": "Handley Page",
    "district_id": "district_west",
    "display_name": "Kleinsmidt family",
    "kit": "cottage",
    "position": [
-    238.0,
-    1013.85
+    921.35,
+    1437.7
    ],
    "facing": "north",
    "plot_size": [
@@ -215,18 +215,18 @@
     "tree": true,
     "gate": false
    },
-   "real_id": "h_1_5_8"
+   "real_id": "h_4_7_37"
   },
   {
    "id": "kalk_h07",
-   "number": 118,
+   "number": 144,
    "street": "Park Avenue",
    "district_id": "district_west",
    "display_name": "Empty house",
    "kit": "cottage",
    "position": [
-    115.97,
-    1010.98
+    668.12,
+    1481.9
    ],
    "facing": "north",
    "plot_size": [
@@ -249,18 +249,18 @@
     "tree": false,
     "gate": false
    },
-   "real_id": "h_0_5_99"
+   "real_id": "h_3_7_56"
   },
   {
    "id": "kalk_h08",
-   "number": 22,
-   "street": "Bering",
+   "number": 12,
+   "street": "Grumman Close",
    "district_id": "district_west",
    "display_name": "Hendricks family",
    "kit": "cottage",
    "position": [
-    104.92,
-    1004.05
+    650.6,
+    1471.95
    ],
    "facing": "north",
    "plot_size": [
@@ -285,18 +285,18 @@
     "tree": false,
     "gate": false
    },
-   "real_id": "h_0_5_24"
+   "real_id": "h_3_7_44"
   },
   {
    "id": "kalk_h09",
-   "number": 124,
-   "street": "Park Avenue",
+   "number": 27,
+   "street": "Wellesley Street",
    "district_id": "district_west",
    "display_name": "Ontong family",
    "kit": "cottage",
    "position": [
-    174.15,
-    1059.45
+    746.93,
+    1584.15
    ],
    "facing": "north",
    "plot_size": [
@@ -321,18 +321,18 @@
     "tree": false,
     "gate": true
    },
-   "real_id": "h_0_5_46"
+   "real_id": "h_3_7_63"
   },
   {
    "id": "kalk_h10",
-   "number": 16,
-   "street": "Capricorn Road",
+   "number": 33,
+   "street": "Ventura Street",
    "district_id": "district_west",
    "display_name": "Plaatjies family",
    "kit": "cottage",
    "position": [
-    262.44,
-    996.69
+    913.4,
+    1419.15
    ],
    "facing": "north",
    "plot_size": [
@@ -357,18 +357,18 @@
     "tree": true,
     "gate": true
    },
-   "real_id": "h_1_4_20"
+   "real_id": "h_4_7_38"
   },
   {
    "id": "kalk_h11",
-   "number": 11,
-   "street": "Aegean",
+   "number": 14,
+   "street": "Wellesley Street",
    "district_id": "district_west",
    "display_name": "Rossouw family",
    "kit": "double_semi",
    "position": [
-    165.22,
-    1064.5
+    720.02,
+    1574.7
    ],
    "facing": "south",
    "plot_size": [
@@ -393,18 +393,18 @@
     "tree": false,
     "gate": true
    },
-   "real_id": "h_0_5_19"
+   "real_id": "h_3_7_68"
   },
   {
    "id": "kalk_h12",
-   "number": 4,
-   "street": "Libra Close",
+   "number": 2,
+   "street": "Handley Page",
    "district_id": "district_west",
    "display_name": "Bailey family",
    "kit": "single_gable",
    "position": [
-    247.67,
-    1036.22
+    941.65,
+    1478.67
    ],
    "facing": "south",
    "plot_size": [
@@ -429,18 +429,18 @@
     "tree": false,
     "gate": true
    },
-   "real_id": "h_1_5_34"
+   "real_id": "h_4_7_35"
   },
   {
    "id": "kalk_h13",
-   "number": 1,
-   "street": "Libra Close",
+   "number": 2,
+   "street": "Maryland Street",
    "district_id": "district_west",
    "display_name": "Domingo family",
    "kit": "single_gable",
    "position": [
-    260.77,
-    1017.2
+    935.13,
+    1459.47
    ],
    "facing": "south",
    "plot_size": [
@@ -465,18 +465,18 @@
     "tree": false,
     "gate": false
    },
-   "real_id": "h_1_5_66"
+   "real_id": "h_4_7_25"
   },
   {
    "id": "kalk_h14",
-   "number": 13,
-   "street": "Aegean",
+   "number": 8,
+   "street": "Wellesley Street",
    "district_id": "district_west",
    "display_name": "Kleinsmidt family",
    "kit": "cottage",
    "position": [
-    171.03,
-    1069.35
+    699.83,
+    1553.13
    ],
    "facing": "south",
    "plot_size": [
@@ -501,18 +501,18 @@
     "tree": false,
     "gate": false
    },
-   "real_id": "h_0_5_42"
+   "real_id": "h_3_7_25"
   },
   {
    "id": "kalk_h15",
-   "number": 18,
-   "street": "Capricorn Road",
+   "number": 2,
+   "street": "Ventura Street",
    "district_id": "district_west",
    "display_name": "Hendricks family",
    "kit": "double_semi",
    "position": [
-    273.6,
-    981.25
+    871.25,
+    1386.08
    ],
    "facing": "south",
    "plot_size": [
@@ -537,18 +537,18 @@
     "tree": false,
     "gate": false
    },
-   "real_id": "h_1_4_42"
+   "real_id": "h_4_6_63"
   },
   {
    "id": "kalk_h16",
-   "number": 3,
-   "street": "Libra Close",
+   "number": 4,
+   "street": "Maryland Street",
    "district_id": "district_west",
    "display_name": "Esau family",
    "kit": "single_gable",
    "position": [
-    277.15,
-    1006.55
+    952.39,
+    1455.31
    ],
    "facing": "south",
    "plot_size": [
@@ -573,18 +573,18 @@
     "tree": false,
     "gate": false
    },
-   "real_id": "h_1_5_68"
+   "real_id": "h_4_7_18"
   },
   {
    "id": "kalk_h17",
-   "number": 16,
-   "street": "Libra Close",
+   "number": 3,
+   "street": "Wipiti Close",
    "district_id": "district_west",
    "display_name": "September family",
    "kit": "single_gable",
    "position": [
-    244.3,
-    1059.5
+    886.07,
+    1613.6
    ],
    "facing": "south",
    "plot_size": [
@@ -609,18 +609,18 @@
     "tree": false,
     "gate": false
    },
-   "real_id": "h_1_5_105"
+   "real_id": "h_4_8_110"
   },
   {
    "id": "kalk_h18",
-   "number": 14,
-   "street": "Libra Close",
+   "number": 1,
+   "street": "Wipiti Close",
    "district_id": "district_west",
    "display_name": "Plaatjies family",
    "kit": "cottage",
    "position": [
-    239.95,
-    1066.17
+    868.6,
+    1621.4
    ],
    "facing": "south",
    "plot_size": [
@@ -647,18 +647,18 @@
     "tree": true,
     "gate": true
    },
-   "real_id": "h_1_5_3"
+   "real_id": "h_4_8_47"
   },
   {
    "id": "kalk_h19",
-   "number": 22,
-   "street": "Capricorn Road",
+   "number": 29,
+   "street": "Ventura Street",
    "district_id": "district_west",
    "display_name": "Mentoor family",
    "kit": "row_house",
    "position": [
-    286.7,
-    974.95
+    934.4,
+    1417.83
    ],
    "facing": "west",
    "plot_size": [
@@ -683,18 +683,18 @@
     "tree": false,
     "gate": true
    },
-   "real_id": "h_1_4_10"
+   "real_id": "h_4_7_22"
   },
   {
    "id": "kalk_h20",
-   "number": 18,
-   "street": "Balearic",
+   "number": 140,
+   "street": "Park Avenue",
    "district_id": "district_west",
    "display_name": "Ma Lena's smokkie",
    "kit": "row_house",
    "position": [
-    72.6,
-    971.3
+    641.65,
+    1458.17
    ],
    "facing": "west",
    "plot_size": [
@@ -719,18 +719,18 @@
     "tree": true,
     "gate": false
    },
-   "real_id": "h_0_4_50"
+   "real_id": "h_3_7_1"
   },
   {
    "id": "kalk_h21",
-   "number": 9,
-   "street": "Libra Close",
+   "number": 18,
+   "street": "Maryland Street",
    "district_id": "district_west",
    "display_name": "Cloete family",
    "kit": "row_house",
    "position": [
-    288.72,
-    1003.02
+    959.88,
+    1476.03
    ],
    "facing": "west",
    "plot_size": [
@@ -755,18 +755,18 @@
     "tree": false,
     "gate": true
    },
-   "real_id": "h_1_5_73"
+   "real_id": "h_4_7_13"
   },
   {
    "id": "kalk_h22",
-   "number": 14,
-   "street": "Balearic",
+   "number": 6,
+   "street": "Grumman Close",
    "district_id": "district_west",
    "display_name": "January family",
    "kit": "row_house",
    "position": [
-    69.73,
-    1002.13
+    646.35,
+    1503.22
    ],
    "facing": "west",
    "plot_size": [
@@ -791,7 +791,7 @@
     "tree": false,
     "gate": true
    },
-   "real_id": "h_0_5_51"
+   "real_id": "h_3_7_58"
   }
  ]
 }

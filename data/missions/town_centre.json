@@ -12,15 +12,15 @@
           "district_town_centre"
         ]
       },
-      "intro": "Uncle Faried: \"New face at the market! Before you do business here, learn the place: walk through the Promenade, see the big rank, and come back to me.\"",
-      "description": "Get to know Westridge Centre.",
+      "intro": "Uncle Faried: \"New face at the market! Before you do business here, learn the place: walk through Melody Walk, see the big rank, and come back to me.\"",
+      "description": "Get to know the Town Centre.",
       "objectives": [
         {
           "id": "mall",
           "type": "visit",
           "target": "tc_mall",
           "radius": 4,
-          "text": "Walk through the Promenade"
+          "text": "Walk through Melody Walk"
         },
         {
           "id": "rank",

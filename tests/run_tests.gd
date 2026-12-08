@@ -85,6 +85,7 @@ func _run() -> void:
 	_test_real_homes_units()
 	_test_real_world_units()
 	_test_lentegeur_units()
+	_test_real_suburbs_units()
 	await _test_real_world_streaming()
 	_test_survival_units()
 	_test_touch_layout_units()
@@ -760,8 +761,8 @@ func _test_phase5_units() -> void:
 	# Mitchells Plain: three built suburbs, the rest listed as future turf that can't be unlocked yet.
 	var future := dm.planned()
 	_check(dm.display_name("starter") == "Westridge" and dm.display_name("district_east") == "Harvester" and dm.display_name("district_west") == "Rocklands"
-		and dm.display_name("district_town_centre") == "Westridge Centre" and dm.display_name("district_tafelsig") == "Duneside",
-		"the parts of Westridge are Westridge, Harvester, Rocklands, Westridge Centre and Duneside")
+		and dm.display_name("district_town_centre") == "Town Centre" and dm.display_name("district_tafelsig") == "Duneside",
+		"the game's parts are Westridge, Harvester, Rocklands, the Town Centre and Duneside")
 	_check(future.is_empty(), "nothing outside Westridge is planned")
 	_check(dm.neighbours().size() >= 2, "at least two neighbouring districts (%d)" % dm.neighbours().size())
 	_check(dm.is_unlocked("starter") and not dm.is_unlocked("district_east") and not dm.is_unlocked("district_west"),
@@ -2728,7 +2729,7 @@ func _test_lentegeur_units() -> void:
 	print("== Lentegeur")
 	var data := RealDistrictData.new()
 	_check(data.load_meta(), "the map loads with its regions")
-	_check(data.regions.size() == 4 and data.regions.map(func(r): return r.id) == ["westridge", "link", "lentegeur", "lentegeur_east"], "the map has Westridge, the link and the two parts of Lentegeur (%s)" % [data.regions.map(func(r): return r.id)])
+	_check(data.regions.map(func(r): return r.id).slice(0, 4) == ["westridge", "link", "lentegeur", "lentegeur_east"], "the map has Westridge, the link and the two parts of Lentegeur first, in that order (%s)" % [data.regions.map(func(r): return r.id)])
 	_check(data.region_at(Vector3(0, 0, 0)) == "westridge" and data.region_at(Vector3(650, 0, -1950)) == "lentegeur" and data.region_at(Vector3(600, 0, -1000)) == "link" and data.region_at(Vector3(5000, 0, 0)) == "" and data.region_at(Vector3(1500, 0, -2100)) == "lentegeur_east",
 		"a position says which part of the map it is in")
 	_check(data.has_chunk(Vector2i(3, -10)) and data.has_chunk(Vector2i(8, -11)) and data.chunk_keys.size() >= 240 and int(data.counts.get("buildings", 0)) > 12000, "the data reaches Lentegeur (%d pieces, %d buildings)" % [data.chunk_keys.size(), int(data.counts.get("buildings", 0))])
@@ -2769,6 +2770,90 @@ func _test_lentegeur_units() -> void:
 	_check(targets_ok and chain_ok, "Lentegeur's three missions are a chain and send you to places that exist")
 	var corners: Array = DataFiles.load_json("res://data/factions/corners.json").corners.filter(func(c): return str(c.id).begins_with("corner_lent_"))
 	_check(corners.size() == 3 and corners.all(func(c): return pois.has(str(c.anchor))), "Lentegeur has three turf corners on its own places")
+
+
+## Rocklands and the Town Centre on their real ground (design/gdd/real_world.md "Real suburbs"): the map's new regions, the
+## districts moved onto them, the car parks, the malls and the street name blocks on bent streets.
+func _test_real_suburbs_units() -> void:
+	print("== Rocklands and the Town Centre")
+	var data := RealDistrictData.new()
+	_check(data.load_meta(), "the map loads")
+	var ids: Array = data.regions.map(func(r): return r.id)
+	_check(ids.has("rocklands") and ids.has("town_centre") and ids.has("town_link"), "the map has Rocklands, the Town Centre and the strip that joins it to Westridge (%s)" % [ids])
+	_check(data.suburb_at(Vector3(780, 0, 1450)) == "Rocklands" and data.suburb_at(Vector3(1600, 0, -300)) == "Town Centre" and data.suburb_at(Vector3(0, 0, 0)) == "Westridge"
+		and data.suburb_at(Vector3(800, 0, -330)) == "Link" and data.suburb_at(Vector3(1500, 0, -2100)) == "Lentegeur" and data.suburb_at(Vector3(5000, 0, 0)) == "",
+		"a position says which suburb it is in (the two parts of Lentegeur are one suburb)")
+	var mall := data.landmark("Melody Walk Shopping Centre")
+	var promenade := data.landmark("Liberty Promenade Shopping Centre")
+	_check(not mall.is_empty() and mall.kind == "mall" and not promenade.is_empty() and data.suburb_at(Vector3(1756, 0, -147)) == "Town Centre",
+		"the real shopping centres are on the map: Melody Walk in the Town Centre, and the Promenade")
+	var rank := data.landmark("Mitchells Plain Taxi Rank")
+	_check(not rank.is_empty() and rank.kind == "rank", "the big taxi rank is on the map as a rank")
+	_check(RealLandmarks.style_of({"k": "mall"}) == "mall" and RealLandmarks.style_of({"k": "shop_block"}) == "shop", "a shopping centre is built as a mall, a small shop block as a shop")
+	# Car parks: bays inside the lot, clear of buildings and roads, a few cars, the cars are obstacles.
+	var lot := PackedVector2Array([Vector2(0, 0), Vector2(60, 0), Vector2(60, 40), Vector2(0, 40)])
+	var plan := RealCarParkDecor.plan(lot, "parking", [], [], [])
+	var cars: Array = plan.bays.filter(func(b): return str(b.car) != "")
+	var inside: bool = plan.bays.all(func(b): return Array(RealYards.obstacle_box(b.at, b.dir, Vector2(float(b.d) * 0.5, float(b.w) * 0.5))).all(func(q): return RealChunkBuilder.point_in_ring(q, lot)))
+	_check(plan.bays.size() >= 40 and inside and cars.size() >= 2 and cars.size() <= RealCarParkDecor.MAX_CARS and RealCarParkDecor.obstacles(plan).size() == cars.size() and not plan.lamps.is_empty(),
+		"a 60 x 40 m car park gets rows of bays inside it (%d), a few parked cars (%d, at most %d) that people walk round, and lamp posts" % [plan.bays.size(), cars.size(), RealCarParkDecor.MAX_CARS])
+	var shop := PackedVector2Array([Vector2(20, 10), Vector2(40, 10), Vector2(40, 30), Vector2(20, 30)])
+	var around_shop := RealCarParkDecor.plan(lot, "parking", [shop], [], [])
+	_check(around_shop.bays.all(func(b): return not RealChunkBuilder.point_in_ring(b.at, shop)) and around_shop.bays.size() < plan.bays.size(), "no bay is painted under a building")
+	var taxis := RealCarParkDecor.plan(lot, "rank", [], [], [])
+	_check(taxis.bays.all(func(b): return str(b.car) == "" or str(b.car) == "taxi") and taxis.bays.any(func(b): return str(b.car) == "taxi"), "at a taxi rank the parked vehicles are minibus taxis")
+	var real_lots := 0
+	for key: Vector2i in data.chunk_keys:
+		for l: Dictionary in data.car_parks(key):
+			real_lots += 1 if not (l.bays as Array).is_empty() else 0
+	_check(real_lots >= 30, "the real car parks get their bays (%d lots)" % real_lots)
+	# Street name blocks on bent streets (seen failing before the fix: 1636 of 1666 corners had a block).
+	var corners := 0
+	var placed := 0
+	for key: Vector2i in data.chunk_keys:
+		var near_roads: Array = []
+		for dx in [-1, 0, 1]:
+			for dz in [-1, 0, 1]:
+				near_roads.append_array(data.load_chunk(key + Vector2i(dx, dz)).get("roads", []))
+		var done := {}
+		for rd: Dictionary in data.load_chunk(key).get("roads", []):
+			var rl := RealChunkBuilder._line(rd.p)
+			if rl.size() < 2 or not str(rd.c) in ["street", "collector", "main"]:
+				continue
+			for en: Vector2 in [rl[0], rl[rl.size() - 1]]:
+				var nk := RealStreetDecor.node_key(en)
+				if done.has(nk) or Vector2i(floori(en.x / 200.0), floori(en.y / 200.0)) != key:
+					continue
+				done[nk] = true
+				var pr := RealStreetDecor._slab_pair(data.street_context(key).nodes.get(nk, []))
+				for k in (2 if not pr.is_empty() else 0):
+					corners += 1
+					var fr := RealStreetDecor.block_frame(en, pr[k], pr[1 - k], near_roads)
+					placed += 1 if fr.clear and RealStreetDecor.block_clear(fr.back_at, fr.toward, fr.u, near_roads) else 0
+	_check(corners > 1500 and placed >= 1640, "street name blocks follow bent streets: %d of %d junction corners have one, none on a road" % [placed, corners])
+	# The districts on their real ground.
+	var catalog: Dictionary = DataFiles.load_json("res://data/districts/districts.json")
+	for spec: Array in [["district_west", "Rocklands", 22], ["district_town_centre", "Town Centre", 10]]:
+		var entry := {}
+		for d in catalog.districts:
+			if str(d.id) == spec[0]:
+				entry = d
+		var area: Dictionary = DataFiles.load_json(str(entry.data))
+		var a := DataFiles.to_vec2(entry.anchor)
+		var places_in := (area.pois as Array).all(func(p): var q := DataFiles.to_vec2(p.position); return data.suburb_at(Vector3(q.x, 0, q.y)) == spec[1])
+		var reg := HouseRegistry.load_file(str(area.houses_file))
+		var real := {}
+		var homes_in := true
+		var fronts := true
+		for id in reg.order:
+			var h := reg.get_house(id)
+			real[h.real_id] = true
+			homes_in = homes_in and data.suburb_at(Vector3(h.position.x, 0, h.position.y)) == spec[1]
+			fronts = fronts and not data.house_front(h.real_id).is_empty()
+		_check(str(entry.display_name) == spec[1] and data.suburb_at(Vector3(a.x, 0, a.y)) == spec[1] and places_in,
+			"%s's heart and its %d places are in the real %s" % [spec[1], (area.pois as Array).size(), spec[1]])
+		_check(reg.errors.is_empty() and reg.order.size() == spec[2] and real.size() == spec[2] and homes_in and fronts,
+			"%s's %d families each live in their own real house there, with a front door" % [spec[1], spec[2]])
 
 
 func _test_touch_layout_units() -> void:
@@ -3091,6 +3176,8 @@ func _test_real_world_units() -> void:
 			for dz in range(-1, 2):
 				near_segs.append_array(road_segs.get(key + Vector2i(dx, dz), []))
 		for bld in data.load_chunk(key).get("buildings", []):
+			if str(bld.get("k", "")) == "roof":   # a canopy on columns (the Town Centre's rank roofs) may stand over a lane
+				continue
 			for c in bld.p:
 				var pt := Vector2(c[0], c[1])
 				for s in near_segs:

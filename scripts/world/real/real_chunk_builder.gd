@@ -118,6 +118,7 @@ static func build(key: Vector2i, chunk: Dictionary, stats: Dictionary = {}, near
 		RealParkDecor.draw_areas(chunk.get("areas", []), ctx.strips, rings, surfaces, materials, props)
 	RealParkDecor.draw_school_fence(ctx.get("schools", []), surfaces, materials, collision)
 	RealParkDecor.draw_stalls(ctx.get("stalls", []), root, surfaces, materials, props, collision)
+	RealCarParkDecor.draw(ctx.get("car_parks", []), root, surfaces, materials, collision)
 	for k in surfaces:
 		var st: SurfaceTool = surfaces[k]
 		var mesh_instance := MeshInstance3D.new()
@@ -392,8 +393,10 @@ static func _area(a: Dictionary, surfaces: Dictionary, materials: Dictionary) ->
 		return
 	var kind := str(a.k)
 	var st: SurfaceTool
-	if kind == "parking" or kind == "retail":   # car parks and the shopping centre's grounds are tarmac
+	if kind in ["parking", "retail", "rank"]:   # car parks, taxi ranks and the shopping centres' grounds are tarmac
 		st = _tool("area_tarmac", surfaces, materials, PixelMaterials.surface("road_asphalt", Vector2(4, 4), Color("#d8d6d2")))
+	elif kind == "market":   # a market square is paved
+		st = _tool("area_market", surfaces, materials, PixelMaterials.surface("sidewalk", Vector2(1.5, 1.5), Color("#d9cfba")))
 	elif kind == "school":   # school grounds are bare, trodden sand
 		st = _tool("verge", surfaces, materials, PixelMaterials.surface("verge", Vector2(2, 2)))
 	else:
@@ -424,7 +427,7 @@ static func _building(b: Dictionary, surfaces: Dictionary, materials: Dictionary
 	var area := absf(_signed_area(ring))
 	var rect := min_rect(ring)
 	if public:
-		RealLandmarks.build(b, ring, centre, area, rect, seed_value, near_roads, surfaces, materials, collision)
+		RealLandmarks.build(b, ring, centre, area, rect, seed_value, near_roads, surfaces, materials, collision, root)
 	else:
 		_house(ring, centre, h, area, rect, seed_value, surfaces, materials, collision, known_front if known_front is Dictionary else {})
 	var home: Variant = null
