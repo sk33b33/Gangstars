@@ -444,6 +444,7 @@ func _setup_audio() -> void:
 	audio.weather = district.weather
 	audio.listener_node = player
 	district.real.scenery.audio = audio
+	district.real_trains.audio = audio
 	district.weather.follow = player
 	district.weather.changed.connect(func(k: String):
 		if k == "rain":

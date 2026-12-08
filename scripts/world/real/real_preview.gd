@@ -3,7 +3,7 @@ extends Node
 ## Open from the pause menu ("Real Westridge preview") or run scenes/real/real_westridge.tscn.
 ## Desktop builds the whole suburb; a touchscreen loads only what is near you.
 ##   -- --hour=<h> --wait=<s before the shot, so people and cars get going>
-##   -- --shot=<png> --shot-delay=<s> --cam=x,y,z,tx,ty,tz --at=x,z --radius=<m> --touch --top-down
+##   -- --shot=<png> --shot-delay=<s> --cam=x,y,z,tx,ty,tz --at=x,z --radius=<m> --touch --top-down --train
 ## Design: design/gdd/real_world.md.
 
 const PLAYER_SCENE := "res://scenes/characters/player.tscn"
@@ -67,6 +67,16 @@ func _ready() -> void:
 		people.max_residents = 18
 		people.homes_per_chunk = 3
 		traffic.max_cars = 6
+	if _args.has("train"):   # --train: a train a few hundred metres off, already running (the shot is taken a little later)
+		var trains := RealTrains.new()
+		add_child(trains)
+		trains.setup(data.rails, player)
+		trains.spawn_now()
+		for i in 200:   # run it up to the player
+			var head: Vector2 = (trains.trains[0].node as Node3D).get_meta("head")
+			if head.distance_to(Vector2(player.global_position.x, player.global_position.z)) < 45.0 or not trains.advance(trains.trains[0], 0.25):
+				break
+		trains.enabled = false   # it stands where it stopped, for the screenshot
 	player.interacted.connect(func(text: String):
 		_message = text
 		_message_time = 5.0)

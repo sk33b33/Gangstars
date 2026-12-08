@@ -30,7 +30,14 @@ static var zones: Array = []
 
 ## The data of rails.json as typed values. {tuning, bridges: [site], foot: [site]}.
 static func parse(raw: Dictionary) -> Dictionary:
-	var out := {"tuning": raw.get("tuning", {}), "bridges": [], "foot": []}
+	var out := {"tuning": raw.get("tuning", {}), "bridges": [], "foot": [], "lines": [], "stations": PackedVector2Array()}
+	for l in raw.get("lines", []):   # whole tracks for the trains (RealTrains)
+		var pl := PackedVector2Array()
+		for p in l:
+			pl.append(Vector2(float(p[0]), float(p[1])))
+		out.lines.append(pl)
+	for st in raw.get("stations", []):
+		out.stations.append(Vector2(float(st[0]), float(st[1])))
 	for b: Dictionary in raw.get("bridges", []):
 		var deck: Dictionary = b.deck
 		var cut: Dictionary = b.cut

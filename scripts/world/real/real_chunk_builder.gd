@@ -127,7 +127,7 @@ static func build(key: Vector2i, chunk: Dictionary, stats: Dictionary = {}, near
 			mesh_instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		root.add_child(mesh_instance)
 	for prop: String in props:
-		var m := StreetLampMesh.mesh() if prop == "street_lamp" else PropLibrary.mesh(prop)
+		var m: Mesh = _prop_mesh(prop)
 		if m == null:
 			continue
 		props[prop] = (props[prop] as Array).filter(func(t: Transform3D): return not RealBridges.hanging(Vector2(t.origin.x, t.origin.z)))
@@ -170,6 +170,14 @@ static func build(key: Vector2i, chunk: Dictionary, stats: Dictionary = {}, near
 	stats["roads"] = chunk.get("roads", []).size()
 	stats["surfaces"] = surfaces.size()
 	return root
+
+
+## The mesh of a prop name: the street light, the power poles and their wires, or the shared prop library's.
+static func _prop_mesh(prop: String) -> Mesh:
+	if prop == "street_lamp":
+		return StreetLampMesh.mesh()
+	var m: Mesh = PowerPoleMesh.for_prop(prop)
+	return m if m != null else PropLibrary.mesh(prop)
 
 
 static func _tool(k: String, surfaces: Dictionary, materials: Dictionary, material: Material) -> SurfaceTool:

@@ -21,7 +21,8 @@ when you come back.
 
 ## 3. Detailed rules
 
-- Only the car the player drives is checked (traffic and parked cars do not break scenery).
+- The car the player drives is checked fully (smash or thud). Street traffic cars are checked too (`check_traffic`): they break whatever they
+  touch, at any speed (they crawl, so there is no thud) and lose a little speed. Parked cars do not move, so they break nothing.
 - Items are MultiMesh instances in each map piece, not physics bodies: no extra collision cost. The check runs in
   the physics step, only while the player drives, against items in the 3 x 3 grid cells (8 m) round the car.
 - An item touches the car when its circle (the item's radius at its position) overlaps the car's rectangle
@@ -93,3 +94,14 @@ sets the fall animation); `car` half sizes (1.8 to 3.0 long, 0.8 to 1.2 wide); `
 | In play: a slow car bounces | "a car at 14 km/h bounces off a tree..." |
 | In play: a lamp goes dark | "a car at 50 km/h knocks down a street light..." |
 | Broken stays broken after a rebuild | "after its map piece is unloaded and built again the broken tree is still gone..." |
+
+## Addendum: power poles and wires, traffic
+
+- Wooden power poles are MultiMesh props (`power_pole`, or `power_pole_poster_<x>` for the ones with a poster stapled on),
+  from `power_pole_mesh.gd`. Each span of wire between two poles is an instance of `wire_span` (a unit-long mesh scaled to the
+  span) and a sneaker hanging from a wire is `wire_sneaker`. Both are `passive` in `scenery.json`: nothing hits them.
+- Smashing a pole hides every wire span that starts or ends within 0.5 m of it (`WIRE_TOUCH`) and the sneaker on those spans,
+  so no wire is left in the air. The poles' ids are saved as for any item; a rebuilt piece severs the wires again.
+- A pole breaks at 45 km/h or more (the strongest item), slows the car to 0.45 of its speed and dents it by 1.8.
+- Checks: "every knock-down item has a size...", "a map piece has N power poles and M wire spans...", "a traffic car that is
+  stopped touches nothing...".

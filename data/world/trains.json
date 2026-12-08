@@ -1,0 +1,17 @@
+{
+  "speed": [14.0, 20.0],
+  "cars": [4, 7],
+  "car_length": 19.5,
+  "car_gap": 0.9,
+  "gap_seconds": [40.0, 100.0],
+  "first_after": 8.0,
+  "spawn_range": [250.0, 450.0],
+  "keep_range": 600.0,
+  "max_line_distance": 380.0,
+  "max_trains": 2,
+  "horn_range": 160.0,
+  "station_slow_speed": 6.0,
+  "station_range": 70.0,
+  "station_off_line": 35.0,
+  "rumble_range": 300.0
+}

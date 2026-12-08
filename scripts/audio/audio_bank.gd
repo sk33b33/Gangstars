@@ -40,6 +40,9 @@ static func get_stream(stream_name: String) -> AudioStreamWAV:
 		"bell": s = _bell()
 		"hooter": s = _hooter()
 		"crash": s = _crash()
+		"train_horn": s = _train_horn()
+		"station_chime": s = _station_chime()
+		"train_rumble": s = _train_rumble()
 		_: push_warning("AudioBank: unknown sound " + stream_name)
 	_cache[stream_name] = s
 	return s
@@ -47,7 +50,7 @@ static func get_stream(stream_name: String) -> AudioStreamWAV:
 
 static func names() -> PackedStringArray:
 	return ["horn", "door", "whistle", "alarm", "jingle", "click", "bird", "engine", "wind", "rain", "crickets", "bark", "gunshot", "siren", "ring",
-		"bell", "hooter", "crash", "mumble0", "mumble1", "mumble2", "mumble3"]   # music_* are long: built on first play
+		"bell", "hooter", "crash", "train_horn", "station_chime", "train_rumble", "mumble0", "mumble1", "mumble2", "mumble3"]   # music_* are long: built on first play
 
 
 static func _wav(samples: PackedFloat32Array, loop := false) -> AudioStreamWAV:
@@ -147,6 +150,55 @@ static func _horn() -> AudioStreamWAV:
 		var v := tanh(sin(TAU * 405.0 * t) * 3.0) + tanh(sin(TAU * 508.0 * t) * 3.0)
 		out[i] = v * 0.22 * _env(t, 0.55, 0.02, 0.06)
 	return _wav(out)
+
+
+## A train horn: a deep two-tone blast that swells and fades.
+static func _train_horn() -> AudioStreamWAV:
+	var n := int(RATE * 1.7)
+	var out := PackedFloat32Array()
+	out.resize(n)
+	for i in n:
+		var t := float(i) / RATE
+		var v := tanh(sin(TAU * 311.0 * t) * 2.5) + tanh(sin(TAU * 370.0 * t) * 2.5) * 0.9 + sin(TAU * 155.0 * t) * 0.4
+		out[i] = v * 0.2 * _env(t, 1.7, 0.12, 0.5)
+	return _wav(out)
+
+
+## The station's arrival chime: three bell notes stepping down.
+static func _station_chime() -> AudioStreamWAV:
+	var n := int(RATE * 2.2)
+	var out := PackedFloat32Array()
+	out.resize(n)
+	var notes := [659.3, 523.3, 392.0]
+	for k in notes.size():
+		var t0 := 0.45 * k
+		for i in int(RATE * 1.6):
+			var j := int(t0 * RATE) + i
+			if j >= n:
+				break
+			var t := float(i) / RATE
+			out[j] += (sin(TAU * notes[k] * t) + 0.3 * sin(TAU * notes[k] * 2.0 * t)) * 0.22 * exp(-t * 3.2) * minf(1.0, t / 0.005)
+	return _wav(out)
+
+
+## Wheels on the rail joints: a low rumble with a clack every 0.22 s. Loops.
+static func _train_rumble() -> AudioStreamWAV:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 33
+	var period := 0.22
+	var n := int(RATE * period * 12.0)
+	var fade := int(RATE * 0.25)
+	var raw := PackedFloat32Array()
+	raw.resize(n + fade)
+	var brown := 0.0
+	for i in n + fade:
+		brown = brown * 0.992 + rng.randf_range(-1, 1) * 0.06
+		raw[i] = brown * 1.1
+	var out := _crossfade_loop(raw, fade)   # the rumble wraps smoothly; the clacks below repeat exactly every `period`
+	for i in out.size():
+		var ph := fmod(float(i) / RATE, period)
+		out[i] += (rng.randf_range(-1, 1) * 0.35 + sin(TAU * 90.0 * ph) * 0.3) * exp(-ph * 55.0)
+	return _wav(out, true)
 
 
 ## Something breaking: a low thump and a burst of cracking and rattling noise.

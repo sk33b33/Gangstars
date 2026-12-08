@@ -1,5 +1,11 @@
 # Changelog
 
+## Trains, power poles, traffic hits and more footbridges
+- **Trains** run on the real lines: a train of 4-7 silver carriages comes along the nearest track, dips through the cuttings, slows through stations, blows its horn as it nears you and chimes at each station, with a rumble of wheels (`design/gdd/trains.md`).
+- **Traffic cars** now break trees, lamps, bins and the rest when they run into them.
+- **Power poles** are knock-down: a pole goes down at speed (45 km/h or more) and takes its wires and any hanging sneaker with it.
+- **Footbridges**: the search now also tries straight across the rails and slides up to 60 m, so Mandalay has its footbridge (6 now). The three road bridges outside the map outline (Mew Way, Stock Road, New Eisleben Road) are not built: their roads are not in the game.
+
 ## Railways, bridges and knock-down scenery
 - **The real railway:** `tools/osm/rails.py` reads the OpenStreetMap tiles and writes `data/world/westridge/rails.json`: 126 pieces of track, 8 station platforms, 7 road bridges over the tracks (Wespoort Drive, Morgenster Road, Highlands Drive, Spine Road, Swartklip Road, the Cape Flats Freeway twice) and 5 footbridges. Ballast, sleepers and two steel rails are drawn on the ground (street surfaces cover them at crossings); platforms are low slabs with a yellow edge. Scrub, animals and street props keep off the railway (`open_ground.py` reads it).
 - **Road bridges without lifting any road:** the streets stay flat, so the rails run in a cutting that dips 5.2 m under a concrete deck (parapets on both edges). The ground has a real hole over each cutting (`RealGround`: boxes for whole squares, convex pieces round a hole), the cutting has walls, a floor and its own track, and a palisade fence runs round the top except where the deck crosses. Walkers' navigation leaves the cutting out and keeps the deck. Lamps and props that would hang in the air over a cutting are not built.

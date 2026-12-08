@@ -93,7 +93,7 @@ static func build(roads: Array, ctx: Dictionary, surfaces: Dictionary, materials
 			_median(line, width, str(r.get("n", "")), ctx.get("oneways", []), surfaces, materials)
 		var poles: Array = []
 		if cls == "street" or cls == "collector":
-			poles = _power_line(line, width, pave, lamps, rng, surfaces, materials)
+			poles = _power_line(line, width, pave, lamps, rng, props)
 		_wear(cls, line, width, pave, length, rng, surfaces, materials)
 		if pave >= FURNITURE_MIN_PAVE:
 			street_furniture(cls, line, width, length, lamps, poles, rng, props)
@@ -615,9 +615,10 @@ static func _gap_across(at: Vector2, right: Vector2, line: PackedVector2Array, w
 	return {"gap": best - width * 0.5 - float(mate.w) * 0.5 - RealChunkBuilder.KERB_WIDTH * 2.0, "mate": mate}
 
 
-## Wooden power poles at the back of the verge on one side, with three sagging wires between them.
-## Returns the poles' positions.
-static func _power_line(line: PackedVector2Array, width: float, pave: float, lamps: PackedVector3Array, rng: RandomNumberGenerator, surfaces: Dictionary, materials: Dictionary) -> Array:
+## Wooden power poles at the back of the verge on one side, with three sagging wires between them. Each pole, each span of
+## wire and each hanging sneaker is a MultiMesh instance (PowerPoleMesh), so a car can knock a pole down and take its wires
+## with it (RealScenery). Returns the poles' positions.
+static func _power_line(line: PackedVector2Array, width: float, pave: float, lamps: PackedVector3Array, rng: RandomNumberGenerator, props: Dictionary) -> Array:
 	var length := RealChunkBuilder._length(line)
 	if length < 25.0:
 		return []
@@ -636,27 +637,16 @@ static func _power_line(line: PackedVector2Array, width: float, pave: float, lam
 		if clear:
 			poles.append([p, here[1]])
 		dist += POLE_SPACING
-	var wood := _flat("pole_wood", WOOD, surfaces, materials)
-	var wire := _flat("wire", WIRE, surfaces, materials)
 	for pole: Array in poles:
-		RealLandmarks._prism(wood, pole[0], 0.13, 6, 0.0, POLE_HEIGHT, true)
-		RealLandmarks._obox(wood, pole[0], pole[1], Vector2(0.8, 0.06), POLE_HEIGHT - 0.5, POLE_HEIGHT - 0.38)
-	pole_posters(poles, rng, surfaces, materials)
+		add_prop(props, PowerPoleMesh.prop_name(pole_poster(rng)), pole[0], atan2(pole[1].x, pole[1].y))
 	for i in poles.size() - 1:
 		var a: Vector2 = poles[i][0]
 		var b: Vector2 = poles[i + 1][0]
-		var da: Vector2 = poles[i][1]
-		var db: Vector2 = poles[i + 1][1]
-		for k: float in [-0.65, 0.0, 0.65]:
-			var top := POLE_HEIGHT - 0.38 + (0.25 if k == 0.0 else 0.0)
-			_wire(wire, Vector3(a.x + da.x * k, top, a.y + da.y * k), Vector3(b.x + db.x * k, top, b.y + db.y * k))
+		var span := b - a
+		var yaw := atan2(span.x, span.y)
+		props.get_or_add(PowerPoleMesh.SPAN, []).append(Transform3D(Basis(Vector3.UP, yaw) * Basis.from_scale(Vector3(1.0, 1.0, span.length())), Vector3(a.x, 0.0, a.y)))
 		if rng.randi() % SNEAKER_ONE_IN == 0:
-			var mid := (a + b) * 0.5
-			var y := POLE_HEIGHT - 0.38 + 0.25 - WIRE_SAG - 0.35
-			var shoe := _flat("sneaker", "#ececec", surfaces, materials)
-			RealLandmarks._obox(shoe, mid + da * 0.12, da.orthogonal(), Vector2(0.14, 0.05), y, y + 0.1)
-			RealLandmarks._obox(shoe, mid - da * 0.12, da.orthogonal(), Vector2(0.14, 0.05), y - 0.05, y + 0.05)
-			RealLandmarks._obox(wire, mid, da, Vector2(0.15, 0.01), y + 0.1, y + 0.35)
+			add_prop(props, PowerPoleMesh.SNEAKER, (a + b) * 0.5, yaw)
 	return poles
 
 
@@ -666,19 +656,11 @@ const POSTER_PERCENT := 34
 const POSTER_SIZE := Vector2(0.26, 0.32)
 
 
-static func pole_posters(poles: Array, rng: RandomNumberGenerator, surfaces: Dictionary, materials: Dictionary) -> int:
-	var count := 0
-	for pole: Array in poles:
-		if rng.randi() % 100 >= POSTER_PERCENT:
-			continue
-		var tex: String = POSTERS[rng.randi() % POSTERS.size()]
-		var tool := RealChunkBuilder._tool("panel_" + tex, surfaces, materials, PixelMaterials.panel(tex))
-		var d: Vector2 = pole[1]
-		var y0 := 1.5 + rng.randf() * 0.5
-		for s: float in [1.0, -1.0]:
-			face_quad(tool, pole[0], d * s, POSTER_SIZE.x, y0, y0 + POSTER_SIZE.y, 0.15)
-		count += 1
-	return count
+## The poster for the next pole ("" for none).
+static func pole_poster(rng: RandomNumberGenerator) -> String:
+	if rng.randi() % 100 >= POSTER_PERCENT:
+		return ""
+	return POSTERS[rng.randi() % POSTERS.size()]
 
 
 ## A wire from a to b hanging WIRE_SAG at the middle: four straight pieces, each a thin cross of two strips.

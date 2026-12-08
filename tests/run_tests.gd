@@ -30,6 +30,7 @@ func _run() -> void:
 	if _args.has("rails-only"):   # --rails-only: just the railway and bridge checks (quick while working on them)
 		_test_rails_units()
 		_test_scenery_units()
+		_test_trains_units()
 		print("\n%d passed, %d failed" % [_passed, _failed.size()])
 		for f in _failed:
 			print("  failed: ", f)
@@ -40,6 +41,7 @@ func _run() -> void:
 		_test_fauna_flora_units()
 		_test_rails_units()
 		_test_scenery_units()
+		_test_trains_units()
 		await _test_real_world_streaming()
 		await _test_real_people_and_traffic()
 		print("\n%d passed, %d failed" % [_passed, _failed.size()])
@@ -100,6 +102,7 @@ func _run() -> void:
 	_test_fauna_flora_units()
 	_test_rails_units()
 	_test_scenery_units()
+	_test_trains_units()
 	await _test_real_world_streaming()
 	_test_survival_units()
 	_test_touch_layout_units()
@@ -3552,7 +3555,7 @@ func _test_real_world_units() -> void:
 	var dbuild_ms := (Time.get_ticks_usec() - td) / 1000.0
 	var dparts: Array = dnode.get_children().map(func(c): return str(c.name))
 	_check(dbuild_ms < 400.0, "building a piece with all its details is quick enough to do while you walk (budget 400 ms, took %.0f)" % dbuild_ms)
-	_check(dparts.has("Mesh_pole_wood") and dparts.has("Mesh_wire") and dparts.has("Mesh_decal_drain_grate") and dparts.has("Mesh_decal_manhole")
+	_check(dparts.any(func(n): return n.begins_with("Props_power_pole")) and dparts.has("Props_wire_span") and dparts.has("Mesh_decal_drain_grate") and dparts.has("Mesh_decal_manhole")
 		and dparts.any(func(n): return n.begins_with("Props_washing_line")) and dparts.any(func(n): return n.begins_with("Props_aloe")),
 		"the Excelsior Street piece has power poles and wires, drains, manholes, washing lines and aloes (%s)" % [dparts.filter(func(n): return n.begins_with("Props_"))])
 	var yard_props := dparts.filter(func(n): return n.begins_with("Props_"))
@@ -3618,13 +3621,13 @@ func _test_real_world_units() -> void:
 	var wind_set: float = (PropLibrary._cloth_mats.values()[0] as ShaderMaterial).get_shader_parameter("wind")
 	PropLibrary.set_wind(0.0)
 	_check(cloth_surfaces >= 3 and is_equal_approx(wind_set, 0.8), "the washing on the line sways in the wind (%d cloth materials on the swaying shader, wind passed on: %.1f)" % [cloth_surfaces, wind_set])
-	var pole_surfaces := {}
 	var pole_rng := RandomNumberGenerator.new()
 	pole_rng.seed = 21
-	var fake_poles: Array = []
+	var posters := 0
 	for pi in 60:
-		fake_poles.append([Vector2(pi * 38.0, 0), Vector2.RIGHT])
-	var posters := RealStreetDecor.pole_posters(fake_poles, pole_rng, pole_surfaces, {})
+		if RealStreetDecor.pole_poster(pole_rng) != "":
+			posters += 1
+	var pole_surfaces := {"panel_poster_x": null}
 	var tag_surfaces := {}
 	for ti in 80:
 		var wall := PackedVector2Array([Vector2(ti * 13.7, 0), Vector2(ti * 13.7 + 9.0, 0), Vector2(ti * 13.7 + 9.0, 7.0), Vector2(ti * 13.7, 7.0)])
@@ -3812,14 +3815,106 @@ func _test_rails_units() -> void:
 	_check(inside_cut == 0 and on_deck > 0, "the baked navigation has nothing in the %s cutting (%d points) and still crosses its deck (%d points)" % [s0.name, inside_cut, on_deck])
 
 
+func _test_trains_units() -> void:
+	print("== trains (design/gdd/trains.md)")
+	var line := PackedVector2Array([Vector2(0, 0), Vector2(100, 0), Vector2(100, 50)])
+	var lens := TrainPlan.lengths(line)
+	var a := TrainPlan.at(line, lens, 125.0)
+	var n := TrainPlan.nearest(line, lens, Vector2(60, 7))
+	_check(is_equal_approx(lens[2], 150.0) and (a[0] as Vector2).is_equal_approx(Vector2(100, 25)) and (a[1] as Vector2).is_equal_approx(Vector2(0, 1))
+		and absf(float(n[0]) - 60.0) < 0.01 and absf(float(n[1]) - 7.0) < 0.01 and (TrainPlan.at(line, lens, 999.0)[0] as Vector2).is_equal_approx(Vector2(100, 50)),
+		"a track knows where 125 m along it is and which way it runs there, how far along a point is and how far from it, and clamps past its end (%s, %s)" % [a, n])
+	var data := RealDistrictData.new()
+	data.load_meta()
+	var rails: Dictionary = data.rails
+	var tl: Array = rails.lines
+	_check(tl.size() >= 4 and rails.stations.size() >= 6 and tl.all(func(l): return (l as PackedVector2Array).size() >= 2),
+		"the map has whole tracks for trains (%d lines) and stations (%d)" % [tl.size(), rails.stations.size()])
+	var site: Dictionary = rails.bridges[0]
+	var tun: Dictionary = rails.tuning
+	var under := TrainPlan.depth(rails.bridges, site.cc, tun)
+	var away := TrainPlan.depth(rails.bridges, site.cc + site.cu * (site.chl + 30.0), tun)
+	var ramp_mid := TrainPlan.depth(rails.bridges, site.cc + site.cu * (site.flat + 22.0), tun)
+	_check(absf(under - float(tun.depth)) < 0.01 and away == 0.0 and ramp_mid > 2.5 and ramp_mid < 3.2,
+		"a train is %.1f m down in the middle of a cutting, level with the street outside it and half way down the ramp (%.1f m) in between" % [under, ramp_mid])
+	var all_lens: Array = tl.map(func(l): return TrainPlan.lengths(l))
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 5
+	var on_line: Vector2 = TrainPlan.at(tl[0], all_lens[0], 2500.0)[0] + Vector2(8, 8)
+	var pick := TrainPlan.pick(tl, all_lens, on_line, rng)
+	var start_gap := absf(float(pick.s) - float(TrainPlan.nearest(tl[pick.line], all_lens[pick.line], on_line)[0])) if not pick.is_empty() else -1.0
+	var tt := TrainPlan.table()
+	_check(not pick.is_empty() and start_gap >= float(tt.spawn_range[0]) - 1.0 and start_gap <= float(tt.spawn_range[1]) + 1.0 and TrainPlan.pick(tl, all_lens, Vector2(9e5, 9e5), rng).is_empty(),
+		"a new train starts %.0f m from a player standing by the track (%.0f-%.0f allowed) and none starts when no track is near" % [start_gap, float(tt.spawn_range[0]), float(tt.spawn_range[1])])
+	var st: Vector2 = rails.stations[0]
+	var si := 0
+	var sd := INF
+	for i in tl.size():
+		var d := float(TrainPlan.nearest(tl[i], all_lens[i], st)[1])
+		if d < sd:
+			sd = d
+			si = i
+	var at_station := TrainPlan.target_speed(18.0, rails.stations, tl[si], all_lens[si], st)
+	var out_of_town := TrainPlan.target_speed(18.0, rails.stations, tl[si], all_lens[si], st + Vector2(600, 600))
+	_check(sd < float(tt.station_off_line) and at_station == float(tt.station_slow_speed) and out_of_town == 18.0,
+		"a train slows to %.0f m/s through a station (%.1f m from its track) and runs at its own speed elsewhere" % [at_station, sd])
+	# a whole train on the real track
+	var player := Node3D.new()
+	get_root().add_child(player)
+	var trains := RealTrains.new()
+	get_root().add_child(trains)
+	trains.setup(rails, player)
+	player.position = Vector3(on_line.x, 0.0, on_line.y)
+	var horns := []
+	var chimes := []
+	trains.horn_blown.connect(func(at): horns.append(at))
+	trains.chime_rang.connect(func(at): chimes.append(at))
+	var spawned := trains.spawn_now()
+	var train: Dictionary = trains.trains[0] if trains.trains.size() > 0 else {}
+	var cars_n: int = (train.cars as Array).size() if not train.is_empty() else 0
+	var worst := 0.0
+	var alive := true
+	var ticks := 0
+	var depth_seen := 0.0
+	while alive and ticks < 600 and horns.is_empty():
+		alive = trains.advance(train, 0.5)
+		ticks += 1
+		if alive:
+			var head: Vector2 = (train.node as Node3D).get_meta("head")
+			worst = maxf(worst, float(TrainPlan.nearest(tl[train.line], all_lens[train.line], head)[1]))
+			for car: Node3D in train.cars:
+				depth_seen = maxf(depth_seen, -car.position.y)
+	_check(spawned and cars_n >= 4 and cars_n <= 7 and worst < 0.5 and not horns.is_empty() and float(train.speed) > 5.0,
+		"a train of %d carriages stays on its track (%.2f m off at worst) while it runs, and blows its horn as it nears the player (%d horn, after %.0f s)" % [cars_n, worst, horns.size(), ticks * 0.5])
+	var lead: Node3D = train.cars[0]
+	var tail: Node3D = train.cars[cars_n - 1]
+	_check(lead.position.distance_to(tail.position) > (cars_n - 1) * float(tt.car_length) * 0.8 and absf(lead.position.y) < 6.0,
+		"the carriages follow each other along the track (%.0f m from lead to last)" % lead.position.distance_to(tail.position))
+	player.position = Vector3(1.0e5, 0.0, 1.0e5)
+	_check(not trains.advance(train, 0.5), "a train far from the player is taken off")
+	trains.clear()
+	_check(trains.trains.is_empty(), "clearing removes every train")
+	trains.queue_free()
+	player.queue_free()
+	var s_horn := AudioBank.get_stream("train_horn")
+	var s_chime := AudioBank.get_stream("station_chime")
+	var s_rumble := AudioBank.get_stream("train_rumble")
+	_check(s_horn.data.size() > 20000 and s_chime.data.size() > 20000 and s_rumble.loop_mode == AudioStreamWAV.LOOP_FORWARD and AudioBank.names().has("train_horn")
+		and AudioDirector.CAPTIONS.has("station_chime"),
+		"the train horn, the station chime and the wheel rumble (a loop) are sounds, and the horn and chime have captions")
+
+
 func _test_scenery_units() -> void:
 	print("== destructible scenery (design/gdd/destructible_scenery.md)")
 	var t := RealScenery.table()
 	var ok: bool = t.props.size() >= 25
 	for prop: String in t.props:
 		var sp: Dictionary = t.props[prop]
+		if bool(sp.get("passive", false)):   # wires: nothing hits them, they just follow their pole
+			ok = ok and PowerPoleMesh.for_prop(prop) != null
+			continue
 		ok = ok and sp.has_all(["kind", "radius", "smash_kmh", "slow", "dent"]) and float(sp.radius) > 0.0 and float(sp.slow) > 0.0 and float(sp.slow) < 1.0
-		ok = ok and (prop == "street_lamp" or PropLibrary.mesh(prop) != null)
+		ok = ok and (prop == "street_lamp" or PowerPoleMesh.for_prop(prop) != null or PropLibrary.mesh(prop) != null)
 	_check(ok, "every knock-down item has a size, a smash speed, a slow-down under 1 and a dent, and a mesh to draw")
 	# worked example: a car 4.2 x 1.9 m facing +x at the origin
 	var f := Vector2(1, 0)
@@ -3857,6 +3952,58 @@ func _test_scenery_units() -> void:
 	_check(lamps != null and lamps.multimesh.instance_count == listed and listed > 3 and idx_ok and stats.scenery.size() > listed,
 		"a map piece draws its %d street lights as one MultiMesh and lists them and its trees with their instance numbers (%d items)" % [listed, stats.scenery.size()])
 	node.free()
+	# power poles and their wires are instances too: knocking a pole down takes the wire spans strung from it
+	key = Vector2i(-12, -14)
+	stats = {}
+	node = RealChunkBuilder.build(key, data.load_chunk(key), stats, data.around(key, "road_lines"), data.story, data.around(key, "outlines"), data.yards(key), data.home_fronts(key), {"street": data.street_context(key), "strips": data.around(key, "road_strips")})
+	var sc2 := RealScenery.new()
+	sc2.register_chunk(key, node, stats.scenery)
+	var poles: Array = stats.scenery.filter(func(r): return RealScenery._is_power_pole(r.prop))
+	var spans: Array = stats.scenery.filter(func(r): return r.prop == PowerPoleMesh.SPAN)
+	var victim: Dictionary = {}
+	for r: Dictionary in poles:
+		var touching := spans.filter(func(sp): return Vector2(sp.xf.origin.x, sp.xf.origin.z).distance_to(r.at) < 0.1 or Vector2(sp.xf.origin.x + sp.xf.basis.z.x, sp.xf.origin.z + sp.xf.basis.z.z).distance_to(r.at) < 0.1)
+		if touching.size() == 2:   # a pole in the middle of a line
+			victim = r
+			break
+	var cut_on_hit := 0
+	var cut_on_rebuild := 0
+	if not victim.is_empty():
+		sc2.load_ids([RealScenery.item_id(victim.prop, victim.at)])
+		cut_on_hit = sc2.wires_cut
+		sc2.register_chunk(key, node, stats.scenery)   # the piece rebuilt: the same pole stays down and so do its wires
+		cut_on_rebuild = sc2.wires_cut - cut_on_hit
+	_check(poles.size() >= 4 and spans.size() >= 3 and cut_on_hit == 2 and cut_on_rebuild == 2,
+		"a map piece has %d power poles and %d wire spans as instances; a fallen pole in a line takes both its spans with it (%d), also when the piece is rebuilt (%d)" % [poles.size(), spans.size(), cut_on_hit, cut_on_rebuild])
+	sc2.free()
+	node.free()
+	# the street traffic breaks scenery too
+	var ts := RealScenery.new()
+	get_root().add_child(ts)
+	var tnode := Node3D.new()
+	var tmm := MultiMeshInstance3D.new()
+	tmm.name = "Props_bollard"
+	tmm.multimesh = MultiMesh.new()
+	tmm.multimesh.transform_format = MultiMesh.TRANSFORM_3D
+	tmm.multimesh.instance_count = 1
+	tnode.add_child(tmm)
+	var bxf := Transform3D(Basis(), Vector3(100.0, 0.0, 100.0))
+	ts.register_chunk(Vector2i(9, 9), tnode, [{"prop": "bollard", "idx": 0, "at": Vector2(100.0, 100.0), "xf": bxf}])
+	var tcar := RealCar.new()
+	tcar.body = Node3D.new()
+	tcar.add_child(tcar.body)
+	tcar.position = Vector3(100.0, 0.0, 98.5)   # nose to the bollard, facing +z
+	get_root().add_child(tcar)   # nose to the bollard, facing +z
+	tcar.rotation.y = 0.0
+	tcar.speed = 0.0
+	var idle := ts.check_traffic(tcar)
+	tcar.speed = 3.0
+	var hit := ts.check_traffic(tcar)
+	_check(idle == 0 and hit == 1 and ts.is_destroyed("bollard@1000,1000") and ts.smashes == 1 and tcar.speed < 3.0,
+		"a traffic car that is stopped touches nothing; a moving one breaks a bollard in its way and slows (%d, %d)" % [idle, hit])
+	tcar.queue_free()
+	ts.queue_free()
+	tnode.free()
 
 
 func _test_fauna_flora_units() -> void:

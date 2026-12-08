@@ -80,6 +80,7 @@ var player: Node3D:
 var real: RealWorld
 var real_people: RealPopulation
 var real_traffic: RealTraffic
+var real_trains: RealTrains
 ## The birds, hens, cats and horses of the whole map (design/gdd/fauna_flora.md).
 var fauna: RealFauna
 
@@ -348,6 +349,11 @@ func _await_real_navigation() -> void:
 	real_traffic.name = "RealTraffic"
 	add_child(real_traffic)
 	real_traffic.setup(real, player if player else self, real_people)
+	real.scenery.traffic = real_traffic
+	real_trains = RealTrains.new()
+	real_trains.name = "RealTrains"
+	add_child(real_trains)
+	real_trains.setup(real.data.rails, player if player else self)
 	if is_phone():
 		real_traffic.max_cars = PHONE_CARS
 	if use_lod:

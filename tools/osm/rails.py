@@ -20,7 +20,7 @@ import sys
 import xml.etree.ElementTree as ET
 
 from shapely.geometry import LineString, Point, Polygon
-from shapely.ops import unary_union
+from shapely.ops import linemerge, unary_union
 from shapely.strtree import STRtree
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -226,7 +226,13 @@ def main(osm_dir, world):
         p0, p1 = near.interpolate(max(0.0, d0 - 2.0)), near.interpolate(d0 + 2.0)
         rd = unit(p1.x - p0.x, p1.y - p0.y)   # the line's direction here: a footbridge that cannot stand where the way is may slide along it
         placed = None
-        for shift in (0.0, 6.0, -6.0, 12.0, -12.0, 20.0, -20.0, 30.0, -30.0):
+        # the way's own axis first, then straight across the rails; slide along the line up to 60 m to find room for the stairs
+        shifts = [0.0] + [sg * m for m in (6.0, 12.0, 20.0, 30.0, 40.0, 50.0, 60.0) for sg in (1.0, -1.0)]
+        for axis_kind, shift in [(k, sh) for sh in shifts for k in ("way", "across")]:
+            if axis_kind == "across":
+                u = unit(-rd[1], rd[0])
+            else:
+                u = unit(b_[0] - a_[0], b_[1] - a_[1])
             mid = (mid0[0] + rd[0] * shift, mid0[1] + rd[1] * shift)
             axis = LineString([(mid[0] - u[0] * 80, mid[1] - u[1] * 80), (mid[0] + u[0] * 80, mid[1] + u[1] * 80)])
             hit = axis.intersection(rail_all)
@@ -242,7 +248,7 @@ def main(osm_dir, world):
                 placed = (mid, lo, hi)
                 break
         if placed is None:
-            print("  footbridge near (%.0f, %.0f) dropped: no clear place for its stairs within 30 m" % mid0)
+            print("  footbridge near (%.0f, %.0f) dropped: no clear place for its stairs within 60 m" % mid0)
             continue
         mid, lo, hi = placed
         c = (mid[0] + u[0] * (lo + hi) / 2, mid[1] + u[1] * (lo + hi) / 2)
@@ -254,15 +260,22 @@ def main(osm_dir, world):
     grade = rail_all.difference(unary_union(holes)) if holes else rail_all
     out = {
         "tuning": {"depth": DEPTH, "ramp": RAMP, "way_up": WAY_UP, "foot_height": FOOT_HEIGHT},
-        "tracks": [], "platforms": [], "bridges": sites, "foot": foot,
+        "tracks": [], "platforms": [], "bridges": sites, "foot": foot, "lines": [], "stations": [],
     }
+    # the whole of each track, cuttings included, for the trains that run on them (tracks above are cut into pieces at the bridges)
+    merged = linemerge(rails)
+    for g in (merged.geoms if hasattr(merged, "geoms") else [merged]):
+        if g.geom_type == "LineString" and g.length >= 200:
+            out["lines"].append([[round(x, 1), round(z, 1)] for x, z in g.simplify(0.6).coords])
     for g in (grade.geoms if hasattr(grade, "geoms") else [grade]):
         if g.geom_type == "LineString" and g.length > 1:
             out["tracks"].append([[round(x, 1), round(z, 1)] for x, z in g.coords])
     for g in platforms:
+        out["stations"].append([round(g.centroid.x, 1), round(g.centroid.y, 1)])
         ring = g.simplify(0.3).exterior.coords
         out["platforms"].append([[round(x, 1), round(z, 1)] for x, z in list(ring)[:-1]])
     json.dump(out, open(os.path.join(world, "rails.json"), "w"), separators=(",", ":"))
+    print("rails: %d train lines, %d platforms (stations)" % (len(out["lines"]), len(out["stations"])))
     print("rails: %d track pieces, %d platforms, %d road bridges, %d footbridges" % (len(out["tracks"]), len(out["platforms"]), len(sites), len(foot)))
     for s in sites:
         print("  %s deck %.0fx%.0f cut %.0fx%.0f tracks %d at %s" % (s["id"], s["deck"]["hl"] * 2, s["deck"]["hw"] * 2, s["cut"]["hl"] * 2, s["cut"]["hw"] * 2, len(s["tracks"]), s["deck"]["c"]))

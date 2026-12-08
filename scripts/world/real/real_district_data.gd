@@ -39,7 +39,7 @@ var _schools := {}
 var _stalls := {}
 var _car_parks := {}
 ## The railway (rails.json, tools/osm/rails.py): {tuning, bridges: [site], foot: [site]} from RealBridges.parse.
-var rails := {"tuning": {}, "bridges": [], "foot": []}
+var rails := {"tuning": {}, "bridges": [], "foot": [], "lines": [], "stations": PackedVector2Array()}
 var _rail_pieces := {}      # chunk key -> Array of PackedVector2Array: the track on the ground there
 var _rail_platforms := {}   # chunk key -> Array of PackedVector2Array
 
