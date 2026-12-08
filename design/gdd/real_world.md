@@ -154,7 +154,8 @@ Wespoort Drive, cut through Westridge Gardens. Someone who lives there recognise
   places offset then cleared (off buildings, roads, car parks, fields, parks), real counterparts used where they exist (rank, market,
   Melody Walk), families on the nearest free real houses with a front door and that house's address, close to the district's
   places (within 120 m of one; the Town Centre, with few homes, counts flats and homes on main roads, all within 290 m of every place)
-  so they finish trips. The links are baked for navigation ahead, so you can walk from one suburb to the next.
+  so they finish trips. Each part's navigation is joined to the starter's by the shortest chain of map pieces, so you can walk from
+  one suburb to the next.
 
 ### Car parks (`RealCarParkDecor`)
 - A lot (`parking`) or rank (`rank`): its smallest rectangle, rows of bays (2.6 x 5 m; 3 x 6.2 m at a rank) back to back with a 6.5 m

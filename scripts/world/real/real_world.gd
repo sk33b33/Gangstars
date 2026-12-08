@@ -173,6 +173,11 @@ func _scan_nav(pos: Vector3) -> void:
 					return
 
 
+## True for a chunk that gets navigation without the player near it (kept, or baked ahead).
+func has_nav_planned(key: Vector2i) -> bool:
+	return keep_nav.has(key) or _bake_ahead(key)
+
+
 ## True for a chunk that bake_all bakes ahead of time (in one of bake_regions, or anywhere when that is empty).
 func _bake_ahead(key: Vector2i) -> bool:
 	return bake_all and (bake_regions.is_empty() or bake_regions.has(data.region_at(data.chunk_centre(key))))

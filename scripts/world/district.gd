@@ -138,7 +138,7 @@ func _build_real_world() -> void:
 	add_child(real)
 	var phone := is_phone()
 	real.bake_all = not phone
-	real.bake_regions = PackedStringArray(["westridge", "link", "lentegeur", "town_link", "spine_link"])   # the rest of Lentegeur (no game places) gets navigation as you walk in
+	real.bake_regions = PackedStringArray(["westridge", "link", "lentegeur"])   # the rest of Lentegeur (no game places) gets navigation as you walk in
 	if phone:
 		real.load_radius = PHONE_LOAD_RADIUS
 		real.builds_per_frame = 1
@@ -194,12 +194,71 @@ func _build_real_world() -> void:
 			for cz in range(lo.y, hi.y + 1):
 				if data.has_chunk(Vector2i(cx, cz)):
 					real.keep_nav[Vector2i(cx, cz)] = true
+	_join_nav(data)
 	if phone:   # only round the player's own patch: the rest is baked when they walk there (RealWorld.scan)
 		var home := registry.get_house(GameSession.SAFEHOUSE_ID)
 		var centre := Vector3(home.position.x, 0.0, home.position.y)
 		for key: Vector2i in real.keep_nav.keys():
 			if data.chunk_centre(key).distance_to(centre) > PHONE_KEEP_RADIUS:
 				real.keep_nav.erase(key)
+
+
+## Navigation joins up: a part whose kept pieces are cut off from the starter's (a suburb across a
+## link strip that is not baked ahead) is joined by the shortest chain of map pieces between them.
+func _join_nav(data: RealDistrictData) -> void:
+	var net := _nav_component(data, _area_key(data, areas[0]))
+	for area in areas:
+		var start := _area_key(data, area)
+		if net.has(start) or not real.has_nav_planned(start):
+			continue
+		var came := {}   # breadth-first from this part's pieces to the nearest piece on the network
+		var queue: Array[Vector2i] = []
+		for key: Vector2i in _nav_component(data, start):
+			came[key] = key
+			queue.append(key)
+		var hit := Vector2i(1 << 20, 0)
+		while not queue.is_empty():
+			var key: Vector2i = queue.pop_front()
+			if net.has(key):
+				hit = key
+				break
+			for next: Vector2i in _chunk_neighbours(data, key):
+				if not came.has(next):
+					came[next] = key
+					queue.append(next)
+		if not came.has(hit):
+			push_warning("Navigation: %s cannot be joined to the starter's streets" % area.id)
+			continue
+		while came[hit] != hit:
+			real.keep_nav[hit] = true
+			hit = came[hit]
+		net = _nav_component(data, start)
+
+
+func _area_key(data: RealDistrictData, area: Dictionary) -> Vector2i:
+	var pois: Array = area.get("pois", [])
+	var at := DataFiles.to_vec2(pois[0].get("position")) if not pois.is_empty() else DataFiles.to_vec2(area.get("anchor", [0, 0]))
+	return data.chunk_at(Vector3(at.x, 0.0, at.y))
+
+
+func _chunk_neighbours(data: RealDistrictData, key: Vector2i) -> Array[Vector2i]:
+	var out: Array[Vector2i] = []
+	for d: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+		if data.has_chunk(key + d):
+			out.append(key + d)
+	return out
+
+
+## The pieces with navigation planned (kept or baked ahead) that touch `start` through each other.
+func _nav_component(data: RealDistrictData, start: Vector2i) -> Dictionary:
+	var seen := {start: true}
+	var stack: Array[Vector2i] = [start]
+	while not stack.is_empty():
+		for next: Vector2i in _chunk_neighbours(data, stack.pop_back()):
+			if not seen.has(next) and real.has_nav_planned(next):
+				seen[next] = true
+				stack.append(next)
+	return seen
 
 
 ## A phone or tablet (a touchscreen, or `-- --touch`) cannot hold the whole suburb: it builds only what
