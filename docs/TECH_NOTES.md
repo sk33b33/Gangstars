@@ -624,3 +624,11 @@ The check is in `_test_real_world_units` (`tests/run.sh --real-only`).
 - Picture: `docs/screenshots/lentegeur_street.png` (the preview, `--at=520,-1900 --cam=520,1.7,-1850,540,1.4,-1900`).
 - Addresses: `python3 tools/osm/number_houses.py data/world/westridge tools/osm/osm_addresses.json` (build_westridge.py runs it): writes `st`/`no` on each home in the chunk files. After it, run `build_lentegeur_district.py` and copy the new numbers into the other houses files (their `number`/`street` must match the data; a unit test checks), and update any mission text that names an address.
 
+
+
+## Railways, bridges and scenery (2026-12-08)
+
+Designs: `design/gdd/rails_bridges.md`, `design/gdd/destructible_scenery.md`. Rails: `tools/osm/rails.py <osm_dir>` writes `data/world/westridge/rails.json` (then run `tools/osm/open_ground.py`); `scripts/world/real/real_rails.gd` (track, platforms), `real_ground.gd` (ground with holes), `real_bridges.gd` (decks, cuttings, fences, footbridges, nav rings, `hanging()`). Scenery: `real_scenery.gd`, `street_lamp_mesh.gd`, `data/world/scenery.json`.
+- A headless run cannot read a MultiMesh back (`get_instance_transform` returns zeros), so `RealScenery` keeps its own `hidden` flag per item and tests check that.
+- Quick checks: `godot --headless --path . -s tests/run_tests.gd -- --rails-only` (units), `godot --headless --path . --fixed-fps 60 -s tests/run_tests.gd -- --district-only --scenery-only` (in-game physics).
+- Preview shot of a bridge: `xvfb-run -a godot --path . --rendering-driver opengl3 res://scenes/real/real_westridge.tscn -- --shot=res://tests/output/x.png --cam=1343,70,-560,1343,0,-583 --at=1343,-583 --radius=250`.

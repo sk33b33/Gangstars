@@ -355,3 +355,8 @@ Each has a check in `tests/run_tests.gd` (`_test_real_world_units`, `_test_real_
 16. Streets have kerbs and gutters; houses have plinths, fascias and sills; a tilted outline gets a fitting roof
     rectangle; road lines can be trimmed and offset for edge lines.
 (`_test_real_people_and_traffic`; run just these with `tests/run.sh --real-only`.)
+
+
+## Railway and scenery
+
+The map has the real rail lines, platforms, road bridges and footbridges (`rails_bridges.md`), and trees, street lights and other props a car can knock down (`destructible_scenery.md`). The ground is built by `RealGround` (with holes over railway cuttings), and street lights are a MultiMesh per map piece.
