@@ -1,5 +1,8 @@
 # Changelog
 
+## Splash: tap to enter, silent until then, smooth fades
+- The GANGSTARS art is now a tap screen: it waits, as long as you like, for a key press or click before the game starts. No sound plays until that tap. The Godot picture is landscape (16:9) and the fades are smooth (the 3D game is not drawn behind the black, and the world waits to build during a fade) (`design/gdd/intro_screen.md`).
+
 ## Automatic graphics quality
 - A game that stays under 30 frames a second now lowers its own graphics one step at a time (effects, shadows, anti-aliasing, view distance, resolution), tells you, and stops when it runs well. Switch it off with "Lower the graphics by itself" in Settings > Video. A first start on an integrated GPU begins with lighter settings (`design/gdd/performance.md`).
 

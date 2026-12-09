@@ -1,11 +1,15 @@
 class_name IntroScreen
 extends CanvasLayer
 ## The opening splash: black, then the pictures in `assets/intro/` fade in and out one after another while the game loads
-## behind it, then the black fades away on the player at their gate. With no pictures it shows a title card. Any key
-## skips once the game is loaded. It eats every input until it is gone, so nothing happens behind it.
+## behind it. The last picture (the title art) then holds with "tap to enter" until the player taps or presses a key; only
+## then does the picture fade out and the black fade away on the player at their gate. With no pictures it shows a title card.
+## The game's sound is off until that tap, and the 3D scene is not drawn behind the black (so the fades are smooth).
+## It eats every input until it is gone, so nothing happens behind it.
 ## Timing: IntroPlan; tuning: data/ui/intro.json. Design: design/gdd/intro_screen.md.
 
 signal finished
+## The tap was taken: the game is about to show (sound comes on).
+signal entered
 
 const DATA_PATH := "res://data/ui/intro.json"
 const EXTENSIONS := ["png", "jpg", "jpeg", "webp"]
@@ -16,6 +20,9 @@ var _black: ColorRect
 var _picture: TextureRect
 var _title: Label
 var _status: Label
+var _prompt: Label
+## Silence the whole game until the tap (turn off in tests).
+var mute_audio := true
 var _data: Dictionary = {}
 var _shown := -1
 
@@ -49,6 +56,13 @@ func _ready() -> void:
 	_status.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
 	_status.offset_right = -24.0
 	_status.offset_bottom = -20.0
+	_prompt = _label(38)
+	_prompt.add_theme_constant_override("outline_size", 14)
+	_prompt.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
+	_prompt.offset_bottom = -34.0
+	_prompt.text = "TAP TO ENTER" if DisplayServer.is_touchscreen_available() else "PRESS ANY KEY OR CLICK TO ENTER"
+	if mute_audio:
+		AudioServer.set_bus_mute(0, true)
 	_apply()
 
 
@@ -76,6 +90,22 @@ func _process(delta: float) -> void:
 	advance(delta)
 
 
+func _exit_tree() -> void:
+	_restore()
+
+
+## The sound comes back and the 3D scene is drawn again.
+func _restore() -> void:
+	if mute_audio:
+		AudioServer.set_bus_mute(0, false)
+	if get_viewport() != null:
+		get_viewport().disable_3d = false
+
+
+func fading() -> bool:
+	return plan != null and plan.is_fading()
+
+
 func advance(delta: float) -> void:
 	if plan == null or plan.is_done():
 		return
@@ -97,11 +127,16 @@ func _apply() -> void:
 		_picture.modulate.a = a
 	else:
 		_title.modulate.a = a
-	_picture.visible = plan.phase == IntroPlan.Phase.SLIDES
-	_title.visible = textures.is_empty() and plan.phase == IntroPlan.Phase.SLIDES
-	_black.mouse_filter = Control.MOUSE_FILTER_STOP if plan.phase == IntroPlan.Phase.SLIDES else Control.MOUSE_FILTER_IGNORE
+	var covering := plan.covers_game()
+	_picture.visible = plan.phase != IntroPlan.Phase.REVEAL
+	_title.visible = textures.is_empty() and plan.phase != IntroPlan.Phase.REVEAL
+	_black.mouse_filter = Control.MOUSE_FILTER_STOP if covering else Control.MOUSE_FILTER_IGNORE
 	_status.visible = plan.phase == IntroPlan.Phase.SLIDES
-	_status.text = "Press any key" if plan.loaded else "Loading" + ".".repeat(int(plan.elapsed) % 4)
+	_status.text = "Loading" + ".".repeat(int(plan.elapsed) % 4)
+	_prompt.visible = plan.prompt_ready()
+	_prompt.modulate.a = 0.55 + 0.45 * sin(plan.elapsed * 3.2)
+	if is_inside_tree():
+		get_viewport().disable_3d = covering   # nothing behind the black is drawn: the fades stay smooth even on a slow machine
 
 
 func _input(event: InputEvent) -> void:
@@ -109,13 +144,16 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
-## True when the splash takes this event (every key, button and touch, until it is gone); a press also skips it once loaded.
+## True when the splash takes this event (every key, button and touch, until it is gone). A press is the tap that enters the
+## game, but only once "tap to enter" is showing.
 func consume(event: InputEvent) -> bool:
 	if plan == null or plan.is_done():
 		return false
 	if event is InputEventKey or event is InputEventMouseButton or event is InputEventScreenTouch or event is InputEventJoypadButton or event is InputEventAction:
-		if event.is_pressed() and not event.is_echo():
-			plan.skip()
+		if event.is_pressed() and not event.is_echo() and plan.skip():
+			if mute_audio:
+				AudioServer.set_bus_mute(0, false)   # the game's sound starts with the tap
+			entered.emit()
 		return true
 	return event is InputEventJoypadMotion or event is InputEventMouseMotion or event is InputEventScreenDrag
 

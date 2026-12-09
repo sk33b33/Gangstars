@@ -16,6 +16,8 @@ signal nav_removed(key: Vector2i)
 ## steps (planning a chunk's details, or building it), then more while the frame has used under frame_budget_ms.
 @export var builds_per_frame := 1
 @export var frame_budget_ms := 40.0
+## Set while the opening splash is fading: the building waits, so the fade does not stutter.
+var hold_builds := false
 
 ## People and traffic only exist within this distance of the focus: chunks inside it get a
 ## navigation mesh (baked in the background) and lose it again beyond `sim_radius + sim_margin`.
@@ -104,7 +106,7 @@ func _process(delta: float) -> void:
 			_scan_nav(pos)
 	var start := Time.get_ticks_usec()
 	var steps := 0
-	while not _queue.is_empty() and (steps < builds_per_frame or (Time.get_ticks_usec() - start) / 1000.0 < frame_budget_ms):
+	while not hold_builds and not _queue.is_empty() and (steps < builds_per_frame or (Time.get_ticks_usec() - start) / 1000.0 < frame_budget_ms):
 		if not data.is_prepared(_queue[0]):
 			data.prepare(_queue[0])   # planning and building are separate steps, so no single step is long
 		else:
@@ -129,6 +131,14 @@ func scan(pos: Vector3) -> void:
 		if data.chunk_centre(key).distance_to(Vector3(pos.x, 0.0, pos.z)) > limit:
 			unload_chunk(key)
 	_scan_nav(pos)
+
+
+## Every piece within `radius` of `pos` is built (the opening splash waits for the streets round the player).
+func area_ready(pos: Vector3, radius: float) -> bool:
+	for key in data.chunks_near(pos, radius):
+		if not loaded.has(key):
+			return false
+	return true
 
 
 func _near(key: Vector2i, pos: Vector3, radius: float) -> bool:

@@ -38,7 +38,10 @@ func _ready() -> void:
 		intro.name = "Intro"
 		add_child(intro)
 		player.input_enabled = false
-		intro.finished.connect(func():   # (a new game's crew choice is open behind the splash: the player stays still until they choose)
+		intro.finished.connect(func():
+			if district.real != null:
+				district.real.hold_builds = false
+			# (a new game's crew choice is open behind the splash: the player stays still until they choose)
 			var choosing: bool = session != null and is_instance_valid(session.crew_picker) and session.crew_picker.visible
 			player.input_enabled = not choosing
 			intro = null)
@@ -135,8 +138,6 @@ func _ready() -> void:
 			session.open_crew_picker()
 	if _args.has("hour"):
 		district.director.clock.set_hour(float(_args.hour))  # after loading, so it wins over the save
-	if intro != null:
-		intro.mark_loaded()
 	if _args.has("shot"):
 		_run_screenshot.call_deferred()
 	elif _args.has("profile"):
@@ -198,7 +199,25 @@ var _governor := QualityGovernor.new()
 var _read_setting := func(key: String) -> Variant: return settings.get_value(key)
 
 
+## The opening splash waits for the streets round the player to be built (or a minute at most), and keeps the world's building
+## out of its fades.
+const INTRO_AREA_RADIUS := 200.0
+const INTRO_TIMEOUT := 60.0
+var _intro_wait := 0.0
+
+
+func _watch_intro(delta: float) -> void:
+	_intro_wait += delta
+	var real: RealWorld = district.real
+	if real != null:
+		real.hold_builds = intro.fading()
+	if _intro_wait > INTRO_TIMEOUT or real == null or real.area_ready(player.global_position, INTRO_AREA_RADIUS):
+		intro.mark_loaded()
+
+
 func _process(delta: float) -> void:
+	if intro != null:
+		_watch_intro(delta)
 	_govern_quality(delta)
 	_update_waypoint()
 	hud.set_clock(district.director.clock)
@@ -213,7 +232,7 @@ func _process(delta: float) -> void:
 
 ## A slow game lowers its own graphics one step at a time (QualityGovernor) and says so; the Video settings show what changed.
 func _govern_quality(delta: float) -> void:
-	_governor.enabled = bool(settings.get_value("video/auto_quality")) and not get_tree().paused and session != null
+	_governor.enabled = bool(settings.get_value("video/auto_quality")) and not get_tree().paused and session != null and intro == null
 	var change := _governor.feed(delta, _read_setting)
 	if change.is_empty():
 		return

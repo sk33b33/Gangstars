@@ -4,6 +4,7 @@
   "fade_seconds": 0.8,
   "min_seconds": 4.0,
   "reveal_seconds": 1.2,
+  "leave_seconds": 0.6,
   "title": "GANGSTARS",
   "subtitle": "Westridge, Mitchells Plain"
 }

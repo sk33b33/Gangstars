@@ -71,3 +71,14 @@ slide), `min_seconds` (0-10; how long the splash shows even if the game loads at
 | It works with no data and no pictures | "with no data and no pictures the plan still works" |
 | The picture list takes png/jpg/webp and `.import` stubs, once each, in order | "the picture list takes..." |
 | The screen eats input, covers the game, ends with one `finished` after a key press once loaded | "the splash eats every key press..." |
+
+
+## Tap to enter, silence, smoothness (2026-12-09)
+- **Tap to enter.** The pictures cycle while the game loads. Once the streets within 200 m of the player are built (or a minute has passed) and the
+  minimum time is up, the last picture (`03_gangstars.png`, the title art) comes up and **holds with "press any key or click to enter" (or "tap to enter" on a touchscreen)
+  for as long as it takes**. Only a press once the title is fully shown counts (not during loading, not in its first fade). The tap fades the picture out (0.6 s) and the
+  black away (1.2 s) onto Remy. The game never starts by itself.
+- **Silence.** The Master bus is muted when the splash goes up and unmuted at the tap (and if the splash is removed for any reason), so no dogs, birds, doors or music before it.
+- **Smooth fades.** The 3D scene is not drawn behind the black (`Viewport.disable_3d`) until the reveal, so the fades cost almost nothing however slow the game is, and the world's
+  building (`RealWorld.hold_builds`) waits during every fade, so a heavy piece never lands in the middle of one.
+- **Pictures.** The Godot picture is a 16:9 1920x1080 version of the original square (`tools/make_intro_landscape.py`: the picture enlarged 1.5x, its edge colours continued outwards).

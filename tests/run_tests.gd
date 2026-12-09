@@ -3941,7 +3941,7 @@ func _test_aim_pose() -> void:
 
 func _test_intro_units() -> void:
 	print("== opening splash screens (design/gdd/intro_screen.md)")
-	var d := {"seconds_per_image": 3.0, "fade_seconds": 1.0, "min_seconds": 7.0, "reveal_seconds": 2.0}
+	var d := {"seconds_per_image": 3.0, "fade_seconds": 1.0, "min_seconds": 7.0, "reveal_seconds": 2.0, "leave_seconds": 1.0}
 	var plan := IntroPlan.from_data(d, 3)
 	var a0 := plan.image_alpha()
 	plan.advance(0.5)
@@ -3952,39 +3952,66 @@ func _test_intro_units() -> void:
 	var a_out := plan.image_alpha()
 	_check(is_zero_approx(a0) and absf(a_in - 0.5) < 0.001 and is_equal_approx(a_hold, 1.0) and absf(a_out - 0.5) < 0.001 and plan.black_alpha() == 1.0,
 		"a slide fades in (half seen after half a fade), holds at full, fades out, and the black stays solid behind it (%.2f, %.2f, %.2f)" % [a_in, a_hold, a_out])
-	# not loaded: the slides keep cycling and wrap round past the last
+	_check(plan.is_fading() and plan.covers_game(), "the fades are marked (the world holds its building then) and the game behind is covered")
+	# not loaded: the slides keep cycling and wrap round past the last, and a tap does nothing
 	var seen := {}
+	var tapped := false
 	for i in 200:
 		plan.advance(0.1)
 		seen[plan.slide] = true
-	_check(seen.size() == 3 and plan.phase == IntroPlan.Phase.SLIDES, "while the game is still loading the three slides cycle round and round (slides seen %s)" % [seen.keys()])
-	# loaded early: still shows the minimum time, then ends at the end of the slide on screen
+		tapped = tapped or plan.skip()
+	_check(seen.size() == 3 and plan.phase == IntroPlan.Phase.SLIDES and not tapped, "while the game is still loading the three slides cycle round and round and a tap does nothing (slides seen %s)" % [seen.keys()])
+	# loaded early: still shows the minimum time, then goes to the last picture and waits for a tap
 	var quick := IntroPlan.from_data(d, 3)
 	quick.mark_loaded()
 	quick.advance(3.0)   # one slide done, 3 s < 7 s minimum: carries on
 	var carried := quick.phase == IntroPlan.Phase.SLIDES and quick.slide == 1
 	quick.advance(3.0)   # 6 s still under 7
-	quick.advance(3.0)   # the slide that ends at 9 s: now it may finish
-	_check(carried and quick.phase == IntroPlan.Phase.REVEAL, "a game that loads at once still gets the %.0f s minimum, then the splash ends when the slide on screen ends (%d)" % [float(d.min_seconds), quick.phase])
+	quick.advance(3.0)   # the slide that ends at 9 s: now it may finish, and the title comes up
+	var at_title := quick.phase == IntroPlan.Phase.TITLE and quick.slide == 2
+	_check(carried and at_title, "a game that loads at once still gets the %.0f s minimum, then the last picture (the title art) comes up (phase %d, slide %d)" % [float(d.min_seconds), quick.phase, quick.slide])
+	var early_tap := quick.skip()   # the title is still fading in
+	quick.advance(0.5)
+	var half_title := quick.image_alpha()
+	quick.advance(0.6)
+	_check(not early_tap and absf(half_title - 0.5) < 0.001 and quick.prompt_ready(), "the title fades in, a tap in the first moments is ignored, then 'tap to enter' shows")
+	for i in 600:   # a long wait
+		quick.advance(0.1)
+	_check(quick.phase == IntroPlan.Phase.TITLE and quick.image_alpha() == 1.0 and quick.black_alpha() == 1.0 and not quick.is_done(),
+		"the title holds for as long as it takes: the game does not start by itself (a minute on: phase %d)" % quick.phase)
+	_check(quick.skip() and quick.phase == IntroPlan.Phase.LEAVE, "the tap starts the way into the game")
+	quick.advance(0.5)
+	var leaving := quick.image_alpha()
+	quick.advance(0.6)
+	_check(absf(leaving - 0.5) < 0.001 and quick.phase == IntroPlan.Phase.REVEAL and not quick.covers_game(), "the picture fades out, then the 3D game is drawn behind the black")
 	quick.advance(1.0)
 	var half := quick.black_alpha()
 	quick.advance(1.0)
 	_check(absf(half - 0.5) < 0.001 and quick.is_done() and quick.black_alpha() == 0.0 and quick.image_alpha() == 0.0, "the black fades away over the reveal (half way: %.2f) and then the splash is done" % half)
-	var late := IntroPlan.from_data(d, 1)
-	late.skip()
-	var early_skip := late.phase == IntroPlan.Phase.SLIDES
-	late.mark_loaded()
-	late.skip()
-	_check(early_skip and late.phase == IntroPlan.Phase.REVEAL, "a key press cannot skip the splash while the game is loading, but skips it once loaded")
+	# loaded while the last picture is already up and holding: it stays, with no flicker
+	var on_last := IntroPlan.from_data(d, 2)
+	on_last.advance(3.0)   # slide 1 starts at 3 s (the last one)
+	on_last.advance(1.5)   # 4.5 s: the last slide is holding (0.5 s in is fully up... 1.5 into it)
+	on_last.mark_loaded()
+	on_last.advance(3.0)
+	on_last.advance(3.0)
+	_check(on_last.phase == IntroPlan.Phase.TITLE and on_last.slide == 1, "if the title art is the slide on screen when loading ends it carries straight on into the tap screen")
 	var none := IntroPlan.from_data({}, 0)
 	_check(none.slides == 1 and none.seconds_per_slide == 3.5 and none.min_seconds == 4.0, "with no data and no pictures the plan still works (one title card, default timing)")
 	_check(IntroScreen.clean_names(PackedStringArray(["b.png.import", "a.png", "a.png.import", "notes.txt", "c.JPG", "d.webp.import"])) == PackedStringArray(["a.png", "b.png", "c.JPG", "d.webp"]),
 		"the picture list takes png/jpg/webp files (an exported game's .import stubs count as the picture), once each, in name order")
-	# the screen itself
+	_check(IntroScreen.find_images("res://assets/intro")[0].ends_with("01_godot.jpg") and IntroScreen.find_images("res://assets/intro")[-1].ends_with("03_gangstars.png"),
+		"the Godot picture comes first and the Gangstars title art last (it is the tap screen)")
+	var godot_pic := load("res://assets/intro/01_godot.jpg") as Texture2D
+	_check(godot_pic != null and godot_pic.get_width() * 9 == godot_pic.get_height() * 16, "the Godot picture is landscape 16:9 (%dx%d)" % [godot_pic.get_width(), godot_pic.get_height()])
+	# the screen itself: silent and covered until the tap
 	var screen := IntroScreen.new()
 	get_root().add_child(screen)
 	var finished_n := []
+	var entered_n := []
 	screen.finished.connect(func(): finished_n.append(1))
+	screen.entered.connect(func(): entered_n.append(1))
+	var muted_while_up := AudioServer.is_bus_mute(0)
 	var key := InputEventKey.new()
 	key.keycode = KEY_SPACE
 	key.pressed = true
@@ -3992,10 +4019,22 @@ func _test_intro_units() -> void:
 	screen.advance(0.5)
 	var early_alpha: float = screen._black.color.a
 	screen.mark_loaded()
-	screen.consume(key)   # skip (loaded)
-	for i in 60:
+	screen.consume(key)   # too early: not loaded into the title yet
+	var still_muted := AudioServer.is_bus_mute(0) and entered_n.is_empty()
+	for i in 200:   # long enough to cycle to the title and hold there
 		screen.advance(0.1)
-	_check(swallowed and early_alpha == 1.0 and finished_n.size() == 1 and screen.plan.is_done() and not screen.consume(key), "the splash eats every key press while it is up, covers the game in black, ends with one finished signal after a key press once loaded, and then lets input through")
+	var waiting := not screen.plan.is_done() and screen.plan.phase == IntroPlan.Phase.TITLE and finished_n.is_empty()
+	var prompt_up: bool = screen._prompt.visible
+	var covered := screen.get_viewport().disable_3d
+	var silent_at_title := AudioServer.is_bus_mute(0)
+	screen.consume(key)   # the tap
+	var sound_back := not AudioServer.is_bus_mute(0) and entered_n.size() == 1
+	for i in 80:
+		screen.advance(0.1)
+	_check(muted_while_up and still_muted and silent_at_title, "the game's sound is off while the splash is up and stays off at the tap screen until the tap")
+	_check(swallowed and early_alpha == 1.0 and waiting and prompt_up and covered, "the splash eats every key press, covers the game in black (3D not drawn behind it) and waits at 'tap to enter'")
+	_check(sound_back and finished_n.size() == 1 and screen.plan.is_done() and not screen.consume(key) and not AudioServer.is_bus_mute(0),
+		"the tap brings the sound back and the game in, with one entered and one finished sign, and the splash lets keys through after")
 	screen.queue_free()
 
 
@@ -4580,10 +4619,13 @@ func _test_real_world_streaming() -> void:
 				ranged += 1
 	_check(ranged > 20, "small things in the streamed pieces (bins, signs, plants) stop being drawn beyond %d m (%d of them have a range)" % [int(Lod.SMALL_RANGE), ranged])
 	var old_keys: Array = world.loaded.keys()
+	var ready_here := world.area_ready(focus.global_position, 200.0)
 	focus.global_position = Vector3(300, 0, 900)   # far across the suburb
 	world.scan(focus.global_position)
+	var ready_before := world.area_ready(focus.global_position, 200.0)
 	while world.pending() > 0:
 		world.load_chunk(world._queue.pop_front())
+	_check(ready_here and not ready_before and world.area_ready(focus.global_position, 200.0), "the opening splash can tell when the streets round the player are built (here yes, across the suburb before building no, after yes)")
 	await process_frame
 	var kept: Array = old_keys.filter(func(k): return world.loaded.has(k))
 	_check(kept.is_empty() and world.loaded.has(data.chunk_at(focus.global_position)), "moving away frees the old pieces and builds the new ones")
