@@ -98,6 +98,7 @@ func _build() -> void:
 	_heading("Video", 20)
 	_slider("Field of view", "video/fov", 55.0, 95.0, 1.0)
 	_slider("Render scale", "video/render_scale", 0.5, 1.0, 0.05)
+	_slider("View distance (m): lower is faster", "video/view_distance", 400.0, 1500.0, 50.0)
 	_slider("Anti-aliasing (MSAA 0-3)", "video/msaa", 0, 3, 1)
 	_slider("Crowd simulation range (0 near, 1 wide, 2 everywhere)", "video/crowd_range", 0, 2, 1)
 	_check("Shadows", "video/shadows")

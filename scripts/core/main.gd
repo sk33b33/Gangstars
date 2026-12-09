@@ -222,6 +222,7 @@ func apply_settings() -> void:
 	player.vibration = bool(settings.get_value("controls/vibration"))
 	player.top_down = bool(settings.get_value("controls/top_down"))
 	player.camera.fov = float(settings.get_value("video/fov"))
+	player.camera.far = float(settings.get_value("video/view_distance"))   # the engine's own 4 km draws every piece of the suburb that is built (design/gdd/performance.md)
 	var vp := get_viewport()
 	vp.msaa_3d = int(settings.get_value("video/msaa")) as Viewport.MSAA
 	vp.scaling_3d_scale = float(settings.get_value("video/render_scale"))

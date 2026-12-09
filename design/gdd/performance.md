@@ -1,0 +1,33 @@
+# Performance: what the game draws
+
+Code: `scripts/core/main.gd` (`apply_settings`: camera far plane), `scripts/core/lod.gd` (small things hidden from afar),
+`scripts/world/real/real_world.gd` (`load_chunk` applies it), `scripts/world/real/real_preview.gd` (`--stats`).
+Tests: `_test_real_world_streaming` in `tests/run_tests.gd` (`-- --real-only`).
+
+## What was measured (software renderer in the build container: counts are exact, frame times are not)
+The game on a desktop keeps a 1.5 km radius of the suburb built, and the player camera used Godot's default far plane of 4 km,
+so every built piece in view was drawn. At the start spot one frame cost about 17,000 draw calls and 12.6 million triangles
+(the old 30-house district was about 900 draw calls). With the whole suburb built (preview, `--stats`):
+
+| camera far plane | draw calls | triangles |
+|---|---|---|
+| 4000 m (before) | 77,712 | 51.8 M |
+| 1500 m | 22,853 | 17.5 M |
+| 800 m | 8,670 | 8.6 M |
+| 500 m | 6,214 | 6.7 M |
+| 350 m | 4,835 | 5.1 M |
+
+Inside 130 m of the start there are about 1,200 separate meshes and 300 multimeshes: a house is about 45 meshes (one per
+material), a car about a dozen. Nothing in the streamed world was batched or distance-culled.
+
+## What changed
+1. **View distance** setting (`video/view_distance`, default 1000 m, 400-1500 m, pause menu > Video) sets the player camera's far plane. It
+   stays above the skyline, which is drawn 900 m out; lowering it on a slow PC is the quickest way to more frames.
+2. **Streamed pieces get the same small-object ranges as the old district** (`Lod.apply`): things under 0.8 m are hidden beyond 45 m,
+   things under 2 m beyond 85 m. Lamps and lit windows are never culled.
+
+## Still open (not done)
+- Houses and cars are many small meshes each; merging a piece's meshes by material would cut draw calls much further.
+- On a desktop the full effects stack (ambient occlusion, bounced light, reflections, volumetric fog, bloom, 2x MSAA, soft shadows to 120 m)
+  is on by default, while a phone's first start turns all of it off. "Lighting effects" and "Shadows" in the menu switch them.
+- Streaming builds pieces on the main thread within a per-frame budget (40 ms on a desktop), which shows as stutter when moving fast.

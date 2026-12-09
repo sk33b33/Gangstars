@@ -1,5 +1,8 @@
 # Changelog
 
+## Performance: view distance and distant small things
+- The player camera drew everything built out to Godot's default 4 km: about 17,000 draw calls and 12.6 million triangles at the start spot. It now has a **View distance** setting (default 1000 m, adjustable in Video) and the streamed pieces hide small things (bins, signs, plants) beyond 45-85 m like the old district did (`design/gdd/performance.md`, which also lists what is still open: batching houses and cars, the desktop effects stack, streaming hitches). `-- --stats=4000,1000` on the real preview prints draw calls at several view distances.
+
 ## Recorded gunshot and dog barks
 - Gunshots are now a recorded 9 mm shot and dogs bark with five recorded barks (picked at random each time), instead of the synthesized stand-ins, which stay as the fallback if a file is missing. The files, their sources and how they were cut are in `assets/audio/CREDITS.md`.
 

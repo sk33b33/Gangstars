@@ -4526,6 +4526,12 @@ func _test_real_world_streaming() -> void:
 	_check(want >= 4 and world.loaded.size() == want and world.loaded.size() < data.chunk_keys.size() / 3, "only the pieces near you are built (%d of %d)" % [world.loaded.size(), data.chunk_keys.size()])
 	_check(world.loaded.has(data.chunk_at(focus.global_position)) and world.buildings_loaded > 50, "the piece you stand in is one of them (%d buildings)" % world.buildings_loaded)
 	_check(world.street_near(focus.global_position) != "", "the street you are on is known (%s)" % world.street_near(focus.global_position))
+	var ranged := 0
+	for chunk_node: Node in world.loaded.values():
+		for gi in chunk_node.find_children("*", "GeometryInstance3D", true, false):
+			if is_equal_approx((gi as GeometryInstance3D).visibility_range_end, Lod.SMALL_RANGE):
+				ranged += 1
+	_check(ranged > 20, "small things in the streamed pieces (bins, signs, plants) stop being drawn beyond %d m (%d of them have a range)" % [int(Lod.SMALL_RANGE), ranged])
 	var old_keys: Array = world.loaded.keys()
 	focus.global_position = Vector3(300, 0, 900)   # far across the suburb
 	world.scan(focus.global_position)

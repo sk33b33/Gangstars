@@ -638,3 +638,6 @@ Designs: `design/gdd/rails_bridges.md`, `design/gdd/destructible_scenery.md`. Ra
 
 ## Aim stance
 `scripts/characters/aim_pose.gd` (maths), `aim_pose_modifier.gd` (a `SkeletonModifier3D` on Remy's skeleton: twists the spine so the gun arm points forward and tilts it with `aim_pitch`), the gun's own turn is in `RemyPlayerModel._process`. Measure poses after modifiers inside the skeleton's `skeleton_updated` signal (reading bone poses from a plain script gives the unmodified pose). Tests: `-- --remy-only` or `-- --rails-only` (`_test_aim_pose`).
+
+## Performance measuring
+`xvfb-run -a godot --path . --rendering-driver opengl3 scenes/real/real_westridge.tscn -- --shot=tests/output/p.png --stats=4000,1000` prints `STATS far=... draw_calls=... triangles=... nodes=...` (the whole suburb built; add `--radius=<m> --at=x,z` for a part). Draw calls and triangles are exact under the software renderer; frame times are not. `-- --profile` on the game does the same at the start spot (slow to load). See `design/gdd/performance.md`.

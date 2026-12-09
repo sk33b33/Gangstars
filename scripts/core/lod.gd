@@ -14,7 +14,7 @@ const MARGIN := 4.0
 ## Returns how many instances got a range.
 static func apply(root: Node, character_range := false) -> int:
 	var n := 0
-	var keep := [PixelMaterials.lamp(), PixelMaterials.panel("window_bars")]
+	var keep := [PixelMaterials.lamp(), PixelMaterials.panel("window_bars"), NightGlow.window_material()]
 	for node in root.find_children("*", "GeometryInstance3D", true, false):
 		var gi := node as GeometryInstance3D
 		if gi.visibility_range_end > 0.0 or keep.has(gi.material_override):

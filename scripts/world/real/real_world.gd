@@ -271,6 +271,7 @@ func load_chunk(key: Vector2i) -> void:
 	graph.add_chunk(key, chunk.get("roads", []))
 	node.set_meta("buildings", int(stats.get("buildings", 0)))
 	add_child(node)
+	Lod.apply(node)   # small things (bins, signs, plants) stop being drawn from afar
 	for s: Dictionary in data.stalls(key):   # the person behind each stall (freed with the chunk)
 		var vendor := RealVendor.new()
 		node.add_child(vendor)
