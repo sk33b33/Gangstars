@@ -30,6 +30,11 @@ small things on its own saves only about 5 %, because most of the cost is houses
 2. **Streamed pieces get the same small-object ranges as the old district** (`Lod.apply`): things under 0.8 m are hidden beyond 45 m,
    things under 2 m beyond 85 m. Lamps and lit windows are never culled.
 
+3. **Automatic quality** (`scripts/core/quality_governor.gd`, `Main._govern_quality`, setting `video/auto_quality`, on by default): after 8 s of play, if the
+   average frame rate over 4 s is under 30 it lowers one step (effects, then shadows, anti-aliasing, view distance 600, render scale 0.75, then
+   450 m and 0.6), waits 3 s, and checks again. It saves what it changed, tells the player, never raises anything, and skips steps the player already took.
+   Frames over 1 s (loading) are not counted. A first start on an integrated GPU (or software rendering) begins with effects off, no anti-aliasing and 700 m.
+
 ## Still open (not done)
 - Houses and cars are many small meshes each; merging a piece's meshes by material would cut draw calls much further.
 - On a desktop the full effects stack (ambient occlusion, bounced light, reflections, volumetric fog, bloom, 2x MSAA, soft shadows to 120 m)

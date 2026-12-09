@@ -33,6 +33,7 @@ func _run() -> void:
 		_test_trains_units()
 		_test_intro_units()
 		_test_aim_pose_units()
+		_test_quality_governor_units()
 		await _test_aim_pose()
 		print("\n%d passed, %d failed" % [_passed, _failed.size()])
 		for f in _failed:
@@ -114,6 +115,7 @@ func _run() -> void:
 	_test_touch_layout_units()
 	await _test_remy()
 	_test_aim_pose_units()
+	_test_quality_governor_units()
 	await _test_aim_pose()
 	_test_life_units()
 	if not _args.has("units-only"):   # --units-only: skip the in-game integration tests (fast)
@@ -3829,6 +3831,51 @@ func _test_rails_units() -> void:
 		if Geometry2D.is_point_in_polygon(q, s0.deck):
 			on_deck += 1
 	_check(inside_cut == 0 and on_deck > 0, "the baked navigation has nothing in the %s cutting (%d points) and still crosses its deck (%d points)" % [s0.name, inside_cut, on_deck])
+
+
+## The graphics governor: lowers settings one step at a time while the game stays slow (design/gdd/performance.md).
+func _test_quality_governor_units() -> void:
+	print("== graphics governor (design/gdd/performance.md)")
+	var state := {"video/effects": true, "video/shadows": true, "video/msaa": 2, "video/view_distance": 1000.0, "video/render_scale": 1.0}
+	var read := func(key: String) -> Variant: return state[key]
+	var fast := QualityGovernor.new()
+	var changed := false
+	for i in 3000:   # 50 s at 60 fps
+		changed = changed or not fast.feed(1.0 / 60.0, read).is_empty()
+	_check(not changed and fast.step == 0, "a game running at 60 frames a second is left alone")
+	var slow := QualityGovernor.new()
+	var order: Array = []
+	for i in 600:   # 200 s at 3 frames a second
+		var c := slow.feed(1.0 / 3.0, read)
+		if not c.is_empty():
+			order.append(c.keys()[0])
+			for k in c:
+				state[k] = c[k]
+	_check(order == ["video/effects", "video/shadows", "video/msaa", "video/view_distance", "video/render_scale", "video/view_distance"],
+		"a game stuck at 3 frames a second loses its effects, then shadows, anti-aliasing, view distance and resolution, one step at a time (%s)" % [order])
+	_check(state["video/effects"] == false and state["video/render_scale"] == 0.6 and state["video/view_distance"] == 450.0, "after every step the graphics are at their lowest")
+	var none_left := slow.feed(1.0, read)
+	_check(none_left.is_empty() and slow.step == QualityGovernor.STEPS.size(), "it stops once there is nothing left to lower and never raises anything")
+	var early := QualityGovernor.new()
+	var first := {}
+	for i in 12:   # the first seconds are loading: ignored
+		first = early.feed(0.5, read)
+	_check(first.is_empty(), "the first seconds after the start (loading) are not judged")
+	var low := {"video/effects": false, "video/shadows": false, "video/msaa": 0, "video/view_distance": 1000.0, "video/render_scale": 1.0}
+	var read_low := func(key: String) -> Variant: return low[key]
+	var skipper := QualityGovernor.new()
+	var got := {}
+	for i in 200:
+		got = skipper.feed(0.2, read_low)
+		if not got.is_empty():
+			break
+	_check(got.has("video/view_distance"), "settings the player already lowered are skipped (first change: %s)" % [got.keys()])
+	var off := QualityGovernor.new()
+	off.enabled = false
+	var any := false
+	for i in 400:
+		any = any or not off.feed(0.5, read).is_empty()
+	_check(not any, "switched off in the settings, it changes nothing")
 
 
 ## The maths behind the aim stance (design/gdd/aim_pose.md).

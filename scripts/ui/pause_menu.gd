@@ -102,6 +102,7 @@ func _build() -> void:
 	_slider("Anti-aliasing (MSAA 0-3)", "video/msaa", 0, 3, 1)
 	_slider("Crowd simulation range (0 near, 1 wide, 2 everywhere)", "video/crowd_range", 0, 2, 1)
 	_check("Shadows", "video/shadows")
+	_check("Lower the graphics by itself if the game runs slowly", "video/auto_quality")
 	_check("Lighting effects (ambient occlusion, bloom)", "video/effects")
 	_check("Distance fog", "video/fog")
 	_check("Heat shimmer on hot days", "video/heat_shimmer")

@@ -10,7 +10,7 @@ const DEFAULTS := {
 	"controls/mouse_sensitivity": 0.0025, "controls/stick_sensitivity": 2.6, "controls/invert_y": false,
 	"controls/vibration": true, "controls/top_down": false,
 	"video/fov": 70.0, "video/shadows": true, "video/effects": true, "video/msaa": 2, "video/fog": true, "video/heat_shimmer": false,
-	"video/render_scale": 1.0, "video/view_distance": 1000.0, "video/crowd_range": 2, "video/fullscreen": false, "video/vsync": true, "video/show_fps": false,
+	"video/render_scale": 1.0, "video/view_distance": 1000.0, "video/auto_quality": true, "video/crowd_range": 2, "video/fullscreen": false, "video/vsync": true, "video/show_fps": false,
 	"gameplay/weather": true, "gameplay/traffic": true, "gameplay/autosave": true, "gameplay/waypoint": true, "gameplay/tips": true, "gameplay/survival": true,
 	"access/captions": true, "access/speech_bubbles": true,
 	"touch/layout": {},   # the on-screen buttons the player moved, removed or added (TouchLayout.to_dict)

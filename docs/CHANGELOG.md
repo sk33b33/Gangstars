@@ -1,5 +1,8 @@
 # Changelog
 
+## Automatic graphics quality
+- A game that stays under 30 frames a second now lowers its own graphics one step at a time (effects, shadows, anti-aliasing, view distance, resolution), tells you, and stops when it runs well. Switch it off with "Lower the graphics by itself" in Settings > Video. A first start on an integrated GPU begins with lighter settings (`design/gdd/performance.md`).
+
 ## Performance: view distance and distant small things
 - The player camera drew everything built out to Godot's default 4 km: about 17,000 draw calls and 12.6 million triangles at the start spot. It now has a **View distance** setting (default 1000 m, adjustable in Video) and the streamed pieces hide small things (bins, signs, plants) beyond 45-85 m like the old district did (`design/gdd/performance.md`, which also lists what is still open: batching houses and cars, the desktop effects stack, streaming hitches). `-- --stats=4000,1000` on the real preview prints draw calls at several view distances.
 

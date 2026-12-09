@@ -100,6 +100,10 @@ func _ready() -> void:
 		touch.begin_edit())
 	InputHints.touch = touch.enabled
 	hud.refresh_hints()
+	if not touch.enabled and fresh_settings and RenderingServer.get_video_adapter_type() in [RenderingDevice.DEVICE_TYPE_INTEGRATED_GPU, RenderingDevice.DEVICE_TYPE_CPU]:
+		for key in {"video/effects": false, "video/msaa": 0, "video/view_distance": 700.0}:   # a PC with an integrated GPU (or none): lighter from the first start
+			settings.set_value(key, {"video/effects": false, "video/msaa": 0, "video/view_distance": 700.0}[key])
+		settings.save_settings()
 	if touch.enabled and fresh_settings:   # a phone's first start: lighter settings so it runs
 		var light: Dictionary = {"video/shadows": false, "video/effects": false, "video/msaa": 0, "video/render_scale": 0.7, "video/crowd_range": 0, "video/fog": true}
 		for key in light:
@@ -190,7 +194,12 @@ func _update_waypoint() -> void:
 	hud.set_waypoint("%s %s" % [arrow, label], centre + dir * k)
 
 
-func _process(_delta: float) -> void:
+var _governor := QualityGovernor.new()
+var _read_setting := func(key: String) -> Variant: return settings.get_value(key)
+
+
+func _process(delta: float) -> void:
+	_govern_quality(delta)
 	_update_waypoint()
 	hud.set_clock(district.director.clock)
 	var look := -player.camera.global_transform.basis.z
@@ -200,6 +209,19 @@ func _process(_delta: float) -> void:
 		district.day_night.heat() if bool(settings.get_value("video/heat_shimmer")) else 0.0)
 	if session.police:
 		hud.set_combat(player.health.fraction(), session.police.heat.level(), player.aiming)
+
+
+## A slow game lowers its own graphics one step at a time (QualityGovernor) and says so; the Video settings show what changed.
+func _govern_quality(delta: float) -> void:
+	_governor.enabled = bool(settings.get_value("video/auto_quality")) and not get_tree().paused and session != null
+	var change := _governor.feed(delta, _read_setting)
+	if change.is_empty():
+		return
+	for key: String in change:
+		settings.set_value(key, change[key])
+	settings.save_settings()
+	apply_settings()
+	hud.show_message("The game was running slowly, so the graphics were lowered a step (Settings > Video to change).")
 
 
 ## Pushes settings into the engine and game objects (called at start and on every change).
