@@ -20,6 +20,10 @@ so every built piece in view was drawn. At the start spot one frame cost about 1
 Inside 130 m of the start there are about 1,200 separate meshes and 300 multimeshes: a house is about 45 meshes (one per
 material), a car about a dozen. Nothing in the streamed world was batched or distance-culled.
 
+After the change (same whole-suburb build, small-thing culling on): 4000 m = 73,818 draw calls; 1500 m = 21,933; **1000 m (the new default) = 11,229
+draw calls and 10.5 M triangles**; 700 m = 7,650 and 7.7 M. So the view distance is the big saving (about 7x fewer draw calls than 4 km); culling
+small things on its own saves only about 5 %, because most of the cost is houses and ground, not props.
+
 ## What changed
 1. **View distance** setting (`video/view_distance`, default 1000 m, 400-1500 m, pause menu > Video) sets the player camera's far plane. It
    stays above the skyline, which is drawn 900 m out; lowering it on a slow PC is the quickest way to more frames.
