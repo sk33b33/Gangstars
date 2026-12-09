@@ -1,9 +1,22 @@
 class_name AudioBank
 extends RefCounted
-## All game sounds, synthesized at runtime (no audio assets): 16-bit mono AudioStreamWAV.
+## All game sounds: 16-bit mono AudioStreamWAV. Most are synthesized at runtime; the gunshot and the dog barks are
+## recordings in `assets/audio/` (see its CREDITS.md), with the synthesized versions as the fallback if a file is missing.
 ## Streams are generated once and cached. Loops are built to wrap seamlessly.
 
 const RATE := 22050
+
+## Sounds that are recordings, by name.
+const FILES := {
+	"gunshot": "res://assets/audio/gunshot.wav",
+	"bark": "res://assets/audio/bark_1.wav",
+	"bark2": "res://assets/audio/bark_2.wav",
+	"bark3": "res://assets/audio/bark_3.wav",
+	"bark4": "res://assets/audio/bark_4.wav",
+	"bark5": "res://assets/audio/bark_5.wav",
+}
+## The dog's barks: each time a dog barks one of these is picked (so a yard of dogs does not repeat itself).
+const BARKS: Array[String] = ["bark", "bark2", "bark3", "bark4", "bark5"]
 
 static var _cache: Dictionary = {}
 
@@ -12,6 +25,11 @@ static func get_stream(stream_name: String) -> AudioStreamWAV:
 	if _cache.has(stream_name):
 		return _cache[stream_name]
 	var s: AudioStreamWAV
+	if FILES.has(stream_name) and ResourceLoader.exists(FILES[stream_name]):
+		s = load(FILES[stream_name]) as AudioStreamWAV
+		if s != null:
+			_cache[stream_name] = s
+			return s
 	match stream_name:
 		"horn": s = _horn()
 		"door": s = _door()
@@ -24,7 +42,7 @@ static func get_stream(stream_name: String) -> AudioStreamWAV:
 		"wind": s = _wind()
 		"rain": s = _rain()
 		"crickets": s = _crickets()
-		"bark": s = _bark()
+		"bark", "bark2", "bark3", "bark4", "bark5": s = _bark()
 		"gunshot": s = _gunshot()
 		"siren": s = _siren()
 		"ring": s = _ring()
@@ -49,7 +67,7 @@ static func get_stream(stream_name: String) -> AudioStreamWAV:
 
 
 static func names() -> PackedStringArray:
-	return ["horn", "door", "whistle", "alarm", "jingle", "click", "bird", "engine", "wind", "rain", "crickets", "bark", "gunshot", "siren", "ring",
+	return ["horn", "door", "whistle", "alarm", "jingle", "click", "bird", "engine", "wind", "rain", "crickets", "bark", "bark2", "bark3", "bark4", "bark5", "gunshot", "siren", "ring",
 		"bell", "hooter", "crash", "train_horn", "station_chime", "train_rumble", "mumble0", "mumble1", "mumble2", "mumble3"]   # music_* are long: built on first play
 
 

@@ -1,5 +1,8 @@
 # Changelog
 
+## Recorded gunshot and dog barks
+- Gunshots are now a recorded 9 mm shot and dogs bark with five recorded barks (picked at random each time), instead of the synthesized stand-ins, which stay as the fallback if a file is missing. The files, their sources and how they were cut are in `assets/audio/CREDITS.md`.
+
 ## Aim stance
 - Remy's arms, hands and gun now point where he faces and where the crosshair is. The aim clip had the gun arm across his chest (40 degrees off) while the gun pointed straight; now his torso twists to line the arms up, the gun follows the arms, and looking up or down with the camera raises or lowers them (`design/gdd/aim_pose.md`).
 

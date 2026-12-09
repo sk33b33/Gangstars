@@ -76,7 +76,7 @@ func _loop_player(stream_name: String, bus: StringName) -> AudioStreamPlayer:
 
 
 ## Sounds that get a caption for players who can't hear them (Settings > Accessibility).
-const CAPTIONS := {"gunshot": "Gunshot", "horn": "Car horn", "hooter": "Taxi hooter", "door": "Door", "bark": "Dog barking",
+const CAPTIONS := {"gunshot": "Gunshot", "horn": "Car horn", "hooter": "Taxi hooter", "door": "Door", "bark": "Dog barking", "bark2": "Dog barking", "bark3": "Dog barking", "bark4": "Dog barking", "bark5": "Dog barking",
 	"ring": "Phone ringing", "siren": "Siren", "alarm": "Alarm", "whistle": "Whistle", "bell": "Bell", "bird": "Birdsong", "train_horn": "Train horn", "station_chime": "Station chime"}
 ## label, world position: the HUD turns it into "[Gunshot]" with an arrow towards the sound.
 signal sound_heard(label: String, pos: Vector3)

@@ -853,6 +853,14 @@ func _test_phase6_units() -> void:
 	for n in AudioBank.names():
 		var s := AudioBank.get_stream(n)
 		_check(s != null and s.data.size() > 400, "sound '%s' is synthesized (%d bytes)" % [n, s.data.size() if s else 0])
+	var rec_ok := true
+	for n in AudioBank.FILES:
+		var rec := AudioBank.get_stream(n)
+		rec_ok = rec_ok and rec.get_length() > 0.3 and rec.mix_rate == 44100 and rec.loop_mode == AudioStreamWAV.LOOP_DISABLED
+	_check(rec_ok and AudioBank.BARKS.size() == 5 and AudioBank.get_stream("gunshot").get_length() > 1.0,
+		"the gunshot and the five dog barks are the recorded sounds from assets/audio (not the synthesized stand-ins), one-shot, 44.1 kHz")
+	_check(absf(AudioBank.get_stream("bark").get_length() - AudioBank.get_stream("bark5").get_length()) > 0.1 and AudioDirector.CAPTIONS.has("bark5"),
+		"the dog barks differ from one another and every one is captioned")
 	_check(AudioBank.get_stream("engine").loop_mode == AudioStreamWAV.LOOP_FORWARD and AudioBank.get_stream("engine").loop_end == 11200,
 		"engine loop is seamless (whole number of cycles)")
 	_check(AudioServer.get_bus_index("SFX") >= 0 and AudioServer.get_bus_index("Ambient") >= 0 and AudioServer.get_bus_index("UI") >= 0,
