@@ -635,3 +635,6 @@ Designs: `design/gdd/rails_bridges.md`, `design/gdd/destructible_scenery.md`. Ra
 
 ## Opening splash screens
 `scripts/ui/intro_plan.gd` (timing), `intro_screen.gd` (screen), `data/ui/intro.json` (tuning), pictures in `assets/intro/` (name them `01_...`, `02_...`; run `godot --headless --path . --import` after adding any). `Main` shows it in normal runs; `--no-intro` skips it, `--intro` forces it in a screenshot run. Tests: `-- --rails-only` includes `_test_intro_units`.
+
+## Aim stance
+`scripts/characters/aim_pose.gd` (maths), `aim_pose_modifier.gd` (a `SkeletonModifier3D` on Remy's skeleton: twists the spine so the gun arm points forward and tilts it with `aim_pitch`), the gun's own turn is in `RemyPlayerModel._process`. Measure poses after modifiers inside the skeleton's `skeleton_updated` signal (reading bone poses from a plain script gives the unmodified pose). Tests: `-- --remy-only` or `-- --rails-only` (`_test_aim_pose`).

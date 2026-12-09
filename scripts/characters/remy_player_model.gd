@@ -22,10 +22,18 @@ var aiming := false:
 		if remy:
 			remy.set_aiming(aiming)
 
+## The camera's pitch while aiming, radians, positive looking up: the arms and the gun tilt with the crosshair.
+var aim_pitch := 0.0:
+	set(value):
+		aim_pitch = value
+		if remy:
+			remy.aim_pitch = value
+
 ## The hand's node (RightHandAttachment/Pistol) was tuned for a placeholder whose origin is the top of the grip; the weapon mesh's
 ## origin is the middle of the gun (grip centre 4 cm below the slide's), so the mesh is moved down and back to put the grip in the palm.
-const PISTOL_IN_HAND := Vector3(0.0, -0.04, 0.0)
+const PISTOL_IN_HAND := Vector3(0.0, -0.065, 0.0)
 var _gun: MeshInstance3D
+var _grip := Vector3.ZERO   # where the gun's own origin sits from the palm, in the gun's own axes (it turns with the gun)
 var _body: CharacterBody3D
 
 
@@ -47,6 +55,22 @@ func build(shirt: Color, pants: Color, skin: Color, _hat := Color(0, 0, 0, 0), _
 	remy.set_part_tint("Tops", shirt.lerp(Color.WHITE, 0.25))
 	remy.set_part_tint("Bottoms", pants.lerp(Color.WHITE, 0.35))
 	remy.set_part_tint("Body", Color.WHITE.lerp(skin.lightened(0.25), 0.55))
+
+
+## While aiming the gun points the way the character faces, tilted with the camera: the arms are turned to match by the
+## AimPoseModifier (design/gdd/aim_pose.md). The held weapon's own turn is a blend, so drawing and lowering are smooth.
+func _process(_delta: float) -> void:
+	if _gun == null or not weapon_drawn:
+		return
+	var parent := _gun.get_parent() as Node3D
+	var weight := remy.aim_weight()
+	if parent == null or weight <= 0.001:
+		_gun.transform = Transform3D(Basis(), _grip)
+		return
+	var wanted := global_basis.orthonormalized() * Basis(Vector3.RIGHT, -aim_pitch)
+	var local := parent.global_basis.orthonormalized().get_rotation_quaternion().inverse() * wanted.get_rotation_quaternion()
+	_gun.basis = Basis(Quaternion.IDENTITY.slerp(local, minf(weight, 1.0)))
+	_gun.position = _gun.basis * _grip
 
 
 ## Call every physics frame with the horizontal speed.
@@ -96,10 +120,12 @@ func _place_gun() -> void:
 	var holder: Node3D = remy.pistol if weapon_drawn else (remy.sling if long_gun else remy.holster)
 	holder.add_child(_gun)
 	_gun.transform = Transform3D(Basis(), Vector3(0, 0, 0.0))
+	_grip = Vector3.ZERO
 	if weapon_drawn and long_gun:
-		_gun.position = Vector3(0, -0.02, 0.1)   # the stock near the hands, the barrel out in front
+		_grip = Vector3(0, -0.02, 0.1)   # the stock near the hands, the barrel out in front
 	elif weapon_drawn:
-		_gun.position = PISTOL_IN_HAND
+		_grip = PISTOL_IN_HAND
+	_gun.position = _grip
 
 
 ## World position of the muzzle (for tracers), or the chest if unarmed.

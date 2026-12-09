@@ -279,6 +279,7 @@ func _update_aim(delta: float) -> void:
 	_draw_timer = 3.0 if aiming else maxf(0.0, _draw_timer - delta)
 	model.draw_weapon(_draw_timer > 0.0)
 	model.aiming = aiming
+	model.aim_pitch = 0.0 if top_down else pitch.rotation.x
 	var k := clampf(delta * 10.0, 0.0, 1.0)
 	if not top_down:
 		spring_arm.spring_length = lerpf(spring_arm.spring_length, AIM_ARM_LENGTH if aiming else _arm_length, k)

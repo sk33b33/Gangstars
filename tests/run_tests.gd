@@ -32,6 +32,8 @@ func _run() -> void:
 		_test_scenery_units()
 		_test_trains_units()
 		_test_intro_units()
+		_test_aim_pose_units()
+		await _test_aim_pose()
 		print("\n%d passed, %d failed" % [_passed, _failed.size()])
 		for f in _failed:
 			print("  failed: ", f)
@@ -52,6 +54,8 @@ func _run() -> void:
 		return
 	if _args.has("remy-only"):   # --remy-only: just the Remy character (quick while working on it)
 		await _test_remy()
+		_test_aim_pose_units()
+		await _test_aim_pose()
 		print("\n%d passed, %d failed" % [_passed, _failed.size()])
 		for f in _failed:
 			print("  failed: ", f)
@@ -109,6 +113,8 @@ func _run() -> void:
 	_test_survival_units()
 	_test_touch_layout_units()
 	await _test_remy()
+	_test_aim_pose_units()
+	await _test_aim_pose()
 	_test_life_units()
 	if not _args.has("units-only"):   # --units-only: skip the in-game integration tests (fast)
 		await _test_real_people_and_traffic()
@@ -3815,6 +3821,67 @@ func _test_rails_units() -> void:
 		if Geometry2D.is_point_in_polygon(q, s0.deck):
 			on_deck += 1
 	_check(inside_cut == 0 and on_deck > 0, "the baked navigation has nothing in the %s cutting (%d points) and still crosses its deck (%d points)" % [s0.name, inside_cut, on_deck])
+
+
+## The maths behind the aim stance (design/gdd/aim_pose.md).
+func _test_aim_pose_units() -> void:
+	print("== aim stance maths (design/gdd/aim_pose.md)")
+	var left40 := Vector3(sin(deg_to_rad(40.0)), 0.1, cos(deg_to_rad(40.0)))   # an arm 40 degrees to the left of +Z
+	var turn := AimPose.yaw_to_forward(left40, Vector3.BACK)
+	var rot := Basis(Vector3.UP, turn) * left40
+	_check(absf(rad_to_deg(turn) + 40.0) < 0.01 and absf(rot.x) < 0.001, "an arm 40 degrees off the facing needs a 40 degree turn back, and after it the arm points straight ahead (%.1f degrees)" % rad_to_deg(turn))
+	_check(AimPose.yaw_to_forward(Vector3.UP, Vector3.BACK) == 0.0, "an arm pointing straight up has no heading to correct")
+	_check(absf(AimPose.limited(deg_to_rad(120.0), deg_to_rad(75.0), 1.0) - deg_to_rad(75.0)) < 0.0001 and absf(AimPose.limited(1.0, 2.0, 0.5) - 0.5) < 0.0001 and AimPose.limited(1.0, 2.0, 0.0) == 0.0,
+		"the twist is capped at 75 degrees and eased in by the aim blend (nothing at all when not aiming)")
+	_check(absf(rad_to_deg(AimPose.elevation(Vector3(0, 1, 1))) - 45.0) < 0.01, "a direction up and forward in equal measure is 45 degrees above the ground")
+
+
+## In the game: Remy aims and the arms, hands and gun all point the way he faces; the camera pitch tilts them.
+func _test_aim_pose() -> void:
+	print("== Remy's aim stance (design/gdd/aim_pose.md)")
+	var m: RemyPlayerModel = (load("res://scenes/characters/remy/remy_player_model.tscn") as PackedScene).instantiate()
+	root.add_child(m)
+	await process_frame
+	m.set_weapon("pistol")
+	m.draw_weapon(true)
+	m.aiming = true
+	var sk := m.remy.skeleton
+	var arm := sk.find_bone("mixamorig_RightArm")
+	var hand := sk.find_bone("mixamorig_RightHand")
+	var finger := sk.find_bone("mixamorig_RightHandMiddle1")
+	var seen := {"arm": 99.0, "hand": 99.0}
+	var measure := func() -> void:   # after the animation and the aim twist, in the model's space (+Z is where he faces)
+		var to_model := m.global_transform.affine_inverse() * sk.global_transform
+		var a: Vector3 = (to_model * sk.get_bone_global_pose(arm)).origin
+		var h: Vector3 = (to_model * sk.get_bone_global_pose(hand)).origin
+		var f: Vector3 = (to_model * sk.get_bone_global_pose(finger)).origin
+		seen["arm"] = absf(rad_to_deg(atan2((h - a).x, (h - a).z)))
+		seen["hand"] = absf(rad_to_deg(atan2((f - h).x, (f - h).z)))
+	sk.skeleton_updated.connect(measure)
+	for i in 30:
+		m.remy.update_locomotion(0.0, false, true, 0.05)
+		await process_frame
+	var gun := m.find_child("Weapon", true, false) as Node3D
+	var fwd := m.global_basis.inverse() * (gun.global_basis.orthonormalized() * Vector3.BACK)
+	var gun_yaw := absf(rad_to_deg(atan2(fwd.x, fwd.z)))
+	var gun_pitch := rad_to_deg(asin(clampf(fwd.y, -1.0, 1.0)))
+	_check(seen["arm"] < 12.0, "aiming, Remy's gun arm points the way he faces and not across his chest (%.0f degrees off)" % seen["arm"])
+	_check(seen["hand"] < 20.0, "aiming, his gun hand points the way he faces too (%.0f degrees off)" % seen["hand"])
+	_check(gun_yaw < 8.0 and absf(gun_pitch) < 8.0, "the gun points where his arms do, straight ahead (%.0f degrees sideways, %.0f up)" % [gun_yaw, gun_pitch])
+	m.aim_pitch = 0.5   # the camera looks up about 29 degrees
+	for i in 20:
+		m.remy.update_locomotion(0.0, false, true, 0.05)
+		await process_frame
+	fwd = m.global_basis.inverse() * (gun.global_basis.orthonormalized() * Vector3.BACK)
+	gun_pitch = rad_to_deg(asin(clampf(fwd.y, -1.0, 1.0)))
+	_check(absf(gun_pitch - rad_to_deg(0.5)) < 6.0, "looking up 29 degrees with the camera raises the gun to the crosshair (gun %.0f degrees up)" % gun_pitch)
+	m.aiming = false
+	for i in 30:
+		m.remy.update_locomotion(0.0, false, true, 0.05)
+		await process_frame
+	_check(m.remy.aim_weight() < 0.01 and m.find_child("Weapon", true, false).position.is_equal_approx(m._grip), "lowering the gun puts the aim stance away again (blend %.2f)" % m.remy.aim_weight())
+	sk.skeleton_updated.disconnect(measure)
+	m.queue_free()
 
 
 func _test_intro_units() -> void:

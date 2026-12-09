@@ -1,5 +1,8 @@
 # Changelog
 
+## Aim stance
+- Remy's arms, hands and gun now point where he faces and where the crosshair is. The aim clip had the gun arm across his chest (40 degrees off) while the gun pointed straight; now his torso twists to line the arms up, the gun follows the arms, and looking up or down with the camera raises or lowers them (`design/gdd/aim_pose.md`).
+
 ## Opening splash screens
 - The game now opens on black with pictures cycling in and out through black (`assets/intro/`: the Godot logo, the Claude logo, the Gangstars title art) while the suburb loads behind them, then fades up on Remy at his gate with the controls back. A key press skips it once the game is loaded. With no pictures it shows a title card. Skipped in tests, screenshots and profiles; `--no-intro` skips it always (`design/gdd/intro_screen.md`).
 

@@ -52,8 +52,11 @@ static var _remy_rest: Dictionary = {}   # bone name -> Remy's rest Transform3D 
 static var _retargeted: Dictionary = {}  # rig_key -> AnimationLibrary
 
 var _playback: AnimationNodeStateMachinePlayback
+## The camera's pitch while aiming (radians, positive looking up): the arms and gun tilt with it (AimPoseModifier).
+var aim_pitch := 0.0
 var _aim := 0.0
 var _aim_target := 0.0
+var _aim_pose: AimPoseModifier
 var _clock := 0.0                  # seconds of simulated time (the sum of the deltas): not the wall clock, so tests and slow frames agree
 var _jumped_at := -10.0
 var _stood_at := -10.0
@@ -78,6 +81,10 @@ func _ready() -> void:
 	tree.anim_player = tree.get_path_to(anims)
 	tree.active = true
 	_playback = tree.get("parameters/loco/playback") as AnimationNodeStateMachinePlayback
+	_aim_pose = AimPoseModifier.new()   # after the animation: points the gun arm where the character faces
+	_aim_pose.name = "AimPose"
+	_aim_pose.frame = self
+	skeleton.add_child(_aim_pose)
 	var imported := get_node_or_null("Remy/AnimationPlayer")
 	if imported:
 		imported.queue_free()   # the glb's own player is not needed: one AnimationTree drives the skeleton
@@ -194,6 +201,8 @@ func update_locomotion(speed: float, sprinting: bool, on_floor: bool, delta: flo
 	tree.set("parameters/loco/Grounded/speed/scale", play_speed(gait, speed))
 	_aim = move_toward(_aim, _aim_target, aim_response * delta)
 	tree.set("parameters/aim/blend_amount", _aim)
+	_aim_pose.weight = _aim
+	_aim_pose.pitch = aim_pitch
 	_clock += delta
 	var state := _playback.get_current_node()
 	if state == &"FallDown" or state == &"Lying":
@@ -239,6 +248,11 @@ func jump() -> void:
 ## Raise (true) or lower the gun arm: the upper body blends to Pistol_Aim while the legs keep walking.
 func set_aiming(on: bool) -> void:
 	_aim_target = 1.0 if on else 0.0
+
+
+## How far the aim pose is blended in (0 = walking, 1 = aiming).
+func aim_weight() -> float:
+	return _aim
 
 
 func is_aiming() -> bool:
