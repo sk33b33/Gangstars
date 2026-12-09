@@ -4,6 +4,7 @@ extends Node
 ## Desktop builds the whole suburb; a touchscreen loads only what is near you.
 ##   -- --hour=<h> --wait=<s before the shot, so people and cars get going>
 ##   -- --shot=<png> --shot-delay=<s> --cam=x,y,z,tx,ty,tz --at=x,z --radius=<m> --touch --top-down --train
+##   -- --stats=4000,800,500 (with --shot=...): print draw calls, objects, triangles and nodes with the camera's far plane at each of those distances
 ## Design: design/gdd/real_world.md.
 
 const PLAYER_SCENE := "res://scenes/characters/player.tscn"
@@ -189,6 +190,18 @@ func _shoot() -> void:
 				await get_tree().process_frame
 				break
 	_label.text = status_text()
+	if _args.has("stats"):
+		for far_text in str(_args.stats).split(","):
+			player.camera.far = float(far_text)
+			var draw := 0
+			var objs := 0
+			var prims := 0
+			for i in 3:
+				await RenderingServer.frame_post_draw
+				draw += RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME)
+				objs += RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_OBJECTS_IN_FRAME)
+				prims += RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME)
+			print("STATS far=%s draw_calls=%d objects=%d triangles=%d nodes=%d" % [far_text, draw / 3, objs / 3, prims / 3, Performance.get_monitor(Performance.OBJECT_NODE_COUNT)])
 	await RenderingServer.frame_post_draw
 	var path := str(_args.shot)
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(path.get_base_dir()))
