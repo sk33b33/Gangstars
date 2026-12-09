@@ -1,5 +1,8 @@
 # Changelog
 
+## Opening splash screens
+- The game now opens on black with pictures cycling in and out through black (`assets/intro/`: the Godot logo, the Claude logo, the Gangstars title art) while the suburb loads behind them, then fades up on Remy at his gate with the controls back. A key press skips it once the game is loaded. With no pictures it shows a title card. Skipped in tests, screenshots and profiles; `--no-intro` skips it always (`design/gdd/intro_screen.md`).
+
 ## Trains, power poles, traffic hits and more footbridges
 - **Trains** run on the real lines: a train of 4-7 silver carriages comes along the nearest track, dips through the cuttings, slows through stations, blows its horn as it nears you and chimes at each station, with a rumble of wheels (`design/gdd/trains.md`).
 - **Traffic cars** now break trees, shrubs, bins and benches when they run into them (they spare street lights, poles and posts so they cannot darken the streets).

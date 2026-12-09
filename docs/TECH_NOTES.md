@@ -632,3 +632,6 @@ Designs: `design/gdd/rails_bridges.md`, `design/gdd/destructible_scenery.md`. Ra
 - A headless run cannot read a MultiMesh back (`get_instance_transform` returns zeros), so `RealScenery` keeps its own `hidden` flag per item and tests check that.
 - Quick checks: `godot --headless --path . -s tests/run_tests.gd -- --rails-only` (units), `godot --headless --path . --fixed-fps 60 -s tests/run_tests.gd -- --district-only --scenery-only` (in-game physics).
 - Preview shot of a bridge: `xvfb-run -a godot --path . --rendering-driver opengl3 res://scenes/real/real_westridge.tscn -- --shot=res://tests/output/x.png --cam=1343,70,-560,1343,0,-583 --at=1343,-583 --radius=250`.
+
+## Opening splash screens
+`scripts/ui/intro_plan.gd` (timing), `intro_screen.gd` (screen), `data/ui/intro.json` (tuning), pictures in `assets/intro/` (name them `01_...`, `02_...`; run `godot --headless --path . --import` after adding any). `Main` shows it in normal runs; `--no-intro` skips it, `--intro` forces it in a screenshot run. Tests: `-- --rails-only` includes `_test_intro_units`.

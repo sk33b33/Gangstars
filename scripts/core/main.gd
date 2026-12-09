@@ -9,6 +9,7 @@ extends Node
 ##   --profile (print rendering/frame stats after the delay and quit)  --no-lod
 ##   --day=N  --weather=clear|cloudy|windy|rain  --drive=<vehicle id>  --pause-menu  --edit-controls[ --edit-select=<id> --edit-remove=<id> --edit-picker] (with --touch: the button editor)
 ##   --cam=x,y,z,tx,ty,tz (fixed camera at x,y,z looking at tx,ty,tz)
+##   --no-intro (skip the opening splash screens; they are also skipped in screenshots and profiles unless --intro)
 
 @onready var district: District = $Westridge
 @onready var player: Player = $Player
@@ -25,12 +26,22 @@ var pause_menu: PauseMenu
 var waypoint: Waypoint
 var touch: TouchControls
 var tutorial: Tutorial
+var intro: IntroScreen
 
 var _args := {}
 
 
 func _ready() -> void:
 	_args = _parse_args(OS.get_cmdline_user_args())
+	if _intro_wanted():   # the splash goes up first and covers the loading; the player cannot act until it has faded away
+		intro = IntroScreen.new()
+		intro.name = "Intro"
+		add_child(intro)
+		player.input_enabled = false
+		intro.finished.connect(func():   # (a new game's crew choice is open behind the splash: the player stays still until they choose)
+			var choosing: bool = session != null and is_instance_valid(session.crew_picker) and session.crew_picker.visible
+			player.input_enabled = not choosing
+			intro = null)
 	if _args.has("no-lod"):
 		district.use_lod = false
 	hud.set_district_name(district.display_name())
@@ -120,10 +131,19 @@ func _ready() -> void:
 			session.open_crew_picker()
 	if _args.has("hour"):
 		district.director.clock.set_hour(float(_args.hour))  # after loading, so it wins over the save
+	if intro != null:
+		intro.mark_loaded()
 	if _args.has("shot"):
 		_run_screenshot.call_deferred()
 	elif _args.has("profile"):
 		_run_profile.call_deferred()
+
+
+## The opening splash shows in a normal run; not in tests (headless), in screenshots and profiles (unless --intro) or with --no-intro.
+func _intro_wanted() -> bool:
+	if _args.has("no-intro") or DisplayServer.get_name() == "headless":
+		return false
+	return _args.has("intro") or not (_args.has("shot") or _args.has("profile"))
 
 
 func _on_sound_heard(label: String, pos: Vector3) -> void:

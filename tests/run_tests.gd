@@ -27,10 +27,11 @@ func _check(cond: bool, what: String) -> void:
 
 func _run() -> void:
 	District.real_clock_rate = 1.0   # the checks are timed for one game minute per real second; the walks that need the game's slower real clock set it themselves
-	if _args.has("rails-only"):   # --rails-only: just the railway and bridge checks (quick while working on them)
+	if _args.has("rails-only"):   # --rails-only: just the railway, bridge, train and splash-screen checks (quick while working on them)
 		_test_rails_units()
 		_test_scenery_units()
 		_test_trains_units()
+		_test_intro_units()
 		print("\n%d passed, %d failed" % [_passed, _failed.size()])
 		for f in _failed:
 			print("  failed: ", f)
@@ -103,6 +104,7 @@ func _run() -> void:
 	_test_rails_units()
 	_test_scenery_units()
 	_test_trains_units()
+	_test_intro_units()
 	await _test_real_world_streaming()
 	_test_survival_units()
 	_test_touch_layout_units()
@@ -3813,6 +3815,66 @@ func _test_rails_units() -> void:
 		if Geometry2D.is_point_in_polygon(q, s0.deck):
 			on_deck += 1
 	_check(inside_cut == 0 and on_deck > 0, "the baked navigation has nothing in the %s cutting (%d points) and still crosses its deck (%d points)" % [s0.name, inside_cut, on_deck])
+
+
+func _test_intro_units() -> void:
+	print("== opening splash screens (design/gdd/intro_screen.md)")
+	var d := {"seconds_per_image": 3.0, "fade_seconds": 1.0, "min_seconds": 7.0, "reveal_seconds": 2.0}
+	var plan := IntroPlan.from_data(d, 3)
+	var a0 := plan.image_alpha()
+	plan.advance(0.5)
+	var a_in := plan.image_alpha()
+	plan.advance(1.0)   # 1.5 s into the slide: holding
+	var a_hold := plan.image_alpha()
+	plan.advance(1.0)   # 2.5 s: half way through the fade out
+	var a_out := plan.image_alpha()
+	_check(is_zero_approx(a0) and absf(a_in - 0.5) < 0.001 and is_equal_approx(a_hold, 1.0) and absf(a_out - 0.5) < 0.001 and plan.black_alpha() == 1.0,
+		"a slide fades in (half seen after half a fade), holds at full, fades out, and the black stays solid behind it (%.2f, %.2f, %.2f)" % [a_in, a_hold, a_out])
+	# not loaded: the slides keep cycling and wrap round past the last
+	var seen := {}
+	for i in 200:
+		plan.advance(0.1)
+		seen[plan.slide] = true
+	_check(seen.size() == 3 and plan.phase == IntroPlan.Phase.SLIDES, "while the game is still loading the three slides cycle round and round (slides seen %s)" % [seen.keys()])
+	# loaded early: still shows the minimum time, then ends at the end of the slide on screen
+	var quick := IntroPlan.from_data(d, 3)
+	quick.mark_loaded()
+	quick.advance(3.0)   # one slide done, 3 s < 7 s minimum: carries on
+	var carried := quick.phase == IntroPlan.Phase.SLIDES and quick.slide == 1
+	quick.advance(3.0)   # 6 s still under 7
+	quick.advance(3.0)   # the slide that ends at 9 s: now it may finish
+	_check(carried and quick.phase == IntroPlan.Phase.REVEAL, "a game that loads at once still gets the %.0f s minimum, then the splash ends when the slide on screen ends (%d)" % [float(d.min_seconds), quick.phase])
+	quick.advance(1.0)
+	var half := quick.black_alpha()
+	quick.advance(1.0)
+	_check(absf(half - 0.5) < 0.001 and quick.is_done() and quick.black_alpha() == 0.0 and quick.image_alpha() == 0.0, "the black fades away over the reveal (half way: %.2f) and then the splash is done" % half)
+	var late := IntroPlan.from_data(d, 1)
+	late.skip()
+	var early_skip := late.phase == IntroPlan.Phase.SLIDES
+	late.mark_loaded()
+	late.skip()
+	_check(early_skip and late.phase == IntroPlan.Phase.REVEAL, "a key press cannot skip the splash while the game is loading, but skips it once loaded")
+	var none := IntroPlan.from_data({}, 0)
+	_check(none.slides == 1 and none.seconds_per_slide == 3.5 and none.min_seconds == 4.0, "with no data and no pictures the plan still works (one title card, default timing)")
+	_check(IntroScreen.clean_names(PackedStringArray(["b.png.import", "a.png", "a.png.import", "notes.txt", "c.JPG", "d.webp.import"])) == PackedStringArray(["a.png", "b.png", "c.JPG", "d.webp"]),
+		"the picture list takes png/jpg/webp files (an exported game's .import stubs count as the picture), once each, in name order")
+	# the screen itself
+	var screen := IntroScreen.new()
+	get_root().add_child(screen)
+	var finished_n := []
+	screen.finished.connect(func(): finished_n.append(1))
+	var key := InputEventKey.new()
+	key.keycode = KEY_SPACE
+	key.pressed = true
+	var swallowed := screen.consume(key)
+	screen.advance(0.5)
+	var early_alpha: float = screen._black.color.a
+	screen.mark_loaded()
+	screen.consume(key)   # skip (loaded)
+	for i in 60:
+		screen.advance(0.1)
+	_check(swallowed and early_alpha == 1.0 and finished_n.size() == 1 and screen.plan.is_done() and not screen.consume(key), "the splash eats every key press while it is up, covers the game in black, ends with one finished signal after a key press once loaded, and then lets input through")
+	screen.queue_free()
 
 
 func _test_trains_units() -> void:
