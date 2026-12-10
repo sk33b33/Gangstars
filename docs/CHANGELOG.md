@@ -1,5 +1,8 @@
 # Changelog
 
+## 'A SK33B33 Production' splash
+- The splash now opens with the 'A SK33B33 Production' picture (`assets/intro/00_sk33b33.png`), then the Godot and Claude pictures, and ends on the GANGSTARS tap screen.
+
 ## Splash: tap to enter, silent until then, smooth fades
 - The GANGSTARS art is now a tap screen: it waits, as long as you like, for a key press or click before the game starts. No sound plays until that tap. The Godot picture is landscape (16:9) and the fades are smooth (the 3D game is not drawn behind the black, and the world waits to build during a fade) (`design/gdd/intro_screen.md`).
 

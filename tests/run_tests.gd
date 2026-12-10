@@ -4000,8 +4000,9 @@ func _test_intro_units() -> void:
 	_check(none.slides == 1 and none.seconds_per_slide == 3.5 and none.min_seconds == 4.0, "with no data and no pictures the plan still works (one title card, default timing)")
 	_check(IntroScreen.clean_names(PackedStringArray(["b.png.import", "a.png", "a.png.import", "notes.txt", "c.JPG", "d.webp.import"])) == PackedStringArray(["a.png", "b.png", "c.JPG", "d.webp"]),
 		"the picture list takes png/jpg/webp files (an exported game's .import stubs count as the picture), once each, in name order")
-	_check(IntroScreen.find_images("res://assets/intro")[0].ends_with("01_godot.jpg") and IntroScreen.find_images("res://assets/intro")[-1].ends_with("03_gangstars.png"),
-		"the Godot picture comes first and the Gangstars title art last (it is the tap screen)")
+	var pictures := IntroScreen.find_images("res://assets/intro")
+	_check(pictures.size() == 4 and pictures[0].ends_with("00_sk33b33.png") and pictures[1].ends_with("01_godot.jpg") and pictures[-1].ends_with("03_gangstars.png"),
+		"the pictures run 'A SK33B33 Production', Godot, Claude, then the Gangstars title art last (it is the tap screen) (%d found)" % pictures.size())
 	var godot_pic := load("res://assets/intro/01_godot.jpg") as Texture2D
 	_check(godot_pic != null and godot_pic.get_width() * 9 == godot_pic.get_height() * 16, "the Godot picture is landscape 16:9 (%dx%d)" % [godot_pic.get_width(), godot_pic.get_height()])
 	# the screen itself: silent and covered until the tap
