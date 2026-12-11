@@ -6,7 +6,7 @@ extends SceneTree
 
 const HOUSE := "h_-1_-1_47"
 const CAR_LANE := 1.75        # metres from the road's centreline to the car's middle (a 6 m street: the car's far side is 0.35 m inside the kerb)
-const PAVEMENT := 3.9         # from the centreline to where Remy stands (a 6 m street with a 1.8 m pavement: its middle)
+const PAVEMENT := 3.4         # from the centreline to where Remy stands: just over the kerb (a 6 m street is 3.0 m from its centre to the kerb)
 const CAR_BACK := 3.2         # how far along the street the car is, behind Remy's spot
 
 

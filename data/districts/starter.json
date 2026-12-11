@@ -278,8 +278,8 @@
  ],
  "start": {
   "position": [
-   -192.89,
-   -134.83
+   -192.7,
+   -134.37
   ],
   "yaw": 22.0,
   "note": "Remy starts on the pavement in front of his house (Excelsior Street), facing the house, his Golf GTI parked at the kerb beside him. See tools/godot/start_spot.gd."

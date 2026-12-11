@@ -1,5 +1,9 @@
 # Changelog
 
+## Remy's car is a Golf GTI; the Sierra is gone; Remy starts in front of his house
+- Remy's own car is now a 1976 Volkswagen Golf GTI Mk1 (`assets/models/vehicles/gti.glb`, built by `tools/godot/build_gti.gd` from the supplied model). The Ford Sierra model, its build script and source file are removed. The Golf is CC BY-NC-SA: see `docs/THIRD_PARTY.md` (not for commercial release).
+- A new game puts Remy on the pavement of Excelsior Street, facing his house, with the Golf parked at the kerb beside him (`start` and `car_player` in `data/districts/starter.json`, worked out by `tools/godot/start_spot.gd`), instead of at the old plot gate. Nothing is generated on top of either spot.
+
 ## Splash: Claude picture no longer skipped, SK33B33 picture smaller
 - A game that finished loading during the first pictures jumped straight to the GANGSTARS title and skipped the Godot and Claude pictures. Every picture now plays once, in order, before the title.
 - The 'A SK33B33 Production' picture is drawn at 38 % of the screen, centred (`image_scale` in `data/ui/intro.json`; any picture can be given a size the same way).
