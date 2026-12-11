@@ -22,7 +22,7 @@ While aiming (blend `RemyModel.aim_weight()`, 0 to 1):
 Not aiming: nothing changes (weight 0), and the gun goes back to its normal place in the hand.
 
 ## Tuning
-Exported on `AimPoseModifier`: `max_twist_degrees` (75), `max_pitch_degrees` (40), `head_keeps_looking` (0.8), `pitch_follow` (0.6).
+Exported on `AimPoseModifier`: `max_twist_degrees` (75), `max_pitch_degrees` (40), `head_keeps_looking` (0.8), `pitch_follow` (1.0, so the arms rise with the gun).
 `RemyPlayerModel.PISTOL_IN_HAND` is where the pistol's centre sits from the palm.
 
 ## Known limits
