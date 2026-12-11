@@ -31,7 +31,7 @@ var aim_pitch := 0.0:
 
 ## The hand's node (RightHandAttachment/Pistol) was tuned for a placeholder whose origin is the top of the grip; the weapon mesh's
 ## origin is the middle of the gun (grip centre 4 cm below the slide's), so the mesh is moved down and back to put the grip in the palm.
-const PISTOL_IN_HAND := Vector3(0.0, -0.065, 0.0)
+const PISTOL_IN_HAND := Vector3(0.045, -0.065, 0.0)
 var _gun: MeshInstance3D
 var _grip := Vector3.ZERO   # where the gun's own origin sits from the palm, in the gun's own axes (it turns with the gun)
 var _body: CharacterBody3D

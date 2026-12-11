@@ -32,4 +32,4 @@ Exported on `AimPoseModifier`: `max_twist_degrees` (75), `max_pitch_degrees` (40
 
 ## Remy's pistol
 
-Remy's pistol is the supplied "Sci-fi pistol" (Eugen Vahrushin, CC BY 4.0), built by `tools/godot/build_remy_pistol.gd` into `assets/models/weapons/remy_pistol.glb`: about 0.03 x 0.13 x 0.22 m, grip at the origin, muzzle along +Z so it points along his arms. `WeaponLibrary.mesh("pistol", "remy")` returns it; NPCs and every other weapon keep the old meshes. Tuning: `GRIP` / `GRIP_AT` in the builder, `PISTOL_IN_HAND` in `RemyPlayerModel`. Check: playground `-- --wm=pistol`.
+Remy's pistol is the supplied "Sci-fi pistol" (Eugen Vahrushin, CC BY 4.0), built by `tools/godot/build_remy_pistol.gd` into `assets/models/weapons/remy_pistol.glb`: about 0.03 x 0.13 x 0.22 m, grip at the origin, muzzle along +Z so it points along his arms. `WeaponLibrary.mesh("pistol", "remy")` returns it; NPCs and every other weapon keep the old meshes. Tuning: `GRIP` / `GRIP_AT` in the builder, `PISTOL_IN_HAND` in `RemyPlayerModel` (x 0.045 shifts it from under the right hand to between both hands; checked in top and front renders). Check: playground `-- --wm=pistol`.
