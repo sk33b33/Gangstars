@@ -33,6 +33,7 @@ func _run() -> void:
 		_test_trains_units()
 		_test_intro_units()
 		_test_aim_pose_units()
+		_test_parked_car_batcher_units()
 		_test_quality_governor_units()
 		await _test_aim_pose()
 		print("\n%d passed, %d failed" % [_passed, _failed.size()])
@@ -56,6 +57,7 @@ func _run() -> void:
 	if _args.has("remy-only"):   # --remy-only: just the Remy character (quick while working on it)
 		await _test_remy()
 		_test_aim_pose_units()
+		_test_parked_car_batcher_units()
 		await _test_aim_pose()
 		print("\n%d passed, %d failed" % [_passed, _failed.size()])
 		for f in _failed:
@@ -3876,6 +3878,83 @@ func _test_quality_governor_units() -> void:
 	for i in 400:
 		any = any or not off.feed(0.5, read).is_empty()
 	_check(not any, "switched off in the settings, it changes nothing")
+
+
+## Parked cars are merged into a few meshes per material (design/gdd/performance.md, "Merging parked cars").
+func _test_parked_car_batcher_units() -> void:
+	var models := ["hatch", "hatch", "sedan", "skoro", "bakkie", "hatch"]
+	var colours := [Color("#b03030"), Color("#b03030"), Color("#2c5aa0"), Color("#d0d0c8"), Color("#e8e4dc"), Color("#2c5aa0")]
+	var make := func() -> Node3D:
+		var root := Node3D.new()
+		for i in models.size():
+			var pivot := VehicleLibrary.build(root, models[i], colours[i], Vector3(10.0 + i * 3.0, 0.0, 5.0), 0.3 * i)
+			for gi in pivot.find_children("*", "GeometryInstance3D", true, false):
+				(gi as GeometryInstance3D).visibility_range_end = 160.0
+		return root
+	var count_meshes := func(root: Node3D) -> int:
+		var n := 0
+		for mi in root.find_children("*", "MeshInstance3D", true, false):
+			if (mi as MeshInstance3D).visible and (mi as MeshInstance3D).mesh != null:
+				n += (mi as MeshInstance3D).mesh.get_surface_count()
+		return n
+	var plain: Node3D = make.call()
+	var before: int = count_meshes.call(plain)
+	var tris_before := _tri_count(plain)
+	var box_before := _world_aabb(plain)
+	var out := ParkedCarBatcher.merge(plain)
+	var after: int = count_meshes.call(plain)
+	var tris_after := _tri_count(plain)
+	var box_after := _world_aabb(plain)
+	_check(int(out.cars) == models.size() and after < before * 0.5,
+		"merging %d parked cars cuts their mesh surfaces by more than half (%d -> %d)" % [models.size(), before, after])
+	_check(tris_after == tris_before,
+		"merging parked cars keeps exactly the same opaque triangles, none drawn twice (%d -> %d)" % [tris_before, tris_after])
+	_check(box_before.grow(0.05).encloses(box_after) and box_after.size.distance_to(box_before.size) < 0.6,
+		"the merged cars occupy the same space as before (%s vs %s)" % [box_before, box_after])
+	_check(plain.find_children("Wheel*", "MeshInstance3D", true, false).is_empty() and plain.find_children("ParkedCars_*", "MeshInstance3D", false, false).size() > 0,
+		"the wheels are folded into the merged meshes")
+	_check(plain.find_children("*", "Label3D", true, false).size() >= models.size(),
+		"number plates stay as labels so they keep their own short range")
+	var screen_drops := plain.find_children("ScreenDrops", "MeshInstance3D", true, false)
+	_check(screen_drops.all(func(m): return (m as MeshInstance3D).material_override == VehicleLibrary.drops_material()),
+		"the windscreen rain stays its own shared material so rain still reaches it")
+	plain.free()
+	_check(int(ParkedCarBatcher.merge(Node3D.new()).cars) == 0, "merging with no parked cars does nothing")
+
+
+func _tri_count(root: Node) -> int:
+	var n := 0
+	for mi in root.find_children("*", "MeshInstance3D", true, false):
+		var m := (mi as MeshInstance3D).mesh
+		if m == null or not (mi as MeshInstance3D).visible:
+			continue
+		for s in m.get_surface_count():
+			var mat := (mi as MeshInstance3D).get_surface_override_material(s)
+			if mat == null:
+				mat = (mi as MeshInstance3D).material_override
+			if mat is BaseMaterial3D and (mat as BaseMaterial3D).transparency != BaseMaterial3D.TRANSPARENCY_DISABLED:
+				continue
+			var arrays := m.surface_get_arrays(s)
+			var idx = arrays[Mesh.ARRAY_INDEX]
+			n += (idx.size() if idx != null else (arrays[Mesh.ARRAY_VERTEX] as PackedVector3Array).size()) / 3
+	return n
+
+
+func _world_aabb(root: Node3D) -> AABB:
+	var box := AABB()
+	var first := true
+	for mi in root.find_children("*", "MeshInstance3D", true, false):
+		var m := mi as MeshInstance3D
+		if m.mesh == null or not m.visible or m.name == "Blob":
+			continue
+		var xf := ParkedCarBatcher._relative(m, root)
+		var a := xf * m.mesh.get_aabb()
+		if first:
+			box = a
+			first = false
+		else:
+			box = box.merge(a)
+	return box
 
 
 ## The maths behind the aim stance (design/gdd/aim_pose.md).

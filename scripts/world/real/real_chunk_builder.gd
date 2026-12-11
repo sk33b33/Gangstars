@@ -116,6 +116,8 @@ static func build(key: Vector2i, chunk: Dictionary, stats: Dictionary = {}, near
 	RealParkDecor.draw_school_fence(ctx.get("schools", []), surfaces, materials, collision)
 	RealParkDecor.draw_stalls(ctx.get("stalls", []), root, surfaces, materials, props, collision)
 	RealCarParkDecor.draw(ctx.get("car_parks", []), root, surfaces, materials, collision)
+	if ctx.get("batch_cars", true):   # a hundred parked cars would be a thousand draws (design/gdd/performance.md)
+		ParkedCarBatcher.merge(root)
 	for k in surfaces:
 		var st: SurfaceTool = surfaces[k]
 		var mesh_instance := MeshInstance3D.new()

@@ -1,5 +1,8 @@
 # Changelog
 
+## Performance: parked cars merged
+- Parked cars in each streamed piece are folded into a few meshes per material (`ParkedCarBatcher`), cutting about 18 % of the draw calls around the start (4,807 -> 3,940) with identical triangles. Houses, roads and walls were already merged per piece. Corrects an earlier note that said houses were about 45 meshes each (`design/gdd/performance.md`).
+
 ## 'A SK33B33 Production' splash
 - The splash now opens with the 'A SK33B33 Production' picture (`assets/intro/00_sk33b33.png`), then the Godot and Claude pictures, and ends on the GANGSTARS tap screen.
 
