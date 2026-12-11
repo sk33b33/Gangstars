@@ -7,7 +7,7 @@ extends SceneTree
 
 const SRC := "res://art/source/sci_fi_pistol.glb"
 const OUT := "res://assets/models/weapons/remy_pistol.glb"
-const SCALE := 0.01
+const SCALE := 0.012   # 20% over true size: Remy's hands are big, so a true-size handle looked lost in them
 ## The palm's point on the handle in the source's own axes (x back along the slide, y up, z across): the back-strap, a third of the way down.
 const GRIP := Vector3(4.2, -3.5, -2.91)
 ## Where that point goes in the game's gun space (up is y): 2 cm under the gun's middle, the same place the old pistol's grip had.

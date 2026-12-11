@@ -31,7 +31,7 @@ var aim_pitch := 0.0:
 
 ## The hand's node (RightHandAttachment/Pistol) was tuned for a placeholder whose origin is the top of the grip; the weapon mesh's
 ## origin is the middle of the gun (grip centre 4 cm below the slide's), so the mesh is moved down and back to put the grip in the palm.
-const PISTOL_IN_HAND := Vector3(0.045, -0.065, 0.0)
+const PISTOL_IN_HAND := Vector3(0.045, -0.02, 0.07)
 var _gun: MeshInstance3D
 var _grip := Vector3.ZERO   # where the gun's own origin sits from the palm, in the gun's own axes (it turns with the gun)
 var _body: CharacterBody3D
@@ -134,7 +134,7 @@ func _place_gun() -> void:
 ## World position of the muzzle (for tracers), or the chest if unarmed.
 func muzzle_position() -> Vector3:
 	if _gun and weapon_drawn:
-		return _gun.global_transform * Vector3(0, 0.0, 0.2 if not WeaponLibrary.is_long(weapon) else 0.75)
+		return _gun.global_transform * Vector3(0, 0.0, 0.23 if not WeaponLibrary.is_long(weapon) else 0.75)
 	return global_position + Vector3(0, 1.35, 0)
 
 

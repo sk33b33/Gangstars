@@ -7,38 +7,12 @@ extends RefCounted
 const SOURCE := "res://assets/models/props/sneakers.glb"
 const SIDES := {"L": ["mixamorig_LeftFoot", "mixamorig_LeftToe_End"], "R": ["mixamorig_RightFoot", "mixamorig_RightToe_End"]}
 ## Metres: how far the heel of the shoe sits behind the ankle bone, and the room a shoe has beyond the toe tip.
-const HEEL_BEHIND := 0.065
+const HEEL_BEHIND := 0.085
 const TOE_ROOM := 0.02
 const NODE_PREFIX := "Sneaker"
-## Metres above the floor: a short sock covers the ankle from the shoe's collar up, so no bare ankle shows above the high-tops.
-const SOCK_BOTTOM := 0.05
-const SOCK_TOP := 0.235
-const SOCK_RADIUS := [0.043, 0.049]   # at the bottom and at the top
-const SOCK_COLOUR := Color("#e9e6dd")
-
-
-## The sock's cylinder, standing on the floor under the ankle (model frame), as {centre, height}.
-static func sock_fit(foot: Vector3, floor_y: float) -> Dictionary:
-	return {"centre": Vector3(foot.x, floor_y + (SOCK_BOTTOM + SOCK_TOP) * 0.5, foot.z), "height": SOCK_TOP - SOCK_BOTTOM}
-
-
-static func make_sock() -> MeshInstance3D:
-	var cyl := CylinderMesh.new()
-	cyl.bottom_radius = SOCK_RADIUS[0]
-	cyl.top_radius = SOCK_RADIUS[1]
-	cyl.height = SOCK_TOP - SOCK_BOTTOM
-	cyl.radial_segments = 16
-	cyl.rings = 1
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = SOCK_COLOUR
-	mat.roughness = 1.0
-	cyl.material = mat
-	var mi := MeshInstance3D.new()
-	mi.name = "Sock"
-	mi.mesh = cyl
-	return mi
-
-
+## The shoe is a little wider and taller than a scaled-up 1 m model so the foot and heel never poke through its walls.
+const WIDTH_SCALE := 1.14
+const HEIGHT_SCALE := 1.08
 ## A shoe's size and place from the bones: {length, centre, forward} in the model's own frame (y up), the sole on y = floor.
 static func fit(foot: Vector3, toe_end: Vector3, floor_y: float) -> Dictionary:
 	var flat := Vector3(toe_end.x - foot.x, 0.0, toe_end.z - foot.z)
@@ -54,7 +28,7 @@ static func local_transform(fitted: Dictionary, bone: Transform3D) -> Transform3
 	var forward: Vector3 = fitted.forward
 	var up := Vector3.UP
 	var length: float = fitted.length
-	var basis := Basis(up.cross(forward) * length, up * length, forward * length)
+	var basis := Basis(up.cross(forward) * length * WIDTH_SCALE, up * length * HEIGHT_SCALE, forward * length)
 	return bone.affine_inverse() * Transform3D(basis, fitted.centre)
 
 
@@ -84,10 +58,6 @@ static func wear(model: Node3D, skeleton: Skeleton3D, floor_y := 0.0) -> Array[N
 		shoe.transform = local
 		shoe.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 		attach.add_child(shoe)
-		var sock := make_sock()
-		var sf := sock_fit(bone.origin, floor_y)
-		sock.transform = bone.affine_inverse() * Transform3D(Basis(), sf.centre)
-		attach.add_child(sock)
 		worn.append(attach)
 	pair.free()
 	return worn
