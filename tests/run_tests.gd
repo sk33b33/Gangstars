@@ -35,6 +35,7 @@ func _run() -> void:
 		_test_aim_pose_units()
 		_test_parked_car_batcher_units()
 		_test_remy_sneakers_units()
+		_test_remy_pistol_units()
 		_test_quality_governor_units()
 		await _test_aim_pose()
 		print("\n%d passed, %d failed" % [_passed, _failed.size()])
@@ -61,6 +62,7 @@ func _run() -> void:
 		_test_aim_pose_units()
 		_test_parked_car_batcher_units()
 		_test_remy_sneakers_units()
+		_test_remy_pistol_units()
 		await _test_aim_pose()
 		print("\n%d passed, %d failed" % [_passed, _failed.size()])
 		for f in _failed:
@@ -122,6 +124,7 @@ func _run() -> void:
 	await _test_remy()
 	_test_aim_pose_units()
 	_test_remy_sneakers_units()
+	_test_remy_pistol_units()
 	_test_quality_governor_units()
 	await _test_aim_pose()
 	_test_life_units()
@@ -3924,6 +3927,17 @@ func _test_start_spot() -> void:
 	_check(not inside, "neither Remy nor the car is inside a building")
 	_check(RealDistrictData.spots_of([area]).has(remy) and RealDistrictData.spots_of([area]).has(cp), "nothing is generated on top of Remy or his car (both are kept-clear game spots)")
 
+
+## Remy's own pistol mesh (design/gdd/aim_pose.md, "Remy's pistol").
+func _test_remy_pistol_units() -> void:
+	var own := WeaponLibrary.mesh("pistol", "remy")
+	var plain := WeaponLibrary.mesh("pistol")
+	_check(own != null and plain != null and own != plain, "Remy's pistol is the supplied sci-fi pistol, a different mesh from everyone else's pistol")
+	_check(WeaponLibrary.mesh("pistol", "npc") == plain, "an owner with no pistol of their own gets the plain pistol")
+	_check(WeaponLibrary.mesh("shotgun", "remy") == WeaponLibrary.mesh("shotgun"), "Remy's shotgun is still the ordinary shotgun")
+	var box := own.get_aabb()
+	_check(box.size.z > 0.18 and box.size.z < 0.26 and box.size.y < 0.16, "Remy's pistol is a handgun size, about 0.2 m long (%s)" % box.size)
+	_check(box.position.z + box.size.z > 0.08 and box.position.z < 0.0, "the muzzle points along +Z with the grip near the origin")
 
 ## The maths of putting a sneaker on a foot (design/gdd/remy_sneakers.md).
 func _test_remy_sneakers_units() -> void:

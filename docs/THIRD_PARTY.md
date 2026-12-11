@@ -14,6 +14,7 @@
   (http://creativecommons.org/licenses/by/4.0/). Source `art/source/hiace_l2h3.glb`, built into `assets/models/vehicles/taxi.glb` by
   `tools/blender/build_taxi.py`. Changes: scaled, the baked-in wheels cut out and replaced by a made wheel, the texture shrunk to 2048 px,
   seats, markers and the taxi markings added. Credited in the game (Menu > Credits).
+- **Remy's pistol:** "Sci-fi pistol" (https://skfb.ly/6TVWn) by Eugen Vahrushin, Creative Commons Attribution 4.0 (http://creativecommons.org/licenses/by/4.0/). Source `art/source/sci_fi_pistol.glb`, built by `tools/godot/build_remy_pistol.gd` into `assets/models/weapons/remy_pistol.glb` (rescaled, re-oriented, grip at the origin, textures 1024).
 - **Remy's sneakers:** "sneakers" (https://skfb.ly/oqwND) by abazibiz, Creative Commons Attribution 4.0 (http://creativecommons.org/licenses/by/4.0/). Source
   `art/source/sneakers.glb`, built into `assets/models/props/sneakers.glb` by `tools/godot/build_sneakers.gd`. Changes: the pair split into a left and a right
   shoe, each normalised to 1 m long with its sole on the floor, textures shrunk to 1024 px. Credited in the game (Menu > Credits).

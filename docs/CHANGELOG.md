@@ -1,5 +1,7 @@
 # Changelog
 
+- Remy's pistol is now the supplied sci-fi pistol (CC BY, credited in Credits). NPCs keep the plain pistol.
+
 ## Remy wears the sneakers
 - Remy now wears the supplied black high-top sneakers (`assets/models/props/sneakers.glb`, built by `tools/godot/build_sneakers.gd`; `RemySneakers`). They ride on his foot bones through every animation and his old Mixamo shoes stay hidden. CC BY, credited in the game (`design/gdd/remy_sneakers.md`).
 

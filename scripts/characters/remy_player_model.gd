@@ -99,7 +99,7 @@ func set_weapon(p_weapon: String) -> void:
 		return
 	_gun = MeshInstance3D.new()
 	_gun.name = "Weapon"
-	_gun.mesh = WeaponLibrary.mesh(weapon)
+	_gun.mesh = WeaponLibrary.mesh(weapon, "remy")   # his own pistol is the sci-fi one
 	_gun.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	_place_gun()
 
