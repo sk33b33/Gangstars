@@ -16,6 +16,7 @@ const EXTENSIONS := ["png", "jpg", "jpeg", "webp"]
 
 var plan: IntroPlan
 var textures: Array[Texture2D] = []
+var scales: Array[float] = []   # per picture, how big it is drawn (1 = the whole screen)
 var _black: ColorRect
 var _picture: TextureRect
 var _title: Label
@@ -36,6 +37,7 @@ func _ready() -> void:
 		var tex := load(path) as Texture2D
 		if tex != null:
 			textures.append(tex)
+			scales.append(scale_for(_data, path))
 	plan = IntroPlan.from_data(_data, textures.size())
 	_black = ColorRect.new()
 	_black.color = Color.BLACK
@@ -117,6 +119,27 @@ func advance(delta: float) -> void:
 	_apply()
 
 
+## Sizes the picture box to `s` of the screen (1 = full), centred; the picture keeps its shape inside it.
+func _fit(s: float) -> void:
+	var half := clampf(s, 0.1, 1.0) * 0.5
+	_picture.anchor_left = 0.5 - half
+	_picture.anchor_right = 0.5 + half
+	_picture.anchor_top = 0.5 - half
+	_picture.anchor_bottom = 0.5 + half
+	_picture.offset_left = 0.0
+	_picture.offset_right = 0.0
+	_picture.offset_top = 0.0
+	_picture.offset_bottom = 0.0
+
+
+## How big a picture is drawn, as a share of the screen (data/ui/intro.json "image_scale", by file name without extension; default 1).
+static func scale_for(data: Dictionary, path: String) -> float:
+	var table: Variant = data.get("image_scale", {})
+	if not (table is Dictionary):
+		return 1.0
+	return clampf(float((table as Dictionary).get(path.get_file().get_basename(), 1.0)), 0.1, 1.0)
+
+
 func _apply() -> void:
 	_black.color.a = plan.black_alpha()
 	var a := plan.image_alpha()
@@ -124,6 +147,7 @@ func _apply() -> void:
 		if _shown != plan.slide:
 			_shown = plan.slide
 			_picture.texture = textures[plan.slide % textures.size()]
+			_fit(scales[plan.slide % scales.size()])
 		_picture.modulate.a = a
 	else:
 		_title.modulate.a = a

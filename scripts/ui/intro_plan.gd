@@ -2,7 +2,7 @@ class_name IntroPlan
 extends RefCounted
 ## The timing of the opening splash screens, with no scene in it so it can be tested on its own. The slides cycle (each one
 ## fades in from black, holds, fades out to black) until the game has finished loading AND at least `min_seconds` have passed;
-## the plan then goes to the LAST slide (the title art) and holds it, waiting for a tap: TITLE. A tap (only once the title is
+## every picture before the last has been shown once, the plan then goes to the LAST slide (the title art) and holds it, waiting for a tap: TITLE. A tap (only once the title is
 ## fully shown) fades the picture out (LEAVE) and the black away to the game (REVEAL). Tuning: data/ui/intro.json.
 ## Design: design/gdd/intro_screen.md.
 
@@ -62,7 +62,7 @@ func advance(delta: float) -> void:
 				phase = Phase.TITLE   # the title is already up and holding: it just stays (no flicker)
 			elif _t >= seconds_per_slide:
 				_t -= seconds_per_slide
-				if ready:
+				if ready and slide >= slides - 2:   # every picture before the title has been shown by now
 					slide = slides - 1
 					phase = Phase.TITLE
 					_t = 0.0

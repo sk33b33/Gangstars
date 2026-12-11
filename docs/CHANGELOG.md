@@ -1,5 +1,9 @@
 # Changelog
 
+## Splash: Claude picture no longer skipped, SK33B33 picture smaller
+- A game that finished loading during the first pictures jumped straight to the GANGSTARS title and skipped the Godot and Claude pictures. Every picture now plays once, in order, before the title.
+- The 'A SK33B33 Production' picture is drawn at 55 % of the screen, centred (`image_scale` in `data/ui/intro.json`; any picture can be given a size the same way).
+
 ## Performance: parked cars merged
 - Parked cars in each streamed piece are folded into a few meshes per material (`ParkedCarBatcher`), cutting about 18 % of the draw calls around the start (4,807 -> 3,940) with identical triangles. Houses, roads and walls were already merged per piece. Corrects an earlier note that said houses were about 45 meshes each (`design/gdd/performance.md`).
 

@@ -4049,6 +4049,23 @@ func _test_intro_units() -> void:
 	quick.advance(3.0)   # the slide that ends at 9 s: now it may finish, and the title comes up
 	var at_title := quick.phase == IntroPlan.Phase.TITLE and quick.slide == 2
 	_check(carried and at_title, "a game that loads at once still gets the %.0f s minimum, then the last picture (the title art) comes up (phase %d, slide %d)" % [float(d.min_seconds), quick.phase, quick.slide])
+	# a game that loads before the first picture is over still shows every picture once, in order (the second one was skipped)
+	var fast4 := IntroPlan.from_data({"seconds_per_image": 3.0, "fade_seconds": 1.0, "min_seconds": 1.0}, 4)
+	fast4.mark_loaded()
+	var order: Array[int] = [0]
+	for i in 400:
+		fast4.advance(0.05)
+		if fast4.phase == IntroPlan.Phase.SLIDES and fast4.slide != order[-1]:
+			order.append(fast4.slide)
+	_check(order == [0, 1, 2] and fast4.phase == IntroPlan.Phase.TITLE and fast4.slide == 3,
+		"a game that loads at once still shows every picture before the title, none skipped (slides shown %s, then the title)" % [order])
+	_check(IntroScreen.scale_for({"image_scale": {"00_sk33b33": 0.55}}, "res://assets/intro/00_sk33b33.png") == 0.55
+		and IntroScreen.scale_for({"image_scale": {"00_sk33b33": 0.55}}, "res://assets/intro/01_godot.jpg") == 1.0
+		and IntroScreen.scale_for({}, "x.png") == 1.0 and IntroScreen.scale_for({"image_scale": {"x": 9.0}}, "x.png") == 1.0,
+		"a picture can be drawn smaller than the screen from the data file (default full size, never bigger)")
+	var shipped: Variant = DataFiles.load_json("res://data/ui/intro.json")
+	_check(shipped is Dictionary and IntroScreen.scale_for(shipped, "res://assets/intro/00_sk33b33.png") < 0.8,
+		"the SK33B33 picture ships smaller than the screen so it sits snug in the middle")
 	var early_tap := quick.skip()   # the title is still fading in
 	quick.advance(0.5)
 	var half_title := quick.image_alpha()

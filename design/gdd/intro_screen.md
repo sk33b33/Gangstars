@@ -84,3 +84,8 @@ slide), `min_seconds` (0-10; how long the splash shows even if the game loads at
 - **Pictures.** The Godot picture is a 16:9 1920x1080 version of the original square (`tools/make_intro_landscape.py`: the picture enlarged 1.5x, its edge colours continued outwards).
 
 - **Order (4 pictures):** `00_sk33b33.png` ("A SK33B33 Production"), `01_godot.jpg`, `02_claude.webp`, `03_gangstars.png` (the tap screen, always last).
+
+
+## Picture size and order (added)
+- `data/ui/intro.json` `image_scale` maps a file name (no extension) to its share of the screen, 0.1 to 1.0, centred; default 1. `00_sk33b33` is 0.55.
+- The title (last picture) comes up only after every picture before it has been shown once, however fast the game loads. Checked in `_test_intro_units`.
