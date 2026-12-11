@@ -10,6 +10,33 @@ const SIDES := {"L": ["mixamorig_LeftFoot", "mixamorig_LeftToe_End"], "R": ["mix
 const HEEL_BEHIND := 0.065
 const TOE_ROOM := 0.02
 const NODE_PREFIX := "Sneaker"
+## Metres above the floor: a short sock covers the ankle from the shoe's collar up, so no bare ankle shows above the high-tops.
+const SOCK_BOTTOM := 0.05
+const SOCK_TOP := 0.235
+const SOCK_RADIUS := [0.043, 0.049]   # at the bottom and at the top
+const SOCK_COLOUR := Color("#e9e6dd")
+
+
+## The sock's cylinder, standing on the floor under the ankle (model frame), as {centre, height}.
+static func sock_fit(foot: Vector3, floor_y: float) -> Dictionary:
+	return {"centre": Vector3(foot.x, floor_y + (SOCK_BOTTOM + SOCK_TOP) * 0.5, foot.z), "height": SOCK_TOP - SOCK_BOTTOM}
+
+
+static func make_sock() -> MeshInstance3D:
+	var cyl := CylinderMesh.new()
+	cyl.bottom_radius = SOCK_RADIUS[0]
+	cyl.top_radius = SOCK_RADIUS[1]
+	cyl.height = SOCK_TOP - SOCK_BOTTOM
+	cyl.radial_segments = 16
+	cyl.rings = 1
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = SOCK_COLOUR
+	mat.roughness = 1.0
+	cyl.material = mat
+	var mi := MeshInstance3D.new()
+	mi.name = "Sock"
+	mi.mesh = cyl
+	return mi
 
 
 ## A shoe's size and place from the bones: {length, centre, forward} in the model's own frame (y up), the sole on y = floor.
@@ -57,6 +84,10 @@ static func wear(model: Node3D, skeleton: Skeleton3D, floor_y := 0.0) -> Array[N
 		shoe.transform = local
 		shoe.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 		attach.add_child(shoe)
+		var sock := make_sock()
+		var sf := sock_fit(bone.origin, floor_y)
+		sock.transform = bone.affine_inverse() * Transform3D(Basis(), sf.centre)
+		attach.add_child(sock)
 		worn.append(attach)
 	pair.free()
 	return worn

@@ -1,5 +1,7 @@
 # Changelog
 
+- Settings > Video: window resolution drop-down (640x360 up to 4K). Splash fades are quicker. Remy wears white socks so no ankle shows above his sneakers. His arms now follow the full camera pitch so the pistol stays in his hands when he looks up or down.
+
 - Remy's pistol is now held between both hands, and is the supplied sci-fi pistol (CC BY, credited in Credits). NPCs keep the plain pistol.
 
 ## Remy wears the sneakers

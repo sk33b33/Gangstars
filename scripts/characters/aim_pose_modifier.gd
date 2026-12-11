@@ -17,7 +17,7 @@ var forward := Vector3(0, 0, -1)
 @export_range(0.0, 60.0) var max_pitch_degrees := 40.0
 @export_range(0.0, 1.0) var head_keeps_looking := 0.8
 ## How much of the camera's pitch the torso takes (the gun itself follows the full pitch, see RemyPlayerModel).
-@export_range(0.0, 1.0) var pitch_follow := 0.6
+@export_range(0.0, 1.0) var pitch_follow := 1.0
 
 var _spine: PackedInt32Array
 var _neck: PackedInt32Array

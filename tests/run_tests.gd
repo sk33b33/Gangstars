@@ -36,6 +36,7 @@ func _run() -> void:
 		_test_parked_car_batcher_units()
 		_test_remy_sneakers_units()
 		_test_remy_pistol_units()
+		_test_resolution_units()
 		_test_quality_governor_units()
 		await _test_aim_pose()
 		print("\n%d passed, %d failed" % [_passed, _failed.size()])
@@ -63,6 +64,7 @@ func _run() -> void:
 		_test_parked_car_batcher_units()
 		_test_remy_sneakers_units()
 		_test_remy_pistol_units()
+		_test_resolution_units()
 		await _test_aim_pose()
 		print("\n%d passed, %d failed" % [_passed, _failed.size()])
 		for f in _failed:
@@ -125,6 +127,7 @@ func _run() -> void:
 	_test_aim_pose_units()
 	_test_remy_sneakers_units()
 	_test_remy_pistol_units()
+	_test_resolution_units()
 	_test_quality_governor_units()
 	await _test_aim_pose()
 	_test_life_units()
@@ -3938,6 +3941,24 @@ func _test_remy_pistol_units() -> void:
 	var box := own.get_aabb()
 	_check(box.size.z > 0.18 and box.size.z < 0.26 and box.size.y < 0.16, "Remy's pistol is a handgun size, about 0.2 m long (%s)" % box.size)
 	_check(box.position.z + box.size.z > 0.08 and box.position.z < 0.0, "the muzzle points along +Z with the grip near the origin")
+
+## Window resolution setting (design/gdd/settings_resolution.md) and Remy's socks (design/gdd/remy_sneakers.md).
+func _test_resolution_units() -> void:
+	print("== Window resolution setting")
+	var fb := Vector2i(1280, 720)
+	_check(SettingsStore.parse_resolution("1920x1080", fb) == Vector2i(1920, 1080), "'1920x1080' reads as a 1920 by 1080 window")
+	_check(SettingsStore.parse_resolution("banana", fb) == fb and SettingsStore.parse_resolution("10x10", fb) == fb and SettingsStore.parse_resolution("99999x1080", fb) == fb, "unreadable or absurd sizes fall back to 1280x720")
+	var s := SettingsStore.new()
+	_check(s.get_value("video/resolution") == "1280x720", "the default window is still 1280x720")
+	s.set_value("video/resolution", "garbage")
+	_check(s.get_value("video/resolution") == "1280x720", "a bad saved resolution is replaced by the default")
+	s.set_value("video/resolution", "1600x900")
+	_check(s.get_value("video/resolution") == "1600x900", "a chosen resolution is kept")
+	var small := SettingsStore.resolutions_for(Vector2i(1366, 768), Vector2i(1280, 720))
+	_check(small.has(Vector2i(640, 360)) and small.has(Vector2i(1366, 768)) and not small.has(Vector2i(1920, 1080)), "a 1366x768 screen is offered lower sizes up to its own, not bigger ones")
+	_check(SettingsStore.resolutions_for(Vector2i(1280, 720), Vector2i(2560, 1440)).has(Vector2i(2560, 1440)), "the current size is always in the list, even above the screen")
+	var sock := RemySneakers.sock_fit(Vector3(1.0, 0.1, 2.0), 0.0)
+	_check(float(sock.centre.y) - float(sock.height) * 0.5 < 0.08 and float(sock.centre.y) + float(sock.height) * 0.5 > 0.2, "a sock runs from the ankle up past the shoe's collar, so no bare ankle shows")
 
 ## The maths of putting a sneaker on a foot (design/gdd/remy_sneakers.md).
 func _test_remy_sneakers_units() -> void:

@@ -96,6 +96,7 @@ func _build() -> void:
 	_check("Sound captions (e.g. [Gunshot], [Taxi hooter])", "access/captions")
 	_check("Speech bubbles over people who talk", "access/speech_bubbles")
 	_heading("Video", 20)
+	_resolution_choice()
 	_slider("Field of view", "video/fov", 55.0, 95.0, 1.0)
 	_slider("Render scale", "video/render_scale", 0.5, 1.0, 0.05)
 	_slider("View distance (m): lower is faster", "video/view_distance", 400.0, 1500.0, 50.0)
@@ -213,6 +214,26 @@ func _slider(label: String, key: String, lo: float, hi: float, step: float) -> v
 	s.custom_minimum_size = Vector2(300, 24)
 	s.value_changed.connect(func(v: float): _store(key, v))
 	row.add_child(s)
+	_rows.add_child(row)
+
+
+## Window size (windowed play): lower is faster, higher is sharper. Fullscreen uses the screen's own size.
+func _resolution_choice() -> void:
+	var row := HBoxContainer.new()
+	var l := Label.new()
+	l.text = "Window resolution (not in fullscreen)"
+	l.custom_minimum_size = Vector2(240, 0)
+	row.add_child(l)
+	var pick := OptionButton.new()
+	pick.name = "video_resolution"
+	var current := SettingsStore.parse_resolution(str(settings.get_value("video/resolution")), Vector2i(1280, 720))
+	var sizes := SettingsStore.resolutions_for(DisplayServer.screen_get_size(), current)
+	for i in sizes.size():
+		pick.add_item(SettingsStore.resolution_text(sizes[i]).replace("x", " x "))
+		if sizes[i] == current:
+			pick.select(i)
+	pick.item_selected.connect(func(i: int): _store("video/resolution", SettingsStore.resolution_text(sizes[i])))
+	row.add_child(pick)
 	_rows.add_child(row)
 
 

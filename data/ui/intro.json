@@ -1,10 +1,10 @@
 {
   "images_dir": "res://assets/intro",
-  "seconds_per_image": 3.5,
-  "fade_seconds": 0.8,
-  "min_seconds": 4.0,
-  "reveal_seconds": 1.2,
-  "leave_seconds": 0.6,
+  "seconds_per_image": 2.2,
+  "fade_seconds": 0.4,
+  "min_seconds": 3.0,
+  "reveal_seconds": 0.6,
+  "leave_seconds": 0.3,
   "image_scale": {"00_sk33b33": 0.38},
   "title": "GANGSTARS",
   "subtitle": "Westridge, Mitchells Plain"
