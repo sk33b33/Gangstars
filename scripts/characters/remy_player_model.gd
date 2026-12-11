@@ -47,6 +47,9 @@ func _ready() -> void:
 	if remy.pistol:
 		for c in remy.pistol.get_children():
 			c.visible = false   # the box placeholder: real weapons are drawn from WeaponLibrary
+	if not RemySneakers.wear(remy, remy.skeleton).is_empty():   # Remy's own sneakers (his Mixamo shoes stay hidden)
+		remy.hidden_slots.append("Shoes")
+		remy.set_part_visible("Shoes", false)
 
 
 ## Dresses the character (crew colours). The shirt tints the top, the trousers the bottoms, the skin the body.

@@ -34,6 +34,7 @@ func _run() -> void:
 		_test_intro_units()
 		_test_aim_pose_units()
 		_test_parked_car_batcher_units()
+		_test_remy_sneakers_units()
 		_test_quality_governor_units()
 		await _test_aim_pose()
 		print("\n%d passed, %d failed" % [_passed, _failed.size()])
@@ -59,6 +60,7 @@ func _run() -> void:
 		await _test_remy()
 		_test_aim_pose_units()
 		_test_parked_car_batcher_units()
+		_test_remy_sneakers_units()
 		await _test_aim_pose()
 		print("\n%d passed, %d failed" % [_passed, _failed.size()])
 		for f in _failed:
@@ -119,6 +121,7 @@ func _run() -> void:
 	_test_touch_layout_units()
 	await _test_remy()
 	_test_aim_pose_units()
+	_test_remy_sneakers_units()
 	_test_quality_governor_units()
 	await _test_aim_pose()
 	_test_life_units()
@@ -3922,6 +3925,26 @@ func _test_start_spot() -> void:
 	_check(RealDistrictData.spots_of([area]).has(remy) and RealDistrictData.spots_of([area]).has(cp), "nothing is generated on top of Remy or his car (both are kept-clear game spots)")
 
 
+## The maths of putting a sneaker on a foot (design/gdd/remy_sneakers.md).
+func _test_remy_sneakers_units() -> void:
+	print("== Remy's sneakers (design/gdd/remy_sneakers.md)")
+	var fitted := RemySneakers.fit(Vector3(1.0, 0.12, 2.0), Vector3(1.0, 0.02, 0.8), 0.0)   # ankle at (1, 0.12, 2); the toe tip 1.2 m along -Z (for the test)
+	_check(absf(float(fitted.length) - (1.2 + RemySneakers.HEEL_BEHIND + RemySneakers.TOE_ROOM)) < 0.001 and fitted.forward.is_equal_approx(Vector3(0, 0, -1)) and is_zero_approx(fitted.centre.y),
+		"a shoe is the ankle-to-toe distance plus a heel and some room long, points the way the foot does, and its sole is on the floor (%.3f m)" % float(fitted.length))
+	var back: Vector3 = fitted.centre - fitted.forward * float(fitted.length) * 0.5
+	_check(absf((back - Vector3(1.0, 0.0, 2.0)).dot(fitted.forward) + RemySneakers.HEEL_BEHIND) < 0.001, "its heel end is a heel's length behind the ankle")
+	var bone := Transform3D(Basis(Vector3.UP, 0.7), Vector3(1.0, 0.12, 2.0))
+	var local := RemySneakers.local_transform(fitted, bone)
+	_check((bone * local).origin.is_equal_approx(fitted.centre) and absf((bone * local).basis.z.length() - float(fitted.length)) < 0.001,
+		"on its foot bone the shoe lands exactly on the fitted spot, at the fitted size (whatever way the bone is turned)")
+	var pair := (load(RemySneakers.SOURCE) as PackedScene).instantiate()
+	var l := pair.get_node_or_null("sneaker_L") as MeshInstance3D
+	var r := pair.get_node_or_null("sneaker_R") as MeshInstance3D
+	_check(l != null and r != null and absf(l.mesh.get_aabb().size.z - 1.0) < 0.01 and l.mesh.get_aabb().position.y > -0.01 and absf(l.mesh.get_aabb().get_center().x) < 0.05,
+		"the sneaker file has a left and a right shoe, each 1 m long with its sole on the floor and centred, so the game can size it")
+	pair.free()
+
+
 ## Parked cars are merged into a few meshes per material (design/gdd/performance.md, "Merging parked cars").
 func _test_parked_car_batcher_units() -> void:
 	var models := ["hatch", "hatch", "sedan", "skoro", "bakkie", "hatch"]
@@ -5562,6 +5585,19 @@ func _test_remy_as_player(main: Node, district: District, player: Player) -> voi
 	player.snap_camera()
 	for i in 30:
 		await physics_frame
+	var remy_rig: RemyModel = m.remy
+	var shoe_l := remy_rig.skeleton.get_node_or_null("SneakerL") as BoneAttachment3D
+	var shoe_r := remy_rig.skeleton.get_node_or_null("SneakerR") as BoneAttachment3D
+	remy_rig.set_part_visible("Shoes", true)
+	_check(shoe_l != null and shoe_r != null and not remy_rig.part("Shoes").visible,
+		"Remy wears his two sneakers, and his old Mixamo shoes stay hidden even when an outfit asks for them")
+	if shoe_l and shoe_r:
+		var foot_l := remy_rig.skeleton.global_transform * remy_rig.skeleton.get_bone_global_pose(remy_rig.skeleton.find_bone("mixamorig_LeftFoot")).origin
+		var shoe_l_at := (shoe_l.get_child(0) as Node3D).global_position
+		var shoe_r_at := (shoe_r.get_child(0) as Node3D).global_position
+		_check(Vector2(foot_l.x - shoe_l_at.x, foot_l.z - shoe_l_at.z).length() < 0.25 and shoe_l_at.y > player.global_position.y - 0.1 and shoe_l_at.y < player.global_position.y + 0.6
+			and shoe_r_at.y > player.global_position.y - 0.1 and shoe_r_at.y < player.global_position.y + 0.6,
+			"while he runs the sneakers stay on his feet (left shoe %.2f m from the foot bone, soles %.2f and %.2f m above the floor)" % [Vector2(foot_l.x - shoe_l_at.x, foot_l.z - shoe_l_at.z).length(), shoe_l_at.y - player.global_position.y, shoe_r_at.y - player.global_position.y])
 	# Weapons: slung or holstered when away, in the hands when drawn.
 	m.set_weapon("shotgun")
 	_check(m._gun != null and m._gun.get_parent() == m.remy.sling and not m.weapon_drawn, "a shotgun hangs across his back")

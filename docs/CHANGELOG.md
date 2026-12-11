@@ -1,5 +1,8 @@
 # Changelog
 
+## Remy wears the sneakers
+- Remy now wears the supplied black high-top sneakers (`assets/models/props/sneakers.glb`, built by `tools/godot/build_sneakers.gd`; `RemySneakers`). They ride on his foot bones through every animation and his old Mixamo shoes stay hidden. CC BY, credited in the game (`design/gdd/remy_sneakers.md`).
+
 ## Remy's car is a Golf GTI; the Sierra is gone; Remy starts in front of his house
 - Remy's own car is now a 1976 Volkswagen Golf GTI Mk1 (`assets/models/vehicles/gti.glb`, built by `tools/godot/build_gti.gd` from the supplied model). The Ford Sierra model, its build script and source file are removed. The Golf is CC BY-NC-SA: see `docs/THIRD_PARTY.md` (not for commercial release).
 - A new game puts Remy on the pavement of Excelsior Street, facing his house, with the Golf parked at the kerb beside him (`start` and `car_player` in `data/districts/starter.json`, worked out by `tools/godot/start_spot.gd`), instead of at the old plot gate. Nothing is generated on top of either spot.

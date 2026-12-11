@@ -42,6 +42,8 @@ const AIM_FRAME_TIME := 0.75
 var tree: AnimationTree
 var anims: AnimationPlayer
 var skeleton: Skeleton3D
+## Parts that stay hidden whatever the outfit says (Remy's own sneakers replace his Mixamo shoes: RemySneakers).
+var hidden_slots: Array[String] = []
 var holster: Node3D                # where a pistol rides on the right hip (barrel down)
 var sling: Node3D                  # where a long gun rides on the back (barrel up)
 var pistol: Node3D                 # the placeholder gun: RightHandAttachment (a BoneAttachment3D on mixamorig_RightHand) > Pistol
@@ -336,7 +338,7 @@ func set_part_texture(slot: String, albedo: Texture2D) -> void:
 func set_part_visible(slot: String, on: bool) -> void:
 	var mi := part(slot)
 	if mi:
-		mi.visible = on
+		mi.visible = on and not hidden_slots.has(slot)
 
 
 ## Swaps a part's mesh for one skinned to the same Mixamo skeleton (a different top, a female body...).
