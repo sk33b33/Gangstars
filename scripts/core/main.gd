@@ -56,10 +56,16 @@ func _ready() -> void:
 	session.name = "Session"
 	if save_path == "user://savegame.json":
 		save_path = "user://savegame_real.json"   # (named for the real Westridge: a save from the old made-up districts is a different world)
-	var home: HousePlot = district.plots.get(GameSession.SAFEHOUSE_ID)   # a new game starts at your own gate
-	if home:
-		player.global_position = home.gate_position() + Vector3(0, 0.15, 0)
+	var start := _start_spot()
+	if not start.is_empty():   # a new game starts on the pavement in front of Remy's house, his car at the kerb (data/districts/starter.json "start")
+		player.global_position = Vector3(start.position.x, 0.15, start.position.y)
 		player.snap_camera()
+		player.pivot.rotation.y = deg_to_rad(float(start.yaw))
+	else:
+		var home: HousePlot = district.plots.get(GameSession.SAFEHOUSE_ID)   # no start in the data: at your own gate
+		if home:
+			player.global_position = home.gate_position() + Vector3(0, 0.15, 0)
+			player.snap_camera()
 	district.player = player
 	session.save_path = _args.get("load", save_path)
 	add_child(session)
@@ -315,6 +321,15 @@ func _unhandled_input(event: InputEvent) -> void:
 		var text := debug_overlay.run_reachability()
 		print(text)
 		hud.show_message(text)
+
+
+## The new-game start from the first area's data: {position: Vector2, yaw: degrees}, or {} when it has none.
+func _start_spot() -> Dictionary:
+	for area in district.areas:
+		var s: Variant = area.get("start")
+		if s is Dictionary and (s as Dictionary).has("position"):
+			return {"position": DataFiles.to_vec2(s.position), "yaw": float(s.get("yaw", 0.0))}
+	return {}
 
 
 func _run_screenshot() -> void:

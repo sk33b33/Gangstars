@@ -26,7 +26,7 @@ const DIMS := {
 	"panel_van": {"w": 1.85, "h": 2.5, "belt": 1.1, "roof": 2.0, "ws": [2.33, 1.12, 1.77, 1.92], "wb": 3.0},
 	"bus": {"w": 2.4, "h": 4.4, "belt": 1.12, "roof": 2.76, "ws": [4.18, 1.14, 4.0, 2.7], "wb": 5.6},
 	"refuse": {"w": 2.3, "h": 3.3, "belt": 1.4, "roof": 2.46, "ws": [3.13, 1.32, 2.95, 2.4], "wb": 4.4},
-	"sierra": {"w": 1.78, "h": 2.25, "belt": 0.92, "roof": 1.42, "ws": [0.8, 0.99, 0.23, 1.33], "wb": 2.63},
+	"gti": {"w": 1.63, "h": 1.85, "belt": 0.86, "roof": 1.33, "ws": [0.78, 0.88, 0.39, 1.27], "wb": 2.37},
 	"scooter": {"w": 0.5, "h": 0.95, "belt": 0.7, "roof": 1.0, "ws": [], "wb": 1.24},
 }
 const SLOGANS := ["taxi_slogan_a", "taxi_slogan_b"]
@@ -48,7 +48,7 @@ static func age_for(model: String, seed: int) -> float:
 			return 0.25 + base * 0.6
 		"bus", "refuse":
 			return 0.3 + base * 0.5
-		"sierra":
+		"gti":
 			return 0.04   # Remy's car is looked after
 	return base * 0.9
 
@@ -126,7 +126,7 @@ static func dress(pivot: Node3D, tilt: Node3D, model: String, color: Color, seed
 			_bakkie(tilt, d, color, seed)
 		"bus":
 			_bus(tilt, d, seed)
-		"sierra":
+		"gti":
 			_reverse_lamps(pivot, tilt)
 	_extras(tilt, d, model, seed, color)
 	if model != "scooter":
@@ -137,7 +137,7 @@ static func dress(pivot: Node3D, tilt: Node3D, model: String, color: Color, seed
 static func _reverse_lamps(pivot: Node3D, tilt: Node3D) -> void:
 	var mat := VehicleLibrary._glow(Color("#cfd3d8"), Color("#ffffff"))
 	for sx: float in [-1.0, 1.0]:
-		var lamp := _box(tilt, Vector3(0.16, 0.07, 0.03), Vector3(sx * 0.52, 0.69, -2.22), Color.WHITE, 30.0)
+		var lamp := _box(tilt, Vector3(0.16, 0.07, 0.03), Vector3(sx * 0.5, 0.62, -1.84), Color.WHITE, 30.0)
 		lamp.material_override = mat
 	pivot.set_meta("reverse_lamp", mat)
 

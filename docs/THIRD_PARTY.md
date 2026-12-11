@@ -14,7 +14,10 @@
   (http://creativecommons.org/licenses/by/4.0/). Source `art/source/hiace_l2h3.glb`, built into `assets/models/vehicles/taxi.glb` by
   `tools/blender/build_taxi.py`. Changes: scaled, the baked-in wheels cut out and replaced by a made wheel, the texture shrunk to 2048 px,
   seats, markers and the taxi markings added. Credited in the game (Menu > Credits).
-- **Remy's car model:** "Ford Sierra" by poormancantaffordto3dmodels (https://skfb.ly/onCrE), Creative Commons Attribution 4.0
-  (http://creativecommons.org/licenses/by/4.0/). Source `art/source/ford_sierra.glb`, built into `assets/models/vehicles/sierra.glb` by
-  `tools/blender/build_sierra.py`. Changes: the engine, suspension, roll cage and duplicate wheels removed, parts joined and decimated, plain
-  role colours, markers for the wheels, seats, wipers and steering wheel. Credited in the game (Menu > Credits).
+- **Remy's car model:** "1976 Volkswagen Golf GTI Mk1" by Ddiaz Design (https://skfb.ly/ptoRT), Creative Commons
+  Attribution-NonCommercial-ShareAlike 4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/). Source `art/source/vw_golf_gti_mk1.glb`, built into
+  `assets/models/vehicles/gti.glb` by `tools/godot/build_gti.gd`. Changes: the engine, underside and steering wheel removed, parts regrouped into role
+  materials, the four wheels split out and rebuilt as one, markers for the wheels, seats, wipers and steering wheel, scaled to the road. Credited in the
+  game (Menu > Credits). **NonCommercial and ShareAlike:** the game must not be sold or monetised while this model is in it, and anything built from the
+  model (`gti.glb`) is shared under the same licence. Remove the model (and set `VehicleLibrary.EXTRA_SOURCES`/`EXCLUSIVE` back to a hatchback) before a
+  commercial release.

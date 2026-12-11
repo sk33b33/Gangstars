@@ -87,5 +87,5 @@ slide), `min_seconds` (0-10; how long the splash shows even if the game loads at
 
 
 ## Picture size and order (added)
-- `data/ui/intro.json` `image_scale` maps a file name (no extension) to its share of the screen, 0.1 to 1.0, centred; default 1. `00_sk33b33` is 0.55.
+- `data/ui/intro.json` `image_scale` maps a file name (no extension) to its share of the screen, 0.1 to 1.0, centred; default 1. `00_sk33b33` is 0.38.
 - The title (last picture) comes up only after every picture before it has been shown once, however fast the game loads. Checked in `_test_intro_units`.

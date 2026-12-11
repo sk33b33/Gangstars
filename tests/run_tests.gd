@@ -48,6 +48,7 @@ func _run() -> void:
 		_test_scenery_units()
 		_test_trains_units()
 		await _test_real_world_streaming()
+		_test_start_spot()
 		await _test_real_people_and_traffic()
 		print("\n%d passed, %d failed" % [_passed, _failed.size()])
 		for f in _failed:
@@ -113,6 +114,7 @@ func _run() -> void:
 	_test_trains_units()
 	_test_intro_units()
 	await _test_real_world_streaming()
+	_test_start_spot()
 	_test_survival_units()
 	_test_touch_layout_units()
 	await _test_remy()
@@ -255,7 +257,7 @@ func _test_npc_data() -> void:
 	_check(not VehicleLibrary.EXTRA_SOURCES.has("police") and cop_car.get_meta("wheels", []).size() == 4 and VehicleLibrary._markers["police"].seats.size() >= 2,
 		"the police bakkie is the main set's model with four wheels and seats for the officers")
 	_check(not VehicleLibrary.CIVILIAN.has("police") and not VehicleLibrary.EXCLUSIVE.values().has("police"), "only the SAPS drive the police bakkie: it is in no civilian or traffic list")
-	for wm in ["taxi", "sierra"]:
+	for wm in ["taxi", "gti"]:
 		var wheel_mesh: ArrayMesh = VehicleLibrary._meshes[wm + "_tyre"]
 		var wheel_mats: Array = []
 		for si in wheel_mesh.get_surface_count():
@@ -268,28 +270,28 @@ func _test_npc_data() -> void:
 	_check(own.get_meta("occupants", []).size() == 1 and own.get_meta("occupants")[0].visible, "the player shows at the wheel of their car")
 	VehicleLibrary.set_driver(own, false)
 	_check(not own.get_meta("occupants")[0].visible, "and not once they get out")
-	# Remy's own car: a Ford Sierra that only his car id gets, in no traffic or parking list.
-	var remy_van := VehicleLibrary.build(garage, "sierra", Color.WHITE, Vector3(35, 0, 0))
+	# Remy's own car: a Volkswagen Golf GTI that only his car id gets, in no traffic or parking list.
+	var remy_van := VehicleLibrary.build(garage, "gti", Color.WHITE, Vector3(35, 0, 0))
 	VehicleLibrary.set_driver(remy_van, true)
 	var remy_van_tris := 0
-	var remy_van_mesh: Mesh = VehicleLibrary.mesh("sierra")
+	var remy_van_mesh: Mesh = VehicleLibrary.mesh("gti")
 	for si in remy_van_mesh.get_surface_count():
 		remy_van_tris += (remy_van_mesh.surface_get_arrays(si)[Mesh.ARRAY_INDEX] as PackedInt32Array).size() / 3
 	var drivable := DrivableCar.new()
 	root.add_child(drivable)
-	drivable.setup("car_player", "Remy's Sierra", Color.WHITE)
+	drivable.setup("car_player", "Remy's Golf GTI", Color.WHITE)
 	var other := DrivableCar.new()
 	root.add_child(other)
 	other.setup("car_mossie", "the yellow Golf", Color.YELLOW)
-	_check(VehicleLibrary.model_for("car_player") == "sierra" and not VehicleLibrary.CIVILIAN.has("sierra") and VehicleLibrary.model_for("car_mossie") != "sierra" \
-		and drivable.body.get_meta("model") == "sierra" and other.body.get_meta("model") != "sierra",
-		"Remy's car id gets the Ford Sierra and no other drivable car does; the Sierra is in no traffic or parking list")
-	_check(remy_van.get_meta("wheels", []).size() == 4 and remy_van.get_meta("occupants", []).size() >= 1 and remy_van_tris <= 45000 and VehicleLibrary.mesh("sierra_tyre") != null,
-		"the Sierra has four wheels that spin, a driver at the wheel, and stays under 45 000 triangles (%d)" % remy_van_tris)
+	_check(VehicleLibrary.model_for("car_player") == "gti" and not VehicleLibrary.CIVILIAN.has("gti") and VehicleLibrary.model_for("car_mossie") != "gti" \
+		and drivable.body.get_meta("model") == "gti" and other.body.get_meta("model") != "gti",
+		"Remy's car id gets the Golf GTI and no other drivable car does; the Golf GTI is in no traffic or parking list")
+	_check(remy_van.get_meta("wheels", []).size() == 4 and remy_van.get_meta("occupants", []).size() >= 1 and remy_van_tris <= 45000 and VehicleLibrary.mesh("gti_tyre") != null,
+		"the Golf GTI has four wheels that spin, a driver at the wheel, and stays under 45 000 triangles (%d)" % remy_van_tris)
 	VehicleLibrary.animate(remy_van, 3.0, 1.0, 0.0, 0, 0.1, 0.1)
 	_check(Credits.LINES.size() >= 2 and Credits.LINES.any(func(l): return str(l).contains("Aeroux") and str(l).contains("by/4.0")) \
 		and Credits.LINES.any(func(l): return str(l).contains("poormancantaffordto3dmodels") and str(l).contains("by/4.0")),
-		"the credits name the authors and licences of the taxi and Remy's Sierra")
+		"the credits name the authors and licences of the taxi and Remy's Golf GTI")
 	var minibus := VehicleLibrary.build(garage, "taxi", Color.WHITE, Vector3(38, 0, 0))
 	VehicleLibrary.animate(minibus, 3.0, 1.0, 0.0, 0, 0.1, 0.1)
 	var front_wheel: MeshInstance3D = minibus.get_meta("wheels")[0]
@@ -311,14 +313,14 @@ func _test_npc_data() -> void:
 		"every taxi is the Toyota HiAce L2H3 minibus (%.1f m long) with four wheels and a seat for a driver and nine passengers" % minibus_mesh.get_aabb().size.z)
 	_check(remy_van.get_meta("wipers", []).size() == 2 and remy_van.has_meta("indicator_L") and remy_van.has_meta("indicator_R") and remy_van.has_meta("dims") \
 		and remy_van.find_child("ScreenDrops", true, false) != null,
-		"the Sierra has two wipers, left and right indicator lamps, and a windscreen for rain drops")
+		"the Golf GTI has two wipers, left and right indicator lamps, and a windscreen for rain drops")
 	var seated_remy: RemyPlayerModel = (load("res://scenes/characters/remy/remy_player_model.tscn") as PackedScene).instantiate()
 	root.add_child(seated_remy)
 	seated_remy.set_seated(true, true)
 	seated_remy.remy.skeleton.force_update_all_bone_transforms()
 	var sk_hand := seated_remy.remy.skeleton.global_transform * seated_remy.remy.skeleton.get_bone_global_pose(seated_remy.remy.skeleton.find_bone("mixamorig_RightHand"))
 	var sk_hips := seated_remy.remy.skeleton.global_transform * seated_remy.remy.skeleton.get_bone_global_pose(seated_remy.remy.skeleton.find_bone("mixamorig_Hips"))
-	_check(seated_remy.is_seated() and VehicleLibrary.REMY_SEAT.has("sierra") and sk_hand.origin.z - sk_hips.origin.z > 0.3 and absf(sk_hand.origin.y - 1.14) < 0.15,
+	_check(seated_remy.is_seated() and VehicleLibrary.REMY_SEAT.has("gti") and sk_hand.origin.z - sk_hips.origin.z > 0.3 and absf(sk_hand.origin.y - 1.14) < 0.15,
 		"Remy sits at the wheel of his car with his hands forward and up on the wheel, not at his sides (hand %.2f m ahead of the hips)" % (sk_hand.origin.z - sk_hips.origin.z))
 	seated_remy.queue_free()
 	VehicleLibrary.animate(remy_van, 3.0, 1.0, 0.0, 0, 0.5, 0.1)
@@ -329,10 +331,10 @@ func _test_npc_data() -> void:
 	VehicleLibrary.animate(remy_van, 3.0, 0.0, 0.0, 0, 0.1, 0.1)
 	var rev_off: float = (remy_van.get_meta("reverse_lamp") as StandardMaterial3D).emission_energy_multiplier if remy_van.has_meta("reverse_lamp") else -1.0
 	_check(steer_ring != null and absf(turned_ring) > 0.4 and rev_on > 1.0 and rev_off == 0.0,
-		"the Sierra's steering wheel turns with the steering (%.2f rad at full lock) and its reversing lamps light only while it backs up" % turned_ring)
+		"the Golf GTI's steering wheel turns with the steering (%.2f rad at full lock) and its reversing lamps light only while it backs up" % turned_ring)
 	var remy_van_shape: CollisionShape3D = drivable.find_children("*", "CollisionShape3D", false, false)[0]
-	_check(absf((remy_van_shape.shape as BoxShape3D).size.z - float(VehicleLibrary.LENGTH["sierra"])) < 0.01, "the Sierra's collision box is as long as the car (4.5 m)")
-	_check(drivable.interactable.prompt.contains("Sierra"), "you get into Remy's Sierra with the usual prompt (%s)" % drivable.interactable.prompt)
+	_check(absf((remy_van_shape.shape as BoxShape3D).size.z - float(VehicleLibrary.LENGTH["gti"])) < 0.01, "the Golf GTI's collision box is as long as the car (4.5 m)")
+	_check(drivable.interactable.prompt.contains("Golf GTI"), "you get into Remy's Golf GTI with the usual prompt (%s)" % drivable.interactable.prompt)
 	drivable.queue_free()
 	other.queue_free()
 	var seen_extras := {}
@@ -341,7 +343,7 @@ func _test_npc_data() -> void:
 			for ex in VehicleDetail.extras_for(mdl, xs * 37 + 11):
 				seen_extras[ex] = true
 	var no_extras := true
-	for mdl in ["police", "taxi", "bus", "refuse", "sierra", "scooter", "skoro", "combi"]:
+	for mdl in ["police", "taxi", "bus", "refuse", "gti", "scooter", "skoro", "combi"]:
 		no_extras = no_extras and VehicleDetail.extras_for(mdl, 5).is_empty()
 	var dented := VehicleLibrary.build(garage, "sedan", Color.RED, Vector3(60, 0, 0))
 	VehicleLibrary.hit(dented, 1.5)
@@ -3880,6 +3882,46 @@ func _test_quality_governor_units() -> void:
 	_check(not any, "switched off in the settings, it changes nothing")
 
 
+## A new game puts Remy on the pavement in front of his house with his car at the kerb, not in the yard (data/districts/starter.json "start").
+func _test_start_spot() -> void:
+	print("== Remy's start (tools/godot/start_spot.gd)")
+	var area: Dictionary = DataFiles.load_json("res://data/districts/starter.json")
+	var start: Dictionary = area.get("start", {})
+	var car := {}
+	for c: Dictionary in area.get("parked_cars", []):
+		if str(c.id) == "car_player":
+			car = c
+	_check(start.has("position") and not car.is_empty(), "the starter data has a start for Remy and a parked car_player")
+	if start.is_empty() or car.is_empty():
+		return
+	var data := RealDistrictData.new()
+	data.load_meta()
+	data.story["h_-1_-1_47"] = 1
+	var front := data.house_front("h_-1_-1_47")
+	var remy := DataFiles.to_vec2(start.position)
+	var cp := DataFiles.to_vec2(car.position)
+	var road := data.nearest_street(remy)
+	var half: float = road.w * 0.5
+	var from_centre := remy.distance_to(road.c)
+	_check(front.mid.distance_to(remy) < 6.0 and from_centre > half and from_centre < half + road.s + 0.5,
+		"Remy starts on the pavement of %s, %.1f m from the centre of the street and %.1f m from his front door (pavement %.1f to %.1f m)" % [road.name, from_centre, front.mid.distance_to(remy), half, half + road.s])
+	var car_road := data.nearest_street(cp)
+	var car_off := cp.distance_to(car_road.c)
+	_check(car_road.name == road.name and car_off > 0.8 and car_off < half - 0.7,
+		"his Golf GTI is in the parking lane of the same street, %.1f m from its centre, inside the kerb (road half-width %.1f)" % [car_off, half])
+	var along := Vector2(sin(deg_to_rad(float(car.rot)) + PI * 0.5), cos(deg_to_rad(float(car.rot)) + PI * 0.5))
+	_check(absf(along.dot(road.t)) > 0.97, "the car lies along the street (%.2f)" % absf(along.dot(road.t)))
+	_check(cp.distance_to(remy) > 2.0 and cp.distance_to(remy) < 6.5, "the car is a few metres from Remy (%.1f m)" % cp.distance_to(remy))
+	var look := Vector2(-sin(deg_to_rad(float(start.yaw))), -cos(deg_to_rad(float(start.yaw))))   # the camera's forward at that yaw
+	_check(look.dot((front.mid - remy).normalized()) > 0.95, "Remy looks at his house (%.2f)" % look.dot((front.mid - remy).normalized()))
+	var inside := false
+	for ring in data.around(Vector2i(floori(remy.x / data.chunk_size), floori(remy.y / data.chunk_size)), "outlines"):
+		for p in [remy, cp]:
+			inside = inside or RealChunkBuilder.point_in_ring(p, ring)
+	_check(not inside, "neither Remy nor the car is inside a building")
+	_check(RealDistrictData.spots_of([area]).has(remy) and RealDistrictData.spots_of([area]).has(cp), "nothing is generated on top of Remy or his car (both are kept-clear game spots)")
+
+
 ## Parked cars are merged into a few meshes per material (design/gdd/performance.md, "Merging parked cars").
 func _test_parked_car_batcher_units() -> void:
 	var models := ["hatch", "hatch", "sedan", "skoro", "bakkie", "hatch"]
@@ -4064,7 +4106,7 @@ func _test_intro_units() -> void:
 		and IntroScreen.scale_for({}, "x.png") == 1.0 and IntroScreen.scale_for({"image_scale": {"x": 9.0}}, "x.png") == 1.0,
 		"a picture can be drawn smaller than the screen from the data file (default full size, never bigger)")
 	var shipped: Variant = DataFiles.load_json("res://data/ui/intro.json")
-	_check(shipped is Dictionary and IntroScreen.scale_for(shipped, "res://assets/intro/00_sk33b33.png") < 0.8,
+	_check(shipped is Dictionary and IntroScreen.scale_for(shipped, "res://assets/intro/00_sk33b33.png") < 0.5,
 		"the SK33B33 picture ships smaller than the screen so it sits snug in the middle")
 	var early_tap := quick.skip()   # the title is still fading in
 	quick.advance(0.5)

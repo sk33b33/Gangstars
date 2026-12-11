@@ -338,10 +338,36 @@ static func spots_of(areas: Array) -> PackedVector2Array:
 			for e: Dictionary in a.get(key, []):
 				if e.has("position"):
 					out.append(DataFiles.to_vec2(e.position))
+		if (a.get("start", {}) as Dictionary).has("position"):   # where a new game puts Remy: nothing is generated on top of him
+			out.append(DataFiles.to_vec2(a.start.position))
 		for route: Array in (a.get("patrol_routes", {}) as Dictionary).values():
 			for p in route:
 				out.append(DataFiles.to_vec2(p))
 	return out
+
+
+## The street whose centreline is nearest `p`: {name, w (carriageway width), s (pavement width), c (nearest point on the centreline),
+## t (unit direction along it), d (distance)}, or {} when no street is within a few pieces. Used to put Remy and his car in front of his house.
+func nearest_street(p: Vector2) -> Dictionary:
+	var best := {}
+	var home_key := Vector2i(floori(p.x / chunk_size), floori(p.y / chunk_size))
+	for kx in range(home_key.x - 1, home_key.x + 2):
+		for kz in range(home_key.y - 1, home_key.y + 2):
+			var key := Vector2i(kx, kz)
+			if not has_chunk(key):
+				continue
+			for r: Dictionary in load_chunk(key).get("roads", []):
+				if r.c != "street":
+					continue
+				var pts: Array = r.p
+				for i in pts.size() - 1:
+					var a := Vector2(pts[i][0], pts[i][1])
+					var b := Vector2(pts[i + 1][0], pts[i + 1][1])
+					var c := Geometry2D.get_closest_point_to_segment(p, a, b)
+					var d := p.distance_to(c)
+					if best.is_empty() or d < float(best.d):
+						best = {"name": str(r.n), "w": float(r.w), "s": float(r.get("s", 0.0)), "c": c, "t": (b - a).normalized(), "d": d}
+	return best
 
 
 ## game_spots plus the story homes' doors (0.9 m out) and gates (5 m out).

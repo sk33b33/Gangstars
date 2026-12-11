@@ -44,8 +44,8 @@ func _initialize() -> void:
 					break
 				probe.queue_free()
 	if _van == null:
-		var which := "sierra"
-		for a in OS.get_cmdline_user_args():   # --model=sierra|taxi|police (--police is short for the last)
+		var which := "gti"
+		for a in OS.get_cmdline_user_args():   # --model=gti|taxi|police (--police is short for the last)
 			if a.begins_with("--model="):
 				which = a.trim_prefix("--model=")
 		if "--police" in OS.get_cmdline_user_args():

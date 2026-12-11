@@ -4,6 +4,6 @@ extends RefCounted
 
 const LINES := [
 	"Taxis: \"Toyota Hiace Passenger Van L2H3 GLX 2020\" by Aeroux (https://skfb.ly/pH7KN), licensed under Creative Commons Attribution 4.0 (http://creativecommons.org/licenses/by/4.0/). Changed: wheels rebuilt, texture shrunk, taxi markings added.",
-	"Remy's car: \"Ford Sierra\" by poormancantaffordto3dmodels (https://skfb.ly/onCrE), licensed under Creative Commons Attribution 4.0 (http://creativecommons.org/licenses/by/4.0/). Changed: engine, suspension and roll cage removed, wheels and seats simplified, plain colours instead of materials.",
+	"Remy's car: \"1976 Volkswagen Golf GTI Mk1\" by Ddiaz Design (https://skfb.ly/ptoRT), licensed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/). Changed: engine, underside and steering wheel removed, parts regrouped into a few materials, wheels split out and rebuilt, car recoloured in game.",
 	"Map data: (c) OpenStreetMap contributors (Open Database Licence). House outlines: Microsoft GlobalMLBuildingFootprints (Open Database Licence).",
 ]

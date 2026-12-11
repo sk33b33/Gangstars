@@ -3,13 +3,13 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://d4dk6kylvuye6"
-path="res://.godot/imported/sierra.glb-420f62748ac1b146a2efba59c173f435.scn"
+uid="uid://cm1geftwqo6xj"
+path="res://.godot/imported/gti.glb-dd8b5e5c6d1401b0eedcc9cc06c88041.scn"
 
 [deps]
 
-source_file="res://assets/models/vehicles/sierra.glb"
-dest_files=["res://.godot/imported/sierra.glb-420f62748ac1b146a2efba59c173f435.scn"]
+source_file="res://assets/models/vehicles/gti.glb"
+dest_files=["res://.godot/imported/gti.glb-dd8b5e5c6d1401b0eedcc9cc06c88041.scn"]
 
 [params]
 

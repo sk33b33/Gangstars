@@ -46,7 +46,7 @@ func setup(id: String, p_name: String, color: Color) -> void:
 	VehicleLibrary.add_headlights(body, model)
 	var shape := CollisionShape3D.new()
 	var box := BoxShape3D.new()
-	box.size = Vector3(1.85, 1.4, float(VehicleLibrary.LENGTH[model]) if model == "sierra" else 4.0)
+	box.size = Vector3(1.85, 1.4, float(VehicleLibrary.LENGTH[model]) if model == "gti" else 4.0)
 	shape.shape = box
 	shape.position = Vector3(0, 0.75, 0)
 	add_child(shape)
@@ -74,6 +74,7 @@ func _show_driver(on: bool) -> void:
 		_remy = (load("res://scenes/characters/remy/remy_player_model.tscn") as PackedScene).instantiate()
 		_remy.name = "RemyAtTheWheel"
 		_remy.position = seat
+		_remy.scale = Vector3.ONE * float(VehicleLibrary.REMY_SEAT_SCALE.get(str(body.get_meta("model", "")), 1.0))
 		(body.get_meta("tilt") as Node3D).add_child(_remy)
 		_remy.set_seated(true, true)
 	_remy.visible = on
