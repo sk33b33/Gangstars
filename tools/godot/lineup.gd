@@ -78,7 +78,7 @@ func _run() -> void:
 		for i in coats.size():
 			var d := DogModel.new()
 			world.add_child(d)
-			d.build(coats[i][0], coats[i][1], 1.0 + 0.08 * (i % 2))
+			d.build(1.0 + 0.08 * (i % 2), "rottweiler" if i % 2 == 1 else "lab")
 			d.position = Vector3(-1.8 + i * 1.2, 0, 1.2)
 			d.rotation.y = 0.6
 			d.lying = i == 2

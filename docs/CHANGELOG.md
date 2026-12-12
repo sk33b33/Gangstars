@@ -1,5 +1,7 @@
 # Changelog
 
+- The dogs are now the supplied Labrador and Rottweiler, rigged and animated (walk, trot, idle, lie, bark). The old procedural dog model is removed.
+
 - New GANGSTARS title picture (tap-to-enter screen). New game icon (`icon.png`) and Android launcher icons built from it by `tools/make_icons.py`.
 
 - Remy's pistol handle now sits in his palm (moved up and forward from the wrist, 20% larger). Sneakers are slightly wider and taller with a longer heel so his foot no longer shows through them.

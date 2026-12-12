@@ -14,6 +14,7 @@
   (http://creativecommons.org/licenses/by/4.0/). Source `art/source/hiace_l2h3.glb`, built into `assets/models/vehicles/taxi.glb` by
   `tools/blender/build_taxi.py`. Changes: scaled, the baked-in wheels cut out and replaced by a made wheel, the texture shrunk to 2048 px,
   seats, markers and the taxi markings added. Credited in the game (Menu > Credits).
+- **Dogs:** "dog" (Labrador, https://sketchfab.com/3d-models/dog-e395f26615ca445ab32f01ded17ff3bf) by neighbor and "Walking Rottweiler" (https://sketchfab.com/3d-models/walking-rottweiler-fc66ca9181fa4919bc27f6fd8f8af1ee) by restore50, Creative Commons Attribution 4.0. Sources `art/source/dog_supplied.glb`, `rottweiler_supplied.glb` (static meshes); `tools/godot/dog_textures.gd` then `tools/godot/build_dogs.gd` build `assets/models/animals/dogs/lab.scn` and `rottweiler.scn`.
 - **Remy's pistol:** "Sci-fi pistol" (https://skfb.ly/6TVWn) by Eugen Vahrushin, Creative Commons Attribution 4.0 (http://creativecommons.org/licenses/by/4.0/). Source `art/source/sci_fi_pistol.glb`, built by `tools/godot/build_remy_pistol.gd` into `assets/models/weapons/remy_pistol.glb` (rescaled, re-oriented, grip at the origin, textures 1024).
 - **Remy's sneakers:** "sneakers" (https://skfb.ly/oqwND) by abazibiz, Creative Commons Attribution 4.0 (http://creativecommons.org/licenses/by/4.0/). Source
   `art/source/sneakers.glb`, built into `assets/models/props/sneakers.glb` by `tools/godot/build_sneakers.gd`. Changes: the pair split into a left and a right

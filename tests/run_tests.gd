@@ -37,6 +37,7 @@ func _run() -> void:
 		_test_remy_sneakers_units()
 		_test_remy_pistol_units()
 		_test_resolution_units()
+		_test_dog_models_units()
 		_test_quality_governor_units()
 		await _test_aim_pose()
 		print("\n%d passed, %d failed" % [_passed, _failed.size()])
@@ -65,6 +66,7 @@ func _run() -> void:
 		_test_remy_sneakers_units()
 		_test_remy_pistol_units()
 		_test_resolution_units()
+		_test_dog_models_units()
 		await _test_aim_pose()
 		print("\n%d passed, %d failed" % [_passed, _failed.size()])
 		for f in _failed:
@@ -128,6 +130,7 @@ func _run() -> void:
 	_test_remy_sneakers_units()
 	_test_remy_pistol_units()
 	_test_resolution_units()
+	_test_dog_models_units()
 	_test_quality_governor_units()
 	await _test_aim_pose()
 	_test_life_units()
@@ -3942,6 +3945,75 @@ func _test_remy_pistol_units() -> void:
 	_check(box.size.z > 0.22 and box.size.z < 0.30 and box.size.y < 0.19, "Remy's pistol is a handgun size, about 0.26 m long (%s)" % box.size)
 	_check(box.position.z + box.size.z > 0.08 and box.position.z < 0.0, "the muzzle points along +Z with the grip near the origin")
 
+## The supplied Labrador and Rottweiler as game dogs (design/gdd/fauna_flora.md, "Dog models").
+func _test_dog_models_units() -> void:
+	print("== Dog models (rigged, animated, walking)")
+	for breed: String in DogModel.BREEDS:
+		var rig: Node3D = (DogModel.BREEDS[breed] as PackedScene).instantiate()
+		var skel := rig.get_node_or_null("Skeleton3D") as Skeleton3D
+		var body := skel.get_node_or_null("Body") as MeshInstance3D if skel else null
+		var ap := rig.get_node_or_null("AnimationPlayer") as AnimationPlayer
+		_check(skel != null and body != null and ap != null and body.skin != null and skel.get_bone_count() >= 15, "the %s has a skeleton, a skinned body and an animation player (%d bones)" % [breed, skel.get_bone_count() if skel else 0])
+		if skel == null or body == null or ap == null:
+			rig.free()
+			continue
+		var tris: int = (body.mesh.surface_get_arrays(0)[Mesh.ARRAY_INDEX] as PackedInt32Array).size() / 3
+		_check(tris > 2000 and tris <= 12000, "the %s is cut down to a game-sized mesh (%d triangles, budget 12000)" % [breed, tris])
+		var box := body.mesh.get_aabb()
+		_check(box.size.y > 0.4 and box.size.y < 1.0 and box.position.y > -0.02 and box.position.y < 0.02 and box.size.z > 0.8 and box.size.z < 1.2,
+			"the %s stands on the ground, about %.2f m high and %.2f m long, facing +Z" % [breed, box.size.y, box.size.z])
+		var missing: Array[String] = []
+		for a in ["idle", "walk", "trot", "lie", "bark"]:
+			if not ap.has_animation(a):
+				missing.append(a)
+		_check(missing.is_empty(), "the %s has the idle, walk, trot, lie and bark animations (missing: %s)" % [breed, missing])
+		if missing.is_empty():
+			_check(ap.get_animation("walk").loop_mode != Animation.LOOP_NONE or ap.get_animation("walk").length > 0.0, "the walk animation has a length (%.2f s)" % ap.get_animation("walk").length)
+			var swing := _dog_leg_swing(ap.get_animation("walk"), "fL_up")
+			_check(swing > 30.0, "in the walk cycle a front leg swings through %.0f degrees" % swing)
+			_check(_dog_leg_swing(ap.get_animation("idle"), "fL_up") < 0.5, "while idle the legs stay still")
+		rig.free()
+		# in the game's own model: speed drives the legs
+		var model := DogModel.new()
+		root.add_child(model)
+		model.build(1.0, breed)
+		var sk := model.find_child("Skeleton3D", true, false) as Skeleton3D
+		var leg := sk.find_bone("fL_up")
+		var lo := 1000.0
+		var hi := -1000.0
+		for i in 90:
+			model.animate(1.0 / 30.0, 1.0)
+			var e := rad_to_deg(sk.get_bone_pose_rotation(leg).get_euler().x)
+			lo = minf(lo, e)
+			hi = maxf(hi, e)
+		_check(hi - lo > 25.0, "a %s walking at 1 m/s moves its legs in the game (front leg spread %.0f degrees)" % [breed, hi - lo])
+		for i in 120:   # it takes a moment to come to a stop (the speed is smoothed)
+			model.animate(1.0 / 30.0, 0.0)
+		var lo2 := 1000.0
+		var hi2 := -1000.0
+		for i in 90:
+			model.animate(1.0 / 30.0, 0.0)
+			var e2 := rad_to_deg(sk.get_bone_pose_rotation(leg).get_euler().x)
+			lo2 = minf(lo2, e2)
+			hi2 = maxf(hi2, e2)
+		_check(hi2 - lo2 < 4.0, "a %s standing still keeps its legs still once it has stopped (spread %.1f degrees)" % [breed, hi2 - lo2])
+		model.free()
+
+
+## The widest angle (degrees) a bone's rotation track passes through in an animation.
+func _dog_leg_swing(anim: Animation, bone: String) -> float:
+	var t := anim.find_track(NodePath("Skeleton3D:" + bone), Animation.TYPE_ROTATION_3D)
+	if t < 0:
+		return 0.0
+	var lo := 1000.0
+	var hi := -1000.0
+	for k in anim.track_get_key_count(t):
+		var e := rad_to_deg((anim.track_get_key_value(t, k) as Quaternion).get_euler().x)
+		lo = minf(lo, e)
+		hi = maxf(hi, e)
+	return hi - lo
+
+
 ## Window resolution setting (design/gdd/settings_resolution.md).
 func _test_resolution_units() -> void:
 	print("== Window resolution setting")
@@ -6961,6 +7033,8 @@ func _test_district() -> void:
 			await _diag_npc_visibility(district, player)
 		elif only == "npcbodies":
 			await _test_npc_bodies_in_game(main, district, player)
+		elif only == "ambient":
+			await _test_ambient_life(main, district, player)
 		elif only == "touch":
 			await _test_touch_in_game(main, district, player)
 			await _test_touch_editor_in_game(main, district, player)

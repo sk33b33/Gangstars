@@ -1,12 +1,17 @@
 class_name DogModel
 extends Node3D
-## The neighbourhood dog (tools/blender/build_dog.py -> dog.glb), recoloured per dog. Faces +Z.
+## The neighbourhood dogs: the supplied Labrador and Rottweiler models (assets/models/animals/dogs, rigged and animated by
+## tools/godot/build_dogs.gd; design/gdd/fauna_flora.md, "Dog models"). They keep their own textured coats. Faces +Z.
 ## idle/walk/trot blend by speed (playback scaled to the real speed), "lie" replaces standing,
 ## and bark() fires a one-shot head jerk. Advanced manually from animate().
 
-const MODEL := preload("res://assets/models/animals/dog.glb")
+const BREEDS := {
+	"lab": preload("res://assets/models/animals/dogs/lab.scn"),
+	"rottweiler": preload("res://assets/models/animals/dogs/rottweiler.scn"),
+}
+## The ground speeds (m/s) the walk and trot cycles are timed for (build_dogs.gd WALK_SPEED / TROT_SPEED).
 const WALK_REF := 1.0
-const TROT_REF := 2.6
+const TROT_REF := 2.4
 
 var lying := false
 var _tree: AnimationTree
@@ -14,20 +19,13 @@ var _speed := 0.0
 var _lie := 0.0
 
 
-func build(coat: Color, light: Color, size := 1.0) -> void:
+## `breed` is "lab" or "rottweiler" (anything else gives the Labrador). The coat is the model's own texture.
+func build(size := 1.0, breed := "lab") -> void:
 	for c in get_children():
 		c.queue_free()
 	scale = Vector3.ONE * clampf(size, 0.7, 1.25)
-	var root: Node3D = MODEL.instantiate()
+	var root: Node3D = (BREEDS.get(breed, BREEDS.lab) as PackedScene).instantiate()
 	add_child(root)
-	for mi in root.find_children("*", "MeshInstance3D", true, false):
-		var m: Mesh = (mi as MeshInstance3D).mesh
-		for i in m.get_surface_count():
-			var key := m.surface_get_material(i).resource_name if m.surface_get_material(i) else ""
-			if key == "coat":
-				mi.set_surface_override_material(i, PixelMaterials.flat(coat))
-			elif key == "coat_light":
-				mi.set_surface_override_material(i, PixelMaterials.flat(light))
 	var player: AnimationPlayer = root.find_child("AnimationPlayer", true, false)
 	for a in player.get_animation_list():
 		player.get_animation(a).loop_mode = Animation.LOOP_NONE if a == "bark" else Animation.LOOP_LINEAR

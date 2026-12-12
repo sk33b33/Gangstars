@@ -108,3 +108,14 @@ Each maps to a check in `tests/run_tests.gd` (`_test_fauna_flora_units`, `_test_
 - An animal left alone stays near its home on clear ground; roosting birds hide at night, cats do not.
 - In the game: animals are planned; those near the player come to life up to the cap, on clear ground, never jumping; one flees when approached; those left far behind are removed.
 - The soak frame time and the phone memory checks stay within their budgets with animals active.
+
+## Dog models
+
+The game's dogs are the supplied Labrador and Rottweiler (CC BY 4.0, credited in Credits). Both source files are static meshes with no skeleton and no animation, so `tools/godot/build_dogs.gd` rigs them:
+it merges and decimates each mesh (about 5,700 triangles, down from 53,000 and 166,000), lays a 15-bone quadruped skeleton over it, skins the vertices to the nearest bone segments, and writes the idle, walk, trot, lie and bark animations.
+The Rottweiler was caught mid-stride, so its legs are straightened into a standing pose before rigging. Run `tools/godot/dog_textures.gd`, then `godot --headless --import`, then `build_dogs.gd`.
+
+- **Breeds:** yard dogs are about 70% Rottweilers, street dogs about 30% (decided from the dog's id, so it is stable). Each breed keeps its own textured coat; the old per-dog coat colours are unused.
+- **Gaits:** the walk cycle is timed for 1.0 m/s and the trot for 2.4 m/s (`WALK_SPEED`, `TROT_SPEED` in the builder, `WALK_REF`, `TROT_REF` in `DogModel`), so the legs match the ground speed and playback is only scaled for small differences.
+- **Tuning:** joint positions and swing angles are tables in `build_dogs.gd`. Checks: `_test_dog_models_units` (skeleton, triangle budget, size, animations, legs move at 1 m/s and are still at rest).
+- **Limits:** the skinning is automatic (by distance), so deep poses (lying down, the hind legs tucked) are approximate, and the animations are made in code, not captured.

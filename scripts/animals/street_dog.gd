@@ -22,6 +22,7 @@ var kind := "street"
 var friendly := false
 var state := "idle"      # idle | wander | nap | alert | follow
 var model: DogModel
+var breed := "lab"
 var agent: NavigationAgent3D
 var player: Node3D
 var gate_points: PackedVector3Array = []   # street dogs: wander targets (pavement outside plots)
@@ -44,12 +45,15 @@ var _stuck := 0.0
 var _started := false
 
 
-func setup(p_id: String, p_kind: String, coat: Color, light: Color, size: float) -> void:
+## Yard dogs are mostly Rottweilers (guard dogs), street dogs mostly Labradors. The coat colours are unused now: each breed has its own textured coat.
+func setup(p_id: String, p_kind: String, _coat: Color, _light: Color, size: float) -> void:
 	dog_id = p_id
 	kind = p_kind
 	name = p_id
 	_rng.seed = hash(p_id)
 	friendly = kind == "street" and _rng.randf() < 0.4
+	var breed := "rottweiler" if _rng.randf() < (0.7 if kind == "yard" else 0.3) else "lab"
+	self.breed = breed
 	collision_layer = 0
 	collision_mask = 1
 	var shape := CollisionShape3D.new()
@@ -61,7 +65,7 @@ func setup(p_id: String, p_kind: String, coat: Color, light: Color, size: float)
 	add_child(shape)
 	model = DogModel.new()
 	add_child(model)
-	model.build(coat, light, size)
+	model.build(size, breed)
 	if kind == "street":
 		agent = NavigationAgent3D.new()
 		agent.path_desired_distance = 0.6
