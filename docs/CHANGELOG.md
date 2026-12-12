@@ -1,5 +1,7 @@
 # Changelog
 
+- New GANGSTARS title picture (tap-to-enter screen). New game icon (`icon.png`) and Android launcher icons built from it by `tools/make_icons.py`.
+
 - Remy's pistol handle now sits in his palm (moved up and forward from the wrist, 20% larger). Sneakers are slightly wider and taller with a longer heel so his foot no longer shows through them.
 
 - Settings > Video: window resolution drop-down (640x360 up to 4K). Splash fades are quicker.  His arms now follow the full camera pitch so the pistol stays in his hands when he looks up or down.
