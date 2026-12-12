@@ -1,5 +1,7 @@
 # Changelog
 
+- Labradors lying down now use the supplied lying Labrador model (CC BY-NC 4.0, non-commercial, credited in Credits). Rottweilers keep the procedural lie pose.
+
 - The dogs are now the supplied Labrador and Rottweiler, rigged and animated (walk, trot, idle, lie, bark). The old procedural dog model is removed.
 
 - New GANGSTARS title picture (tap-to-enter screen). New game icon (`icon.png`) and Android launcher icons built from it by `tools/make_icons.py`.

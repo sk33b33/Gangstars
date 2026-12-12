@@ -1,7 +1,7 @@
 extends SceneTree
 ## Step 1 of the dog build (see tools/godot/build_dogs.gd): saves each supplied dog's colour texture, shrunk to 1024, as a PNG in
 ## assets/models/animals/dogs/ so Godot imports it (VRAM-compressed) before step 2 builds the skinned scenes.
-const SOURCES := {"lab": "res://art/source/dog_supplied.glb", "rottweiler": "res://art/source/rottweiler_supplied.glb"}
+const SOURCES := {"lab": "res://art/source/dog_supplied.glb", "rottweiler": "res://art/source/rottweiler_supplied.glb", "lab_lying": "res://art/source/lab_lying_supplied.glb"}
 const SIZE := 1024
 
 

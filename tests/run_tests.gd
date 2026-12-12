@@ -3997,7 +3997,24 @@ func _test_dog_models_units() -> void:
 			lo2 = minf(lo2, e2)
 			hi2 = maxf(hi2, e2)
 		_check(hi2 - lo2 < 4.0, "a %s standing still keeps its legs still once it has stopped (spread %.1f degrees)" % [breed, hi2 - lo2])
+		# lying down: a Labrador swaps to the supplied lying model once settled, and back when it gets up; a Rottweiler keeps the rig
+		model.lying = true
+		for i in 8:
+			model.animate(1.0 / 30.0, 0.0)
+		_check(not model.shows_lying_mesh(), "a %s that has only just started to lie down still shows the standing rig" % breed)
+		for i in 150:
+			model.animate(1.0 / 30.0, 0.0)
+		_check(model.shows_lying_mesh() == (breed == "lab"), "a %s settled into lying shows the supplied lying Labrador model: %s" % [breed, breed == "lab"])
+		model.lying = false
+		model.animate(1.0 / 30.0, 0.0)
+		_check(not model.shows_lying_mesh(), "a %s that gets up goes back to the standing rig at once" % breed)
 		model.free()
+	var lie_scene := (DogModel.LYING_LAB.instantiate() as Node3D)
+	var lie_body := lie_scene.get_node_or_null("Body") as MeshInstance3D
+	_check(lie_body != null and lie_body.get_aabb().position.y > -0.02 and lie_body.get_aabb().position.y < 0.02 and lie_body.get_aabb().size.y > 0.25 and lie_body.get_aabb().size.y < 0.6
+		and lie_body.get_aabb().size.z > 0.5 and lie_body.get_aabb().size.z < 1.0,
+		"the lying Labrador lies on the ground, about %.2f m high and %.2f m long" % [lie_body.get_aabb().size.y if lie_body else 0.0, lie_body.get_aabb().size.z if lie_body else 0.0])
+	lie_scene.free()
 
 
 ## The widest angle (degrees) a bone's rotation track passes through in an animation.

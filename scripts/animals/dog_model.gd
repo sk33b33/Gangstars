@@ -9,6 +9,10 @@ const BREEDS := {
 	"lab": preload("res://assets/models/animals/dogs/lab.scn"),
 	"rottweiler": preload("res://assets/models/animals/dogs/rottweiler.scn"),
 }
+## The supplied lying Labrador (tools/godot/build_dog_lying.gd). It replaces the standing rig once a Labrador has settled into
+## lying (lie_amount() >= LYING_SWAP) and is swapped out the moment the dog gets up. Rottweilers keep the procedural lie pose.
+const LYING_LAB := preload("res://assets/models/animals/dogs/lab_lying.scn")
+const LYING_SWAP := 0.9
 ## The ground speeds (m/s) the walk and trot cycles are timed for (build_dogs.gd WALK_SPEED / TROT_SPEED).
 const WALK_REF := 1.0
 const TROT_REF := 2.4
@@ -17,6 +21,8 @@ var lying := false
 var _tree: AnimationTree
 var _speed := 0.0
 var _lie := 0.0
+var _rig: Node3D
+var _lying_mesh: Node3D
 
 
 ## `breed` is "lab" or "rottweiler" (anything else gives the Labrador). The coat is the model's own texture.
@@ -26,6 +32,12 @@ func build(size := 1.0, breed := "lab") -> void:
 	scale = Vector3.ONE * clampf(size, 0.7, 1.25)
 	var root: Node3D = (BREEDS.get(breed, BREEDS.lab) as PackedScene).instantiate()
 	add_child(root)
+	_rig = root
+	_lying_mesh = null
+	if breed != "rottweiler":
+		_lying_mesh = LYING_LAB.instantiate()
+		_lying_mesh.visible = false
+		add_child(_lying_mesh)
 	var player: AnimationPlayer = root.find_child("AnimationPlayer", true, false)
 	for a in player.get_animation_list():
 		player.get_animation(a).loop_mode = Animation.LOOP_NONE if a == "bark" else Animation.LOOP_LINEAR
@@ -69,6 +81,15 @@ func animate(delta: float, speed: float) -> void:
 	_tree.set("parameters/pace/scale", 1.0 if _speed < 0.2 else clampf(_speed / ref, 0.5, 1.8))
 	_tree.set("parameters/lie_mix/blend_amount", _lie)
 	_tree.advance(delta)
+	if _lying_mesh != null:
+		var show_lying := lying and _lie >= LYING_SWAP
+		_lying_mesh.visible = show_lying
+		_rig.visible = not show_lying
+
+
+## True while the supplied lying Labrador mesh is the one shown.
+func shows_lying_mesh() -> bool:
+	return _lying_mesh != null and _lying_mesh.visible
 
 
 func bark() -> void:
