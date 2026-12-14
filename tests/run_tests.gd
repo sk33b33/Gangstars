@@ -4250,9 +4250,16 @@ func _test_intro_units() -> void:
 		and IntroScreen.scale_for({"image_scale": {"00_sk33b33": 0.55}}, "res://assets/intro/01_godot.jpg") == 1.0
 		and IntroScreen.scale_for({}, "x.png") == 1.0 and IntroScreen.scale_for({"image_scale": {"x": 9.0}}, "x.png") == 1.0,
 		"a picture can be drawn smaller than the screen from the data file (default full size, never bigger)")
-	var shipped: Variant = DataFiles.load_json("res://data/ui/intro.json")
-	_check(shipped is Dictionary and IntroScreen.scale_for(shipped, "res://assets/intro/00_sk33b33.png") < 0.5,
-		"the SK33B33 picture ships smaller than the screen so it sits snug in the middle")
+	var logo := Image.load_from_file(ProjectSettings.globalize_path("res://assets/intro/00_sk33b33.png"))
+	var lo_x := logo.get_width()
+	var hi_x := 0
+	for y in range(0, logo.get_height(), 3):
+		for x in range(0, logo.get_width(), 3):
+			if logo.get_pixel(x, y).get_luminance() > 0.15:
+				lo_x = mini(lo_x, x)
+				hi_x = maxi(hi_x, x)
+	_check(hi_x > lo_x and float(hi_x - lo_x) / logo.get_width() < 0.35 and absf(float(logo.get_width()) / logo.get_height() - 16.0 / 9.0) < 0.02,
+		"the SK33B33 picture is 16:9 with the logo filling under 35%% of its width, so it sits snug in the middle (%.0f%%)" % (100.0 * (hi_x - lo_x) / logo.get_width()))
 	var early_tap := quick.skip()   # the title is still fading in
 	quick.advance(0.5)
 	var half_title := quick.image_alpha()

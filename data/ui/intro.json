@@ -5,7 +5,7 @@
   "min_seconds": 3.0,
   "reveal_seconds": 0.6,
   "leave_seconds": 0.3,
-  "image_scale": {"00_sk33b33": 0.38},
+  "image_scale": {},
   "title": "GANGSTARS",
   "subtitle": "Westridge, Mitchells Plain"
 }

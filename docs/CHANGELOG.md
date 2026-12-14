@@ -1,5 +1,7 @@
 # Changelog
 
+- New "A SK33B33 Production" splash picture (logo already centred and small on black, so it is drawn at full screen size).
+
 - Labradors lying down now use the supplied lying Labrador model (CC BY-NC 4.0, non-commercial, credited in Credits). Rottweilers keep the procedural lie pose.
 
 - The dogs are now the supplied Labrador and Rottweiler, rigged and animated (walk, trot, idle, lie, bark). The old procedural dog model is removed.
