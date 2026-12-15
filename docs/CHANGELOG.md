@@ -1,5 +1,7 @@
 # Changelog
 
+- The key watermark is painted out of the Claude splash picture.
+
 - New Claude splash picture (padded to 16:9 with its own dark edge colour so it fills the screen).
 
 - The "Loading" text in the corner of the splash pictures is removed.
