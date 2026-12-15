@@ -83,7 +83,7 @@ slide), `min_seconds` (0-10; how long the splash shows even if the game loads at
   building (`RealWorld.hold_builds`) waits during every fade, so a heavy piece never lands in the middle of one.
 - **Pictures.** The Godot picture is a 16:9 1920x1080 version of the original square (`tools/make_intro_landscape.py`: the picture enlarged 1.5x, its edge colours continued outwards).
 
-- **Order (4 pictures):** `00_sk33b33.png` ("A SK33B33 Production"), `01_godot.jpg`, `02_claude.webp`, `03_gangstars.png` (the tap screen, always last).
+- **Order (4 pictures):** `00_sk33b33.png` ("A SK33B33 Production"), `01_godot.jpg`, `02_claude.jpg`, `03_gangstars.png` (the tap screen, always last).
 
 
 ## Picture size and order (added)
