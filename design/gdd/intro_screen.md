@@ -28,7 +28,7 @@ popping in around a character.
 - Reveal: the black fades from solid to nothing over `reveal_seconds`; then the splash frees itself, emits `finished`, and the
   player's input comes back (unless the crew choice of a new game is open behind it: then the player stays still until they pick).
 - "Loaded" means `Main._ready` has finished: the navigation bake, the session, the HUD and (for a new game) the crew picker.
-- A key, button or tap skips to the reveal, only once the game is loaded. The corner text says "Loading..." then "Press any key".
+- A key, button or tap skips to the reveal, only once the game is loaded. No text is drawn over the pictures while the game loads (the player asked for the corner "Loading" text to go); only the tap prompt appears, on the title picture.
 
 ## 4. Formulas
 

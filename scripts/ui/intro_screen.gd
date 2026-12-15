@@ -20,7 +20,6 @@ var scales: Array[float] = []   # per picture, how big it is drawn (1 = the whol
 var _black: ColorRect
 var _picture: TextureRect
 var _title: Label
-var _status: Label
 var _prompt: Label
 ## Silence the whole game until the tap (turn off in tests).
 var mute_audio := true
@@ -53,11 +52,6 @@ func _ready() -> void:
 	_title = _label(54)
 	_title.text = "%s\n%s" % [str(_data.get("title", "GANGSTARS")), str(_data.get("subtitle", ""))]
 	_title.visible = textures.is_empty()
-	_status = _label(18)
-	_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	_status.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
-	_status.offset_right = -24.0
-	_status.offset_bottom = -20.0
 	_prompt = _label(38)
 	_prompt.add_theme_constant_override("outline_size", 14)
 	_prompt.vertical_alignment = VERTICAL_ALIGNMENT_BOTTOM
@@ -155,8 +149,6 @@ func _apply() -> void:
 	_picture.visible = plan.phase != IntroPlan.Phase.REVEAL
 	_title.visible = textures.is_empty() and plan.phase != IntroPlan.Phase.REVEAL
 	_black.mouse_filter = Control.MOUSE_FILTER_STOP if covering else Control.MOUSE_FILTER_IGNORE
-	_status.visible = plan.phase == IntroPlan.Phase.SLIDES
-	_status.text = "Loading" + ".".repeat(int(plan.elapsed) % 4)
 	_prompt.visible = plan.prompt_ready()
 	_prompt.modulate.a = 0.55 + 0.45 * sin(plan.elapsed * 3.2)
 	if is_inside_tree():

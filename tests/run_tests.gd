@@ -4309,6 +4309,11 @@ func _test_intro_units() -> void:
 	var swallowed := screen.consume(key)
 	screen.advance(0.5)
 	var early_alpha: float = screen._black.color.a
+	var loading_text := false
+	for l in screen.find_children("*", "Label", true, false):
+		if (l as Label).visible and (l as Label).text.begins_with("Loading"):
+			loading_text = true
+	_check(not loading_text, "no \"Loading\" text is drawn over the splash pictures while the game loads")
 	screen.mark_loaded()
 	screen.consume(key)   # too early: not loaded into the title yet
 	var still_muted := AudioServer.is_bus_mute(0) and entered_n.is_empty()
