@@ -1,5 +1,7 @@
 # Changelog
 
+- New Claude splash picture (padded to 16:9 with its own dark edge colour so it fills the screen).
+
 - The "Loading" text in the corner of the splash pictures is removed.
 
 - New "A SK33B33 Production" splash picture (logo already centred and small on black, so it is drawn at full screen size).
